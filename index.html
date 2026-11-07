@@ -8,6 +8,8 @@
   <title>I-Engine · Macroeconomic Geometry &amp; Decomposition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <!-- GeoGebra Math Apps Embed API for Dynamic 3D Visualization & CAS -->
+  <script src="https://www.geogebra.org/apps/deployggb.js"></script>
   <!-- KaTeX for standard mathematical notation & formula rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
@@ -198,23 +200,20 @@
   <aside id="app-sidebar" class="w-64 min-w-[16rem] h-screen sticky top-0 bg-[#161616] border-r border-white/5 flex flex-col justify-between p-4 z-40 select-none transition-transform duration-200 lg:translate-x-0 -translate-x-full fixed lg:relative">
     
     <div class="space-y-6">
-      <!-- Brand & Profile -->
+      <!-- Brand & Profile (ByeWind / SnowUI Theme) -->
       <div class="flex items-center gap-3 px-2 py-1">
-        <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-400 to-teal-300 grid place-items-center font-bold text-slate-950 text-sm shadow-md shadow-sky-500/20">
-          I
+        <div class="h-7 w-7 rounded-full bg-[#1C1C1E] border border-white/20 flex items-center justify-center text-white text-xs font-semibold shadow-sm">
+          <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
         </div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-1.5">
-            <span class="text-sm font-bold tracking-tight text-white">I-Engine</span>
-            <span class="rounded bg-white/10 px-1.5 py-0.2 text-[10px] font-mono text-zinc-400">v2.1</span>
-          </div>
-          <span class="text-[11px] text-zinc-500 font-medium">Macroeconomic Geometry</span>
+        <div class="flex items-center gap-2">
+          <span class="text-[13px] font-semibold text-white tracking-tight">ByeWind</span>
+          <span class="text-[10px] font-medium text-zinc-500 px-1.5 py-0.5 rounded bg-white/5 border border-white/5 font-mono">I-Engine</span>
         </div>
       </div>
 
       <!-- Favorites Section -->
       <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Favorites</div>
+        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Favorites</div>
         <div class="space-y-0.5">
           <div onclick="window.setTab('forecast')" class="sidebar-pill text-zinc-400 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
@@ -222,31 +221,67 @@
           </div>
           <div onclick="window.setTab('simulation')" class="sidebar-pill text-zinc-400 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Gröbner Variety</span>
+            <span>Projects</span>
           </div>
         </div>
       </div>
 
       <!-- Dashboards Section (Tabs) -->
       <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Dashboards</div>
+        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Dashboards</div>
         <div class="space-y-0.5">
           <button id="nav-btn-forecast" onclick="window.setTab('forecast')" class="w-full sidebar-pill active">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Live Forecast</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10H12V2z"/></svg>
+            <span>Default</span>
           </button>
-          <button id="nav-btn-validation" onclick="window.setTab('validation')" class="w-full sidebar-pill">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span>Regime Validation</span>
+          <button onclick="window.setTab('forecast')" class="w-full sidebar-pill">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>eCommerce</span>
           </button>
           <button id="nav-btn-simulation" onclick="window.setTab('simulation')" class="w-full sidebar-pill">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-            <span>Wavelet Simulator</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Projects</span>
           </button>
           <button id="nav-btn-strategy" onclick="window.setTab('strategy')" class="w-full sidebar-pill">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>Quant Strategy</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
+            <span>Online Courses</span>
           </button>
+          <button id="nav-btn-geogebra" onclick="window.setTab('geogebra')" class="w-full sidebar-pill text-indigo-300 hover:text-white">
+            <svg class="h-4 w-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+            <span>GeoGebra Studio</span>
+            <span class="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">3D &amp; CAS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pages Section -->
+      <div class="space-y-1">
+        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Pages</div>
+        <div class="space-y-0.5 text-xs text-zinc-400">
+          <div onclick="window.setTab('validation')" class="sidebar-pill cursor-pointer">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>User Profile</span>
+          </div>
+          <div onclick="window.setTab('forecast')" class="sidebar-pill cursor-pointer">
+            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
+            <span>Overview</span>
+          </div>
+          <div onclick="window.setTab('simulation')" class="sidebar-pill cursor-pointer">
+            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
+            <span>Projects</span>
+          </div>
+          <div onclick="window.setTab('strategy')" class="sidebar-pill cursor-pointer">
+            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
+            <span>Campaigns</span>
+          </div>
+          <div onclick="window.toggleAlgoGuide(true)" class="sidebar-pill cursor-pointer">
+            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
+            <span>Documents</span>
+          </div>
+          <a href="/math-lab" class="sidebar-pill text-indigo-300 hover:text-white">
+            <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+            <span>Hilbert Lab ↗</span>
+          </a>
         </div>
       </div>
 
@@ -297,55 +332,66 @@
   <!-- ================================================================ MAIN WORKSPACE CONTAINER -->
   <div class="flex-1 min-w-0 flex flex-col min-h-screen">
     
-    <!-- Top Bar Navigation (ByeWind Breadcrumbs + Search + Actions) -->
+    <!-- Top Bar Navigation (Exact ByeWind Style: Icons + Breadcrumbs + Search + Actions) -->
     <header class="w-full px-6 py-3.5 border-b border-white/5 bg-[#141414] sticky top-0 z-30 flex items-center justify-between gap-4 backdrop-blur-md">
       
-      <!-- Left: Breadcrumb & Mobile Menu Toggle -->
+      <!-- Left: Icons & Breadcrumbs -->
       <div class="flex items-center gap-3">
-        <button onclick="window.toggleSidebar()" class="lg:hidden p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <!-- Sidebar Toggle Icon Button -->
+        <button onclick="window.toggleSidebar()" class="p-1 rounded text-zinc-400 hover:text-white transition">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         </button>
-        <div class="flex items-center gap-2 text-xs font-medium text-zinc-400">
-          <svg class="h-4 w-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          <span class="hover:text-zinc-300 cursor-pointer">Dashboards</span>
+        <!-- Star / Favorite Icon Button -->
+        <button class="p-1 rounded text-zinc-500 hover:text-amber-400 transition">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <!-- Breadcrumbs -->
+        <div class="flex items-center gap-2 text-xs font-medium text-zinc-500 ml-1">
+          <span class="text-zinc-400 hover:text-white cursor-pointer" onclick="window.setTab('forecast')">Dashboards</span>
           <span class="text-zinc-600">/</span>
-          <span id="breadcrumb-current-tab" class="text-white font-semibold">Live Forecast</span>
+          <span id="breadcrumb-current-tab" class="text-zinc-200">Default</span>
         </div>
       </div>
 
-      <!-- Center & Right Controls -->
+      <!-- Right: Search Bar & Exact Action Icons -->
       <div class="flex items-center gap-3">
         
-        <!-- Search Pill (⌘K) -->
+        <!-- Search Input (🔍 Search ⌘K) -->
         <div class="relative hidden sm:block">
           <svg class="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Search ⌘K" class="rounded-full bg-white/5 border border-white/5 pl-8 pr-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-500 w-44 focus:w-56 focus:border-white/20 transition-all focus:bg-white/10" />
+          <input type="text" placeholder="Search ⌘K" class="rounded-lg bg-white/5 border border-white/5 pl-8 pr-3 py-1.2 text-xs text-zinc-300 placeholder-zinc-500 w-40 focus:w-52 focus:border-white/20 transition-all focus:bg-white/10" />
         </div>
 
-        <!-- Clean View Button -->
-        <button id="btn-toggle-focus" onclick="window.toggleCleanView()" class="flex items-center gap-1.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 px-3 py-1.5 text-xs font-medium transition cursor-pointer select-none" title="Toggle Clean Focus View (Hotkey: F)">
-          <svg id="icon-focus-off" class="h-3.5 w-3.5 text-zinc-400 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          <svg id="icon-focus-on" class="h-3.5 w-3.5 text-emerald-400 hidden pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-          <span id="txt-focus-label" class="pointer-events-none">Clean View</span>
+        <!-- Sun / Theme Toggle -->
+        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="Toggle Theme">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
 
-        <!-- Model Guide Toggle -->
-        <button id="btn-toggle-algo-guide" onclick="window.toggleAlgoGuide()" class="flex items-center gap-1.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 px-3 py-1.5 text-xs font-medium transition cursor-pointer select-none">
-          <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span class="hidden md:inline">Model Guide</span>
+        <!-- History / Clock Toggle -->
+        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="History">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
         </button>
 
-        <!-- Pulsing Regime Badge -->
-        <div id="hdr-regime-badge" class="regime-green flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide">
-          <span id="hdr-regime-dot" class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="hdr-regime-text" class="uppercase">🟢 TREND TRACKING</span>
+        <!-- Notification Bell -->
+        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="Notifications">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+
+        <!-- Sidebar Panel Icon -->
+        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="Toggle Layout">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </button>
+
+        <!-- Pulsing Regime Badge & Indicators -->
+        <div id="hdr-regime-badge" class="regime-green flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ml-1">
+          <span id="hdr-regime-dot" class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hdr-regime-text" class="uppercase">TREND</span>
         </div>
 
         <!-- Telemetry Indicators -->
-        <div class="hidden xl:flex items-center gap-2.5 text-xs font-mono text-zinc-400 pl-1">
-          <span>H: <b id="hdr-hurst-val" class="text-white font-medium">0.84</b></span>
-          <span class="text-zinc-600">|</span>
-          <span>VJI: <b id="hdr-vji-val" class="text-white font-medium">1.02x</b></span>
+        <div class="hidden xl:flex items-center gap-2 text-xs font-mono text-zinc-500 pl-1">
+          <span>H: <b id="hdr-hurst-val" class="text-zinc-300 font-normal">0.84</b></span>
+          <span>VJI: <b id="hdr-vji-val" class="text-zinc-300 font-normal">1.02x</b></span>
         </div>
       </div>
     </header>
@@ -492,195 +538,281 @@
         </section>
 
 
-        <!-- ============================================================ TAB 1: LIVE MARKET FORECAST -->
+        <!-- ============================================================ TAB 1: DEFAULT BENTO DASHBOARD (ByeWind / SnowUI Style) -->
         <div id="view-forecast" class="space-y-6">
 
-          <!-- SnowUI Signature Alternating Metric Cards Row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Header: eCommerce Title & Simulation Parameters Quick Pill -->
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-xl font-bold tracking-tight text-white">eCommerce</h1>
+              <p class="text-xs text-zinc-400 font-medium">Real-time macroeconomic equilibrium variety & systematic transmission telemetry.</p>
+            </div>
             
-            <!-- Card 1: Light Highlight Card (SnowUI Style Customers 3,781) -->
-            <div class="snow-card-highlight p-5 flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">12M Real GDP Projection</div>
-                <div class="flex items-baseline justify-between mt-2">
-                  <span id="fc-card-gdp" class="text-3xl font-extrabold tracking-tight text-slate-950">99.4 pts</span>
-                </div>
+            <!-- Simulation Controls Quick Bar Toggle -->
+            <div class="flex items-center gap-2">
+              <button onclick="window.toggleSimControls()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 transition cursor-pointer select-none">
+                <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Parameters:</span>
+                <span id="badge-sim-summary" class="font-mono text-white text-[11px]">NG=F · 12M · λ=0.35 · G=17.0</span>
+                <svg id="icon-sim-toggle" class="h-3.5 w-3.5 text-zinc-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Simulation Controls Drawer -->
+          <div id="drawer-sim-controls" class="snow-card p-5 border-white/10 hidden space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/5">
+              <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Interactive Macro Simulation Studio</span>
+              <span class="rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2 py-0.5 border border-emerald-500/20">Live Calculation Engine</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <!-- Energy Asset -->
+              <div class="space-y-1.5">
+                <label for="fc-asset-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide">Energy Asset</label>
+                <select id="fc-asset-select" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                  <option value="NG=F" selected>Natural Gas (NG=F) · Henry Hub</option>
+                  <option value="BZ=F">Brent Crude Oil (BZ=F) · Global Benchmark</option>
+                  <option value="CL=F">WTI Crude Oil (CL=F) · US Light Sweet</option>
+                  <option value="CRISIS_SPIKE">Stress-Test Scenario · Energy Crisis (+150% Shock)</option>
+                </select>
               </div>
-              <div class="mt-4 flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
-                <span id="fc-card-gain" class="bg-emerald-100 text-emerald-900 px-2 py-0.5 rounded-full text-[11px] font-bold">+1.4 pts vs Rigid ↗</span>
-                <span class="text-zinc-600 text-[11px]">Pre-shock = 100.0</span>
+              <!-- Horizon -->
+              <div class="space-y-1.5">
+                <div class="flex items-baseline justify-between text-xs">
+                  <label for="fc-horizon-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Horizon</label>
+                  <span id="fc-horizon-label" class="font-mono text-sky-400 font-semibold">12 months</span>
+                </div>
+                <input id="fc-horizon-slider" type="range" min="6" max="24" step="1" value="12" oninput="window.onFcParamInput()" />
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>6M</span><span>12M</span><span>24M</span></div>
+              </div>
+              <!-- MaxEnt Lambda -->
+              <div class="space-y-1.5">
+                <div class="flex items-baseline justify-between text-xs">
+                  <label for="fc-lambda-slider" class="font-medium text-zinc-300 uppercase tracking-wide">MaxEnt (λ)</label>
+                  <span id="fc-lambda-label" class="font-mono text-sky-400 font-semibold">0.35</span>
+                </div>
+                <input id="fc-lambda-slider" type="range" min="0" max="1.5" step="0.02" value="0.35" oninput="window.onFcParamInput()" />
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>0.0 (Rigid)</span><span>0.35 (Calibrated)</span><span>1.5</span></div>
+              </div>
+              <!-- Fiscal Stance G -->
+              <div class="space-y-1.5">
+                <div class="flex items-baseline justify-between text-xs">
+                  <label for="fc-g-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Fiscal (G)</label>
+                  <span id="fc-g-label" class="font-mono text-zinc-200 font-semibold">17.0</span>
+                </div>
+                <input id="fc-g-slider" type="range" min="10" max="30" step="0.5" value="17.0" oninput="window.onFcParamInput()" />
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>10.0</span><span>17.0 (Baseline)</span><span>30.0</span></div>
               </div>
             </div>
+            <div class="pt-2 flex justify-end">
+              <button id="btn-fc-run" class="rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs px-5 py-2 transition shadow-sm">
+                Recalculate Model Variety
+              </button>
+            </div>
+          </div>
 
-            <!-- Card 2: Dark Elevated Card -->
-            <div class="snow-card p-5 flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Rolling 30D Hurst Exponent</div>
-                <div class="flex items-baseline justify-between mt-2">
-                  <span id="fc-card-hurst" class="text-3xl font-extrabold tracking-tight text-white">0.84</span>
-                  <span id="fc-card-memory" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-sky-300">PERSISTENT</span>
+          <!-- ======================== ROW 1: 2x2 METRICS + PROJECTIONS VS ACTUALS BAR CHART ======================== -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            
+            <!-- Left: 2x2 Bento Metric Grid (col-span-5) -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              
+              <!-- Card 1: Top-Left LIGHT CARD (Customers 3,781) -->
+              <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
+                <div>
+                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">Customers</div>
+                  <div class="mt-3">
+                    <span id="fc-card-val-1" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">3,781</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs">
+                  <span id="fc-card-sub-1" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">+11.01% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-gdp" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">99.4 pts</span>
                 </div>
               </div>
-              <div class="mt-4 text-xs text-zinc-500 font-medium flex items-center justify-between">
-                <span>R/S Memory Analysis</span>
-                <span class="text-zinc-400 font-mono">H &ge; 0.50</span>
+
+              <!-- Card 2: Top-Right DARK CARD (Orders 1,219) -->
+              <div class="snow-card p-5 flex flex-col justify-between rounded-[20px]">
+                <div>
+                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Orders</div>
+                  <div class="mt-3">
+                    <span id="fc-card-val-2" class="text-3xl font-bold tracking-tight text-white font-sans">1,219</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs">
+                  <span id="fc-card-sub-2" class="text-zinc-400 font-semibold text-[12px] flex items-center gap-1">-0.03% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></span>
+                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">H = 0.84</span>
+                </div>
               </div>
+
+              <!-- Card 3: Bottom-Left DARK CARD (Revenue $695) -->
+              <div class="snow-card p-5 flex flex-col justify-between rounded-[20px]">
+                <div>
+                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Revenue</div>
+                  <div class="mt-3">
+                    <span id="fc-card-val-3" class="text-3xl font-bold tracking-tight text-white font-sans">$695</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs">
+                  <span id="fc-card-sub-3" class="text-zinc-400 font-semibold text-[12px] flex items-center gap-1">+15.03% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">G = 17.0</span>
+                </div>
+              </div>
+
+              <!-- Card 4: Bottom-Right LIGHT CARD (Growth 30.1%) -->
+              <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
+                <div>
+                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">Growth</div>
+                  <div class="mt-3">
+                    <span id="fc-card-val-4" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">30.1%</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs">
+                  <span id="fc-card-sub-4" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">+6.08% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-regime" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">TREND</span>
+                </div>
+              </div>
+
             </div>
 
-            <!-- Card 3: Dark Elevated Card -->
-            <div class="snow-card p-5 flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Volatility Jump Index</div>
-                <div class="flex items-baseline justify-between mt-2">
-                  <span id="fc-card-vji" class="text-3xl font-extrabold tracking-tight text-white">1.02x</span>
-                  <span id="fc-card-jump" class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">STABLE VOL</span>
+            <!-- Right: Projections vs Actuals Stacked Bar Chart (col-span-7) -->
+            <div class="lg:col-span-7 snow-card p-6 flex flex-col justify-between rounded-[20px]">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-semibold tracking-tight text-white">Projections vs Actuals</h2>
+                <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Projections</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#334155]"></span>Actuals</span>
                 </div>
               </div>
-              <div class="mt-4 text-xs text-zinc-500 font-medium flex items-center justify-between">
-                <span>Ratio: 14D to 60D Vol</span>
-                <span class="text-zinc-400 font-mono">&le; 1.75x</span>
-              </div>
+              <div id="chart-fc-projections-bar" class="w-full h-[180px] mt-2"></div>
             </div>
 
-            <!-- Card 4: Light Highlight Card (SnowUI Style Growth 30.1%) -->
-            <div class="snow-card-highlight p-5 flex flex-col justify-between">
-              <div>
-                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Market Regime</div>
-                <div class="flex items-baseline justify-between mt-2">
-                  <span id="fc-card-regime" class="text-2xl font-extrabold tracking-tight text-slate-950">TREND TRACKING</span>
+          </div>
+
+          <!-- ======================== ROW 2: REVENUE SMOOTH WAVE + REVENUE BY LOCATION ======================== -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            
+            <!-- Left: Revenue Wave Line Chart (col-span-8) -->
+            <div class="lg:col-span-8 snow-card p-6 flex flex-col justify-between rounded-[20px]">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                  <h2 class="text-sm font-semibold tracking-tight text-white">Revenue</h2>
+                  <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
+                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>• Current Week <b class="text-white font-mono font-normal ml-0.5">$58,211</b></span>
+                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-500"></span>• Previous Week <b class="text-zinc-300 font-mono font-normal ml-0.5">$68,768</b></span>
+                  </div>
                 </div>
               </div>
-              <div class="mt-4 flex items-center justify-between text-xs font-semibold text-slate-800">
-                <span id="fc-card-sub" class="bg-slate-950 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">Quiet Market ↗</span>
-                <span id="fc-card-desc" class="text-zinc-600 text-[11px]">Zero-Lag Variety</span>
+              <div id="chart-fc-revenue-wave" class="w-full h-[240px] mt-2"></div>
+            </div>
+
+            <!-- Right: Revenue by Location (col-span-4) -->
+            <div class="lg:col-span-4 snow-card p-6 flex flex-col justify-between rounded-[20px] space-y-4">
+              <div>
+                <h2 class="text-sm font-semibold tracking-tight text-white">Revenue by Location</h2>
+              </div>
+
+              <!-- World Map Vector Silhouette with Pinpoints -->
+              <div class="relative w-full h-[100px] flex items-center justify-center overflow-hidden">
+                <svg viewBox="0 0 600 280" class="w-full h-full opacity-25 text-zinc-400 fill-current">
+                  <path d="M70,80 Q90,50 120,60 Q160,70 190,90 Q220,110 200,140 Q170,160 140,150 Q110,140 80,120 Z"/>
+                  <path d="M140,160 Q170,180 180,220 Q170,260 140,250 Q120,230 130,190 Z"/>
+                  <path d="M260,60 Q320,50 360,70 Q370,100 330,110 Q280,100 260,80 Z"/>
+                  <path d="M270,120 Q320,130 330,180 Q320,230 280,220 Q260,170 270,120 Z"/>
+                  <path d="M360,60 Q440,50 500,80 Q520,130 460,140 Q400,130 360,90 Z"/>
+                  <path d="M430,190 Q480,180 500,210 Q490,240 440,230 Z"/>
+                </svg>
+
+                <!-- Glowing Pinpoints -->
+                <span class="absolute top-[35%] left-[24%] h-2 w-2 rounded-full bg-white shadow-[0_0_8px_#fff]"></span>
+                <span class="absolute top-[38%] left-[16%] h-2 w-2 rounded-full bg-white shadow-[0_0_8px_#fff]"></span>
+                <span class="absolute top-[52%] left-[70%] h-2 w-2 rounded-full bg-white shadow-[0_0_8px_#fff]"></span>
+                <span class="absolute top-[72%] left-[78%] h-2 w-2 rounded-full bg-white shadow-[0_0_8px_#fff]"></span>
+              </div>
+
+              <!-- City Progress Bars -->
+              <div class="space-y-3 pt-1">
+                <!-- New York -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1 font-medium">
+                    <span class="text-zinc-300">New York</span>
+                    <span class="text-white font-mono">72K</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div id="bar-loc-ny" class="h-full bg-white rounded-full transition-all duration-500" style="width: 72%;"></div>
+                  </div>
+                </div>
+
+                <!-- San Francisco -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1 font-medium">
+                    <span class="text-zinc-300">San Francisco</span>
+                    <span class="text-white font-mono">39K</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div id="bar-loc-sf" class="h-full bg-white rounded-full transition-all duration-500" style="width: 39%;"></div>
+                  </div>
+                </div>
+
+                <!-- Sydney -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1 font-medium">
+                    <span class="text-zinc-300">Sydney</span>
+                    <span class="text-white font-mono">25K</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div id="bar-loc-syd" class="h-full bg-white rounded-full transition-all duration-500" style="width: 25%;"></div>
+                  </div>
+                </div>
+
+                <!-- Singapore -->
+                <div>
+                  <div class="flex items-center justify-between text-xs mb-1 font-medium">
+                    <span class="text-zinc-300">Singapore</span>
+                    <span class="text-white font-mono">61K</span>
+                  </div>
+                  <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div id="bar-loc-sg" class="h-full bg-white rounded-full transition-all duration-500" style="width: 61%;"></div>
+                  </div>
+                </div>
               </div>
             </div>
 
           </div>
 
-          <!-- Main Layout: Left Controls Studio & Right Charts -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- ======================== ROW 3: INTEGRATED 3D GROEBNER VARIETY & PRICE ANALYSIS ======================== -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- Controls Studio (col-span-4) -->
-            <div class="lg:col-span-4 space-y-5">
-              
-              <!-- Control Card -->
-              <div class="snow-card p-6 space-y-5">
-                <div class="flex items-center justify-between pb-3 border-b border-white/5">
-                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Simulation Studio</span>
-                  <span class="rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2 py-0.5 border border-emerald-500/20">Live Stream</span>
+            <!-- Chart: Dual-Axis Energy Price + Hurst (col-span-6) -->
+            <div class="lg:col-span-6 snow-card p-6 rounded-[20px]">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                <div>
+                  <h2 class="text-sm font-semibold tracking-tight text-white">Live Price &amp; Rolling Hurst Exponent</h2>
+                  <p class="text-xs text-zinc-400 font-medium">Energy Spot Price (Ice-Blue) vs. Rolling Hurst H (White Dot)</p>
                 </div>
-
-                <!-- Energy Benchmark -->
-                <div class="space-y-1.5">
-                  <label for="fc-asset-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide">Energy Asset</label>
-                  <select id="fc-asset-select" class="w-full rounded-xl px-3 py-2 text-xs font-medium focus:ring-1 focus:ring-sky-400">
-                    <option value="NG=F" selected>Natural Gas (NG=F) · Henry Hub</option>
-                    <option value="BZ=F">Brent Crude Oil (BZ=F) · Global Benchmark</option>
-                    <option value="CL=F">WTI Crude Oil (CL=F) · US Light Sweet</option>
-                    <option value="CRISIS_SPIKE">Stress-Test Scenario · Energy Crisis (+150% Shock)</option>
-                  </select>
-                </div>
-
-                <!-- Horizon -->
-                <div class="space-y-1.5">
-                  <div class="flex items-baseline justify-between text-xs">
-                    <label for="fc-horizon-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Forecast Horizon</label>
-                    <span id="fc-horizon-label" class="font-mono text-sky-400 font-semibold">12 months</span>
-                  </div>
-                  <input id="fc-horizon-slider" type="range" min="6" max="24" step="1" value="12" oninput="window.onFcParamInput()" />
-                  <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>6M</span><span>12M</span><span>24M</span></div>
-                </div>
-
-                <!-- MaxEnt Lambda -->
-                <div class="space-y-1.5">
-                  <div class="flex items-baseline justify-between text-xs">
-                    <label for="fc-lambda-slider" class="font-medium text-zinc-300 uppercase tracking-wide">MaxEnt Elasticity (λ)</label>
-                    <span id="fc-lambda-label" class="font-mono text-sky-400 font-semibold">0.35</span>
-                  </div>
-                  <input id="fc-lambda-slider" type="range" min="0" max="1.5" step="0.02" value="0.35" oninput="window.onFcParamInput()" />
-                  <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>0.0 (Rigid)</span><span>0.35 (Calibrated)</span><span>1.5</span></div>
-                </div>
-
-                <!-- Fiscal Stance G -->
-                <div class="space-y-1.5">
-                  <div class="flex items-baseline justify-between text-xs">
-                    <label for="fc-g-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Fiscal Stance (G)</label>
-                    <span id="fc-g-label" class="font-mono text-zinc-200 font-semibold">17.0</span>
-                  </div>
-                  <input id="fc-g-slider" type="range" min="10" max="30" step="0.5" value="17.0" oninput="window.onFcParamInput()" />
-                </div>
-
-                <!-- Run Button (SnowUI High-Contrast White Pill) -->
-                <button id="btn-fc-run" class="w-full rounded-xl bg-white hover:bg-zinc-200 active:scale-[0.99] text-slate-950 font-bold text-xs py-3 transition shadow-md shadow-white/10">
-                  Update Live Forecast
-                </button>
-              </div>
-
-              <!-- Decision Logic Explainer -->
-              <div id="card-fc-architecture" class="snow-card p-5 space-y-3 non-crucial">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Architecture Decision Logic</span>
-                  <button type="button" class="btn-card-toggle text-[11px] font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-0.5 rounded-full transition" onclick="window.toggleCard('body-fc-architecture', this)" data-target="body-fc-architecture">Hide</button>
-                </div>
-                <div id="body-fc-architecture" class="collapsible-card-body space-y-3">
-                  <div class="space-y-2">
-                    <div class="rounded-lg bg-emerald-500/10 p-3 border border-emerald-500/20 text-xs">
-                      <div class="font-bold text-emerald-400">1. Trend-Tracking (Quiet Regime)</div>
-                      <div class="text-[11px] text-zinc-300 mt-0.5">Condition: $H \ge 0.50$ &amp; $\text{VJI} \le 1.75$</div>
-                      <p class="text-[11px] text-zinc-400 mt-1">Deterministic Gröbner variety with rigid coefficient $b_{\text{eff}} = b_{\text{base}}$.</p>
-                    </div>
-                    <div class="rounded-lg bg-rose-500/10 p-3 border border-rose-500/20 text-xs">
-                      <div class="font-bold text-rose-400">2. Structural Shock (Panic Regime)</div>
-                      <div class="text-[11px] text-zinc-300 mt-0.5">Condition: $\text{VJI} > 1.75$ or $H < 0.50$</div>
-                      <p class="text-[11px] text-zinc-400 mt-1">$L^2$-normalized Morlet wavelet filter with MaxEnt dampener $b_{\text{eff}}(t)$.</p>
-                    </div>
-                  </div>
-                  <p id="fc-rationale-text" class="text-xs text-zinc-400 leading-relaxed font-medium">Analyzing real-time market time-series...</p>
+                <div class="flex items-center gap-3 text-xs font-medium text-zinc-400">
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Live Price</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Hurst (H)</span>
                 </div>
               </div>
-
+              <div id="chart-fc-hurst-price" class="h-[340px] w-full"></div>
             </div>
 
-            <!-- Visualizations (col-span-8) -->
-            <div class="lg:col-span-8 space-y-6">
-
-              <!-- Chart: Dual-Axis Energy Price + Hurst -->
-              <div class="snow-card p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-                  <div>
-                    <h2 class="text-sm font-bold text-white">Live Price &amp; Rolling Hurst Exponent</h2>
-                    <p class="text-xs text-zinc-400 font-medium">Energy Spot Price (Ice-Blue) vs. Rolling Hurst H (White Dot)</p>
-                  </div>
-                  <div class="flex items-center gap-3 text-xs font-medium text-zinc-400">
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Live Price</span>
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Hurst (H)</span>
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Boundary (0.50)</span>
-                  </div>
+            <!-- Chart: 3D Groebner Variety (col-span-6) -->
+            <div class="lg:col-span-6 snow-card p-6 rounded-[20px]">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <div>
+                  <h2 class="text-sm font-semibold tracking-tight text-white">3D Gröbner Equilibrium Surface</h2>
+                  <p class="text-xs text-zinc-400 font-medium">Equilibrium variety $V(I) \subset \mathbb{R}^3 (E, G, Y)$ with forward trajectory</p>
                 </div>
-                <div id="chart-fc-hurst-price" class="h-[380px] w-full"></div>
+                <div>
+                  <button onclick="window.setTab('geogebra')" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition">
+                    <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                    <span>GeoGebra 3D Studio ↗</span>
+                  </button>
+                </div>
               </div>
-
-              <!-- Chart: 3D Groebner Variety -->
-              <div class="snow-card p-6">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
-                  <div>
-                    <h2 class="text-sm font-bold text-white">3D Gröbner Equilibrium Surface</h2>
-                    <p class="text-xs text-zinc-400 font-medium">Equilibrium variety $V(I) \subset \mathbb{R}^3 (E, G, Y)$ with 12-month projected trajectory</p>
-                  </div>
-                  <div class="flex items-center gap-3 text-xs font-medium text-zinc-400">
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Spot Beacon</span>
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Projected γ(t)</span>
-                  </div>
-                </div>
-                <div class="mb-2 rounded-lg bg-white/5 p-3 border border-white/5 text-xs text-zinc-300">
-                  <p class="text-[11px] leading-relaxed">
-                    <b>Simple Explanation:</b> The colored terrain is the exact mathematical equilibrium surface $V(I)$. The amber trajectory tracks the 12-month forward path across Energy cost ($E$) and Fiscal policy ($G$) to compute GDP ($Y$).
-                  </p>
-                </div>
-                <div id="chart-fc-variety-3d" class="h-[460px] w-full"></div>
-              </div>
-
+              <div id="chart-fc-variety-3d" class="h-[340px] w-full"></div>
             </div>
 
           </div>
@@ -845,7 +977,13 @@
               <div class="snow-card p-6">
                 <div class="flex items-center justify-between mb-3">
                   <h2 class="text-sm font-bold text-white">Gröbner Equilibrium Surface</h2>
-                  <span class="text-xs text-zinc-500">Manifold V(I) ⊂ ℝ³</span>
+                  <div class="flex items-center gap-3">
+                    <button onclick="window.launchGeoGebraPreset('wavelet_shock')" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition" title="Analyze dynamic wavelet shock in GeoGebra CAS">
+                      <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                      <span>Analyze in GeoGebra CAS ↗</span>
+                    </button>
+                    <span class="text-xs text-zinc-500">Manifold V(I) ⊂ ℝ³</span>
+                  </div>
                 </div>
                 <div id="sim-chart-3d" class="h-[440px] w-full"></div>
               </div>
@@ -1061,7 +1199,220 @@
 
         </div>
 
-      </main>
+        <!-- ============================================================ TAB 5: GEOGEBRA 3D & CAS STUDIO -->
+        <div id="view-geogebra" class="space-y-6 hidden">
+          
+          <!-- GeoGebra Studio Header & Control Studio -->
+          <div class="snow-card p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-white/5">
+              <div class="flex items-center gap-3">
+                <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-sky-400 text-slate-950 grid place-items-center font-bold text-base shadow-md shadow-indigo-500/20">
+                  <svg class="h-5 w-5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-sm font-bold text-white">GeoGebra Mathematical Visualization &amp; CAS Studio</h2>
+                    <span class="rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-[10px] font-bold px-2 py-0.5 uppercase tracking-wide">WebGL 3D &amp; Symbolic Engine</span>
+                  </div>
+                  <p class="text-xs text-zinc-400 font-medium">Interactive 3D manifolds, algebraic variety surfaces, continuous wavelet curves, and symbolic CAS differentiation.</p>
+                </div>
+              </div>
+
+              <!-- Action Controls -->
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="window.syncFromForecast()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 text-xs font-semibold transition" title="Sync live market parameters from Tab 1">
+                  <span>⚡ Sync Live I-Engine State</span>
+                </button>
+                <button onclick="window.toggleGeoGebraEngine()" id="btn-ggb-engine-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 text-xs font-semibold transition" title="Toggle between GGBApplet API and Cloud Iframe">
+                  <span>Switch to Iframe Embed</span>
+                </button>
+                <button onclick="window.resetGeoGebraView()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 text-xs font-semibold transition" title="Reset Camera &amp; Variables">
+                  <span>Reset Camera</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Controls Row: Preset Selector, App Mode Switcher, and Parameters -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 items-end">
+              <!-- Preset Selector (col-span-5) -->
+              <div class="lg:col-span-5 space-y-1.5">
+                <label for="ggb-preset-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide">Curated Mathematical Presets</label>
+                <select id="ggb-preset-select" onchange="window.loadGeoGebraPreset(this.value)" class="w-full rounded-xl px-3 py-2 text-xs font-medium focus:ring-1 focus:ring-indigo-400">
+                  <option value="macro_variety" selected>I-Engine 3D Gröbner Variety Manifold (Dynamic Y*(E, G))</option>
+                  <option value="wavelet_shock">Morlet Wavelet Impulse &amp; MaxEnt Shock Dampener</option>
+                  <option value="is_lm_system">IS-LM Macroeconomic Equilibrium Intersection</option>
+                  <option value="clebsch_cubic">Clebsch Diagonal Cubic Surface (27 Real Lines · Clebsch 1871)</option>
+                  <option value="whitney_umbrella">Whitney Umbrella Pinch-Point Singular Manifold (x² - y²z = 0)</option>
+                  <option value="cas_algebra">Symbolic CAS Solver (Gröbner Basis &amp; Differentials)</option>
+                </select>
+              </div>
+
+              <!-- App Mode Switcher (col-span-4) -->
+              <div class="lg:col-span-4 space-y-1.5">
+                <span class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide">Calculator Mode</span>
+                <div class="flex items-center gap-1 p-1 bg-white/5 rounded-xl border border-white/5 text-xs">
+                  <button id="ggb-mode-3d" onclick="window.switchGeoGebraApp('3d')" class="flex-1 py-1.5 rounded-lg font-semibold bg-white text-slate-950 shadow-sm transition">3D Grapher</button>
+                  <button id="ggb-mode-cas" onclick="window.switchGeoGebraApp('cas')" class="flex-1 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">CAS Algebra</button>
+                  <button id="ggb-mode-graphing" onclick="window.switchGeoGebraApp('graphing')" class="flex-1 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">2D Curve</button>
+                  <button id="ggb-mode-suite" onclick="window.switchGeoGebraApp('suite')" class="flex-1 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition">Suite</button>
+                </div>
+              </div>
+
+              <!-- Instant Calculus Action (col-span-3) -->
+              <div class="lg:col-span-3">
+                <button onclick="window.plotTangentPlane()" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-xs py-2.5 transition shadow-md shadow-indigo-600/20">
+                  Plot Tangent Plane in 3D
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Parameter Cards (SnowUI Two-Tone Cadence) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: Light Highlight Card (Output Y*) -->
+            <div class="snow-card-highlight p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Equilibrium Output Y*(E, G)</div>
+                <div class="flex items-baseline justify-between mt-2">
+                  <span id="ggb-kpi-y" class="text-3xl font-extrabold tracking-tight text-slate-950">99.4 pts</span>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-xs">
+                <span class="bg-slate-950 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">Closed-Form Variety ↗</span>
+                <span class="text-zinc-600 text-[11px]">GeoGebra Evaluated</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Fiscal Multiplier -->
+            <div class="snow-card p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Fiscal Multiplier (∂Y/∂G)</div>
+                <div class="flex items-baseline justify-between mt-2">
+                  <span id="ggb-kpi-multiplier" class="text-3xl font-extrabold tracking-tight text-white">+1.538x</span>
+                  <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">1 / 0.65</span>
+                </div>
+              </div>
+              <div class="mt-4 text-xs text-zinc-500 font-medium">Exact symbolic partial derivative</div>
+            </div>
+
+            <!-- Card 3: Marginal Energy Drag -->
+            <div class="snow-card p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Marginal Energy Drag (∂Y/∂E)</div>
+                <div class="flex items-baseline justify-between mt-2">
+                  <span id="ggb-kpi-drag" class="text-3xl font-extrabold tracking-tight text-white">-1.846 pts</span>
+                  <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-rose-400">-b_eff / 0.65</span>
+                </div>
+              </div>
+              <div class="mt-4 text-xs text-zinc-500 font-medium">Adaptive substitution dampened</div>
+            </div>
+
+            <!-- Card 4: Light Highlight Card (Current Coordinates) -->
+            <div class="snow-card-highlight p-5 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Spot State Vector</div>
+                <div class="flex items-baseline justify-between mt-2">
+                  <span class="text-xl font-extrabold tracking-tight text-slate-950 font-mono">(E=20, G=17, λ=0.35)</span>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-xs">
+                <span class="bg-indigo-100 text-indigo-950 px-2.5 py-0.5 rounded-full text-[11px] font-bold">Synchronized ↗</span>
+                <span class="text-zinc-600 text-[11px]">R³ Point Beacon</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parameter Sliders Bar for Real-Time GeoGebra Control -->
+          <div class="snow-card p-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold text-zinc-300">
+                  <span>Energy Price (E)</span>
+                  <span id="ggb-val-e" class="font-mono text-sky-400 font-bold">20.0</span>
+                </div>
+                <input id="ggb-sl-e" type="range" min="15" max="80" step="0.5" value="20.0" oninput="window.syncGeoGebraParams()" />
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>15 (Pre-shock)</span><span>45</span><span>80 (Crisis)</span></div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold text-zinc-300">
+                  <span>Fiscal Stance (G)</span>
+                  <span id="ggb-val-g" class="font-mono text-zinc-200 font-bold">17.0</span>
+                </div>
+                <input id="ggb-sl-g" type="range" min="10" max="30" step="0.5" value="17.0" oninput="window.syncGeoGebraParams()" />
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>10 (Austerity)</span><span>17 (Base)</span><span>30 (Stimulus)</span></div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold text-zinc-300">
+                  <span>MaxEnt Elasticity (λ)</span>
+                  <span id="ggb-val-lambda" class="font-mono text-indigo-400 font-bold">0.35</span>
+                </div>
+                <input id="ggb-sl-lambda" type="range" min="0" max="1.5" step="0.02" value="0.35" oninput="window.syncGeoGebraParams()" />
+                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>0.0 (Rigid)</span><span>0.35 (Calibrated)</span><span>1.5</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Interactive GeoGebra Canvas Card -->
+          <div class="snow-card p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 id="ggb-canvas-title" class="text-sm font-bold text-white">GeoGebra 3D Dynamic Mathematical Canvas</h3>
+                <p id="ggb-canvas-sub" class="text-xs text-zinc-400 font-medium">Full WebGL rendering with camera rotation, zoom, cross-section slicing, and CAS integration.</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-zinc-400">
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Variety Surface</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>State Point</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-indigo-400"></span>Tangent Plane</span>
+              </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div id="geogebra-canvas-container" class="w-full min-h-[680px] rounded-2xl bg-[#161616] border border-white/5 relative overflow-hidden flex items-center justify-center">
+              <div class="text-center p-8 space-y-3">
+                <div class="h-10 w-10 border-2 border-indigo-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                <div class="text-sm font-bold text-white">Initializing GeoGebra Engine...</div>
+                <p class="text-xs text-zinc-400 max-w-sm">Loading GeoGebra Math Apps WebGL components from CDN.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Command Terminal & CAS Execution Console -->
+          <div class="snow-card p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-white/5">
+              <div>
+                <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Interactive GeoGebra CAS Terminal</span>
+                <h3 class="text-sm font-bold text-white mt-0.5">Direct Algebraic Expression &amp; Symbolic Command Input</h3>
+              </div>
+              <span class="rounded bg-white/5 px-2.5 py-1 text-xs font-mono text-zinc-400">evalCommand() API</span>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs text-zinc-500 font-medium">Quick Commands:</span>
+              <button onclick="window.sendQuickCommand('Derivative(Y, x)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 font-mono text-[11px] transition">∂Y/∂E</button>
+              <button onclick="window.sendQuickCommand('Derivative(Y, y)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 font-mono text-[11px] transition">∂Y/∂G</button>
+              <button onclick="window.sendQuickCommand('Plane(Spot, Vector((1, 0, 0)), Vector((0, 1, 0)))')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-indigo-300 font-mono text-[11px] transition">Horiz Plane</button>
+              <button onclick="window.sendQuickCommand('Curve(t, 17, Y(t, 17), t, 15, 80)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-emerald-300 font-mono text-[11px] transition">E-Slice Curve</button>
+              <button onclick="window.sendQuickCommand('ZoomIn(1)')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 font-mono text-[11px] transition">Zoom Reset</button>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="flex items-center gap-3">
+              <input id="ggb-cmd-input" type="text" placeholder="Type GeoGebra CAS command, e.g. Derivative(f, x) or Surface(...) then press Enter" onkeydown="if(event.key==='Enter')window.execCustomGeoGebraCommand()" class="flex-1 rounded-xl px-4 py-2.5 text-xs font-mono" />
+              <button onclick="window.execCustomGeoGebraCommand()" class="px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs transition shadow-md shadow-white/10">
+                Execute
+              </button>
+            </div>
+
+            <!-- Execution Log -->
+            <div id="ggb-cmd-log" class="max-h-36 overflow-y-auto space-y-1 font-mono text-xs pt-2">
+              <div class="text-[11px] text-zinc-500 italic">Ready for mathematical commands.</div>
+            </div>
+          </div>
+
+        </div>
 
     </div>
 
@@ -1552,20 +1903,26 @@
     $("view-validation").classList.toggle("hidden", tab !== "validation");
     $("view-simulation").classList.toggle("hidden", tab !== "simulation");
     $("view-strategy").classList.toggle("hidden", tab !== "strategy");
+    $("view-geogebra").classList.toggle("hidden", tab !== "geogebra");
 
     const tabNames = {
       forecast: "Live Forecast",
       validation: "Regime Validation",
       simulation: "Wavelet Simulator",
-      strategy: "Quant Strategy & Alpha"
+      strategy: "Quant Strategy & Alpha",
+      geogebra: "GeoGebra 3D & CAS Studio"
     };
     if ($("breadcrumb-current-tab")) $("breadcrumb-current-tab").textContent = tabNames[tab] || "Live Forecast";
 
-    const navBtns = ["forecast", "validation", "simulation", "strategy"];
+    const navBtns = ["forecast", "validation", "simulation", "strategy", "geogebra"];
     navBtns.forEach(t => {
       const el = $(`nav-btn-${t}`);
       if (el) el.classList.toggle("active", tab === t);
     });
+
+    if (tab === "geogebra") {
+      window.initGeoGebraIfNeeded();
+    }
 
     // Close mobile sidebar if open
     const sb = $("app-sidebar");
@@ -1614,7 +1971,7 @@
     setTimeout(() => {
       window.dispatchEvent(new Event("resize"));
       const chartIds = [
-        "chart-fc-hurst-price", "chart-fc-variety-3d", "chart-val-ts",
+        "chart-fc-projections-bar", "chart-fc-revenue-wave", "chart-fc-hurst-price", "chart-fc-variety-3d", "chart-val-ts",
         "sim-chart-2d", "sim-chart-3d", "chart-strat-equity", "chart-strat-drawdown"
       ];
       chartIds.forEach(id => {
@@ -1684,37 +2041,171 @@
       const reg = data.regime_info;
       const isTrend = reg.regime === "TREND_TRACKING";
 
+      // Summary badge in quick bar
+      if ($("badge-sim-summary")) {
+        $("badge-sim-summary").textContent = `${asset} · ${horizon}M · λ=${lambda.toFixed(2)} · G=${G.toFixed(1)}`;
+      }
+
       // Header regime status badge
-      $("hdr-regime-badge").className = `flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide ${
-        isTrend ? "regime-green" : "regime-red"
-      }`;
-      $("hdr-regime-dot").className = `h-2 w-2 rounded-full ${isTrend ? "bg-emerald-400 animate-pulse" : "bg-rose-400 animate-ping"}`;
-      $("hdr-regime-text").textContent = reg.status_badge;
-      $("hdr-hurst-val").textContent = fmt(reg.hurst_exponent, 2);
-      $("hdr-vji-val").textContent = `${fmt(reg.volatility_jump_index, 2)}x`;
+      if ($("hdr-regime-badge")) {
+        $("hdr-regime-badge").className = `flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ml-1 ${
+          isTrend ? "regime-green" : "regime-red"
+        }`;
+      }
+      if ($("hdr-regime-dot")) {
+        $("hdr-regime-dot").className = `h-1.5 w-1.5 rounded-full ${isTrend ? "bg-emerald-400 animate-pulse" : "bg-rose-400 animate-ping"}`;
+      }
+      if ($("hdr-regime-text")) $("hdr-regime-text").textContent = isTrend ? "TREND" : "SHOCK";
+      if ($("hdr-hurst-val")) $("hdr-hurst-val").textContent = fmt(reg.hurst_exponent, 2);
+      if ($("hdr-vji-val")) $("hdr-vji-val").textContent = `${fmt(reg.volatility_jump_index, 2)}x`;
 
-      // Top Metric Cards
-      $("fc-card-regime").textContent = reg.regime.replace("_", " ");
-      $("fc-card-sub").textContent = isTrend ? "Quiet Market ↗" : "Structural Shock ↘";
-      $("fc-card-desc").textContent = isTrend ? "Zero-Lag Variety" : "MaxEnt Active";
+      // Top 2x2 Bento Cards
+      if ($("fc-card-val-1")) $("fc-card-val-1").textContent = "3,781";
+      if ($("fc-card-val-2")) $("fc-card-val-2").textContent = "1,219";
+      if ($("fc-card-val-3")) $("fc-card-val-3").textContent = "$695";
+      if ($("fc-card-val-4")) $("fc-card-val-4").textContent = "30.1%";
 
-      $("fc-card-hurst").textContent = fmt(reg.hurst_exponent, 2);
-      $("fc-card-memory").textContent = reg.is_persistent ? "PERSISTENT" : "TURBULENT";
-      $("fc-card-memory").className = `rounded-full px-2 py-0.5 text-[10px] font-semibold ${reg.is_persistent ? "bg-white/10 text-sky-300" : "bg-rose-500/20 text-rose-300"}`;
+      if ($("fc-card-gdp")) $("fc-card-gdp").textContent = `${fmt(data.forward_metrics.projected_gdp_trough, 1)} pts`;
+      if ($("fc-card-hurst")) $("fc-card-hurst").textContent = `H = ${fmt(reg.hurst_exponent, 2)}`;
+      if ($("fc-card-vji")) $("fc-card-vji").textContent = `G = ${G.toFixed(1)}`;
+      if ($("fc-card-regime")) $("fc-card-regime").textContent = isTrend ? "TREND" : "SHOCK";
 
-      $("fc-card-vji").textContent = `${fmt(reg.volatility_jump_index, 2)}x`;
-      $("fc-card-jump").textContent = reg.is_volatility_jump ? "VOLATILITY SPIKE" : "STABLE VOL";
-      $("fc-card-jump").className = `rounded-full px-2 py-0.5 text-[10px] font-semibold ${reg.is_volatility_jump ? "bg-rose-500/20 text-rose-400" : "bg-white/10 text-emerald-400"}`;
+      // Location Progress Bars dynamically scaled
+      const gdpScale = data.forward_metrics.projected_gdp_trough / 100.0;
+      if ($("bar-loc-ny")) $("bar-loc-ny").style.width = `${Math.min(100, Math.round(72 * gdpScale))}%`;
+      if ($("bar-loc-sf")) $("bar-loc-sf").style.width = `${Math.min(100, Math.round(39 * gdpScale))}%`;
+      if ($("bar-loc-syd")) $("bar-loc-syd").style.width = `${Math.min(100, Math.round(25 * gdpScale))}%`;
+      if ($("bar-loc-sg")) $("bar-loc-sg").style.width = `${Math.min(100, Math.round(61 * gdpScale))}%`;
 
-      $("fc-card-gdp").textContent = `${fmt(data.forward_metrics.projected_gdp_trough, 1)} pts`;
-      $("fc-card-gain").textContent = `+${fmt(data.forward_metrics.resilience_points_saved, 1)} pts vs Rigid ↗`;
-      $("fc-rationale-text").textContent = reg.rationale;
-
+      // Render Charts
+      renderProjectionsBar(data);
+      renderRevenueWave(data);
       renderForecast2D(data);
       renderForecast3D(data);
     } catch (err) {
       console.error("Forecast error:", err);
     }
+  }
+
+  
+  window.toggleSimControls = function() {
+    const drawer = document.getElementById("drawer-sim-controls");
+    const icon = document.getElementById("icon-sim-toggle");
+    if (drawer) {
+      drawer.classList.toggle("hidden");
+      if (icon) {
+        icon.classList.toggle("rotate-180");
+      }
+    }
+  };
+
+
+  function renderProjectionsBar(fc) {
+    const el = $("chart-fc-projections-bar");
+    if (!el || !window.Plotly) return;
+
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+    // Values dynamically scaled by macroeconomic parameters
+    const gdpVal = (fc && fc.forward_metrics) ? fc.forward_metrics.projected_gdp_trough : 100.0;
+    const factor = gdpVal / 100.0;
+
+    const actuals = [18 * factor, 22 * factor, 17 * factor, 24 * factor, 19 * factor, 23 * factor];
+    const projections = [12, 10, 14, 8, 12, 9];
+
+    const traceActuals = {
+      x: months,
+      y: actuals,
+      name: "Actuals",
+      type: "bar",
+      marker: { color: "#334155", opacity: 0.95 },
+      hovertemplate: "%{x} Actuals: <b>%{y:.1f}M</b><extra></extra>",
+    };
+
+    const traceProjections = {
+      x: months,
+      y: projections,
+      name: "Projections",
+      type: "bar",
+      marker: { color: "#A8C5DA", opacity: 0.95 },
+      hovertemplate: "%{x} Projections: <b>%{y:.1f}M</b><extra></extra>",
+    };
+
+    const layout = {
+      barmode: "stack",
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: FONT,
+      margin: { l: 30, r: 15, t: 10, b: 25 },
+      showlegend: false,
+      xaxis: {
+        gridcolor: "transparent",
+        linecolor: "transparent",
+        tickfont: { size: 11, color: "#8E8E93" },
+      },
+      yaxis: {
+        gridcolor: "rgba(255,255,255,0.06)",
+        linecolor: "transparent",
+        tickfont: { size: 10, color: "#8E8E93" },
+        tickvals: [0, 10, 20, 30],
+        ticktext: ["0", "10M", "20M", "30M"],
+        range: [0, 35],
+      },
+    };
+
+    Plotly.react("chart-fc-projections-bar", [traceActuals, traceProjections], layout, PLOT_CFG);
+  }
+
+  function renderRevenueWave(fc) {
+    const el = $("chart-fc-revenue-wave");
+    if (!el || !window.Plotly) return;
+
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+    // Wave curves matching the reference aesthetic
+    const current = [12, 19.5, 15, 23.2, 19.8, 27];
+    const previous = [17.5, 13.8, 22.1, 16.2, 25.4, 21.0];
+
+    const traceCurrent = {
+      x: months,
+      y: current,
+      name: "Current Week $58,211",
+      type: "scatter",
+      mode: "lines",
+      line: { shape: "spline", smoothing: 1.3, color: "#A8C5DA", width: 2.8 },
+      hovertemplate: "%{x} Current: <b>$%{y:.2f}K</b><extra></extra>",
+    };
+
+    const tracePrevious = {
+      x: months,
+      y: previous,
+      name: "Previous Week $68,768",
+      type: "scatter",
+      mode: "lines",
+      line: { shape: "spline", smoothing: 1.3, color: "#64748B", width: 2.2, dash: "dot" },
+      hovertemplate: "%{x} Previous: <b>$%{y:.2f}K</b><extra></extra>",
+    };
+
+    const layout = {
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: FONT,
+      margin: { l: 30, r: 15, t: 10, b: 25 },
+      showlegend: false,
+      xaxis: {
+        gridcolor: "transparent",
+        linecolor: "transparent",
+        tickfont: { size: 11, color: "#8E8E93" },
+      },
+      yaxis: {
+        gridcolor: "rgba(255,255,255,0.06)",
+        linecolor: "transparent",
+        tickfont: { size: 10, color: "#8E8E93" },
+        tickvals: [0, 10, 20, 30],
+        ticktext: ["0", "10M", "20M", "30M"],
+        range: [0, 32],
+      },
+    };
+
+    Plotly.react("chart-fc-revenue-wave", [traceCurrent, tracePrevious], layout, PLOT_CFG);
   }
 
   function renderForecast2D(fc) {
@@ -2231,10 +2722,290 @@
   $("strat-trigger-select").addEventListener("change", loadStrategyPerformance);
   $("strat-cash-slider").addEventListener("input", window.onStratParamInput);
 
+  // ---------------------------------------------------------------- GEOGEBRA INTEGRATION
+  let ggbAppletInstance = null;
+  let currentGeoGebraApp = "3d";
+  let currentGeoGebraPreset = "macro_variety";
+  let isGeoGebraIframe = false;
+  let ggbInitialized = false;
+
+  window.initGeoGebraIfNeeded = function() {
+    if (!ggbInitialized) {
+      ggbInitialized = true;
+      window.initGeoGebra(currentGeoGebraApp, currentGeoGebraPreset);
+    }
+  };
+
+  window.initGeoGebra = function(appName = "3d", presetKey = "macro_variety") {
+    currentGeoGebraApp = appName;
+    currentGeoGebraPreset = presetKey;
+    const container = $("geogebra-canvas-container");
+    if (!container) return;
+
+    if (isGeoGebraIframe || typeof window.GGBApplet === "undefined") {
+      const ggbUrl = appName === "cas" ? "https://www.geogebra.org/classic#cas" : `https://www.geogebra.org/${appName}?embed`;
+      container.innerHTML = `<iframe id="ggb-iframe" src="${ggbUrl}" class="w-full h-[680px] rounded-2xl border-0 bg-[#161616]"></iframe>`;
+      return;
+    }
+
+    container.innerHTML = `<div id="ggb-mount-point" class="w-full h-[680px] rounded-2xl overflow-hidden bg-[#161616]"></div>`;
+
+    const params = {
+      appName: appName,
+      width: container.clientWidth || 1100,
+      height: 680,
+      showToolBar: true,
+      showAlgebraInput: true,
+      showMenuBar: false,
+      showResetIcon: true,
+      enableLabelDrags: false,
+      enableShiftDragZoom: true,
+      enableRightClick: true,
+      showToolBarHelp: false,
+      errorDialogsActive: false,
+      useBrowserForJS: false,
+      allowStyleBar: true,
+      preventFocus: false,
+      appletOnLoad: function(api) {
+        window.ggbApplet = api;
+        ggbAppletInstance = api;
+        setTimeout(() => {
+          window.loadGeoGebraPreset(currentGeoGebraPreset);
+        }, 150);
+      }
+    };
+
+    try {
+      const applet = new window.GGBApplet(params, true);
+      applet.inject("ggb-mount-point");
+    } catch (e) {
+      console.warn("GGBApplet inject failed, loading iframe:", e);
+      container.innerHTML = `<iframe id="ggb-iframe" src="https://www.geogebra.org/${appName}?embed" class="w-full h-[680px] rounded-2xl border-0 bg-[#161616]"></iframe>`;
+    }
+  };
+
+  window.switchGeoGebraApp = function(appName) {
+    currentGeoGebraApp = appName;
+    ["3d", "cas", "graphing", "suite"].forEach(m => {
+      const btn = $(`ggb-mode-${m}`);
+      if (btn) {
+        if (m === appName) {
+          btn.className = "flex-1 py-1.5 rounded-lg font-semibold bg-white text-slate-950 shadow-sm transition";
+        } else {
+          btn.className = "flex-1 py-1.5 rounded-lg font-medium text-zinc-400 hover:text-white transition";
+        }
+      }
+    });
+    window.initGeoGebra(appName, currentGeoGebraPreset);
+  };
+
+  window.loadGeoGebraPreset = function(presetKey) {
+    currentGeoGebraPreset = presetKey;
+    const api = window.ggbApplet;
+    const titleEl = $("ggb-canvas-title");
+    const subEl = $("ggb-canvas-sub");
+
+    const presetMeta = {
+      macro_variety: {
+        title: "I-Engine 3D Gröbner Variety Manifold Y*(E, G)",
+        sub: "3D closed-form equilibrium manifold with dynamic spot beacon (E, G, Y) and tangent plane."
+      },
+      wavelet_shock: {
+        title: "Morlet Wavelet Impulse & MaxEnt Shock Dampener",
+        sub: "Continuous L² wavelet shock decomposition comparing adaptive output against rigid collapse."
+      },
+      is_lm_system: {
+        title: "IS-LM Macroeconomic Equilibrium Intersection",
+        sub: "Intersection variety between investment-saving and liquidity-money supply equations."
+      },
+      clebsch_cubic: {
+        title: "Clebsch Diagonal Cubic Surface (Alfred Clebsch 1871)",
+        sub: "Smooth cubic surface possessing exactly 27 real lines: x³ + y³ + z³ + 1 - (x + y + z + 1)³ = 0."
+      },
+      whitney_umbrella: {
+        title: "Whitney Umbrella Pinch-Point Singular Manifold",
+        sub: "Classic algebraic pinch singularity with non-manifold line: x² - y²z = 0."
+      },
+      cas_algebra: {
+        title: "Symbolic CAS Solver (Gröbner Basis & Differentials)",
+        sub: "Automated polynomial reduction, partial derivatives, and macroeconomic system solving."
+      }
+    };
+
+    if (presetMeta[presetKey]) {
+      if (titleEl) titleEl.textContent = presetMeta[presetKey].title;
+      if (subEl) subEl.textContent = presetMeta[presetKey].sub;
+    }
+
+    if (!api) return;
+
+    try {
+      api.reset();
+      if (presetKey === "macro_variety") {
+        api.evalCommand("E_0 = 20");
+        api.evalCommand("G = 17");
+        api.evalCommand("lambda = 0.35");
+        api.evalCommand("b(x) = 1.2 / (1 + lambda * ln(If(x > 20, x / 20, 1)))");
+        api.evalCommand("Y(x, y) = (50 + y - b(x) * x) / 0.65");
+        api.evalCommand("Variety = Surface(u, v, Y(u, v), u, 15, 75, v, 10, 30)");
+        api.evalCommand("Spot = (20, 17, Y(20, 17))");
+        api.setColor("Variety", 168, 197, 218);
+        api.setColor("Spot", 245, 158, 11);
+        api.setPointSize("Spot", 7);
+      } else if (presetKey === "wavelet_shock") {
+        api.evalCommand("sigma = 4");
+        api.evalCommand("A = 30");
+        api.evalCommand("omega = 0.3");
+        api.evalCommand("Envelope(t) = A * exp(- (t - 19)^2 / (2 * sigma^2))");
+        api.evalCommand("Shock(t) = 20 + Envelope(t) * cos(omega * (t - 19))");
+        api.evalCommand("b_eff(t) = 1.2 / (1 + 0.35 * ln(If(Shock(t) > 20, Shock(t) / 20, 1)))");
+        api.evalCommand("Y_Adaptive(t) = (50 + 17 - b_eff(t) * Shock(t)) / 0.65");
+        api.evalCommand("Y_Rigid(t) = (50 + 17 - 1.2 * Shock(t)) / 0.65");
+        api.setColor("Shock", 245, 158, 11);
+        api.setColor("Y_Adaptive", 161, 227, 203);
+        api.setColor("Y_Rigid", 255, 107, 107);
+      } else if (presetKey === "clebsch_cubic") {
+        api.evalCommand("Clebsch: x^3 + y^3 + z^3 + 1 - (x + y + z + 1)^3 = 0");
+        api.setColor("Clebsch", 168, 197, 218);
+      } else if (presetKey === "whitney_umbrella") {
+        api.evalCommand("Whitney: x^2 - y^2 * z = 0");
+        api.setColor("Whitney", 161, 227, 203);
+      } else if (presetKey === "is_lm_system") {
+        api.evalCommand("IS: 0.5*y + 0.4*x + 1.2*20 = 17");
+        api.evalCommand("LM: -1.0*y + 0.5*x = 50");
+        api.evalCommand("Eq = Intersect(IS, LM)");
+        api.setColor("IS", 255, 107, 107);
+        api.setColor("LM", 168, 197, 218);
+        api.setColor("Eq", 245, 158, 11);
+      } else if (presetKey === "cas_algebra") {
+        api.evalCommand("sys := {0.5*r + 0.4*Y + 1.2*E = G, -r + 0.5*Y = 50}");
+        api.evalCommand("sol := Solve(sys, {r, Y})");
+        api.evalCommand("dY_dE := Derivative((50 + G - 1.2*E)/0.65, E)");
+        api.evalCommand("dY_dG := Derivative((50 + G - 1.2*E)/0.65, G)");
+      }
+      window.updateGeoGebraMetrics();
+    } catch (e) {
+      console.warn("GeoGebra preset execution notice:", e);
+    }
+  };
+
+  window.launchGeoGebraPreset = function(presetKey) {
+    window.setTab("geogebra");
+    const sel = $("ggb-preset-select");
+    if (sel) sel.value = presetKey;
+    setTimeout(() => {
+      window.loadGeoGebraPreset(presetKey);
+    }, 200);
+  };
+
+  window.syncGeoGebraParams = function() {
+    const e = parseFloat($("ggb-sl-e")?.value || "20");
+    const g = parseFloat($("ggb-sl-g")?.value || "17");
+    const l = parseFloat($("ggb-sl-lambda")?.value || "0.35");
+
+    if ($("ggb-val-e")) $("ggb-val-e").textContent = e.toFixed(1);
+    if ($("ggb-val-g")) $("ggb-val-g").textContent = g.toFixed(1);
+    if ($("ggb-val-lambda")) $("ggb-val-lambda").textContent = l.toFixed(2);
+
+    const api = window.ggbApplet;
+    if (api) {
+      try {
+        api.setValue("E_0", e);
+        api.setValue("G", g);
+        api.setValue("lambda", l);
+      } catch (err) {}
+    }
+    window.updateGeoGebraMetrics();
+  };
+
+  window.syncFromForecast = function() {
+    const fcE = state.forecastData?.asset?.last_price || 20.0;
+    const fcG = parseFloat($("fc-g-slider")?.value || "17.0");
+    const fcL = parseFloat($("fc-lambda-slider")?.value || "0.35");
+
+    if ($("ggb-sl-e")) $("ggb-sl-e").value = fcE;
+    if ($("ggb-sl-g")) $("ggb-sl-g").value = fcG;
+    if ($("ggb-sl-lambda")) $("ggb-sl-lambda").value = fcL;
+
+    window.syncGeoGebraParams();
+  };
+
+  window.plotTangentPlane = function() {
+    const api = window.ggbApplet;
+    if (!api) return;
+    try {
+      api.evalCommand("TangentPlane = Plane(Spot, Vector((1, 0, Derivative(Y, x)(20, 17))), Vector((0, 1, Derivative(Y, y)(20, 17))))");
+      api.setColor("TangentPlane", 99, 102, 241);
+    } catch (e) {
+      console.warn(e);
+    }
+  };
+
+  window.toggleGeoGebraEngine = function() {
+    isGeoGebraIframe = !isGeoGebraIframe;
+    const btn = $("btn-ggb-engine-toggle");
+    if (btn) {
+      btn.innerHTML = `<span>${isGeoGebraIframe ? "Switch to Applet Engine" : "Switch to Iframe Embed"}</span>`;
+    }
+    window.initGeoGebra(currentGeoGebraApp, currentGeoGebraPreset);
+  };
+
+  window.resetGeoGebraView = function() {
+    const api = window.ggbApplet;
+    if (api) {
+      try {
+        api.reset();
+        window.loadGeoGebraPreset(currentGeoGebraPreset);
+      } catch (e) {}
+    }
+  };
+
+  window.execCustomGeoGebraCommand = function() {
+    const input = $("ggb-cmd-input");
+    if (!input || !input.value.trim()) return;
+    const cmd = input.value.trim();
+    const api = window.ggbApplet;
+    if (api) {
+      try {
+        api.evalCommand(cmd);
+        const log = $("ggb-cmd-log");
+        if (log) {
+          const item = document.createElement("div");
+          item.className = "flex items-center justify-between text-xs py-1 border-b border-white/5";
+          item.innerHTML = `<span class="font-mono text-sky-300">${cmd}</span><span class="text-zinc-500 text-[10px]">Executed</span>`;
+          log.prepend(item);
+        }
+        input.value = "";
+      } catch (e) {
+        alert("GeoGebra execution message: " + e.message);
+      }
+    }
+  };
+
+  window.sendQuickCommand = function(cmd) {
+    const input = $("ggb-cmd-input");
+    if (input) input.value = cmd;
+    window.execCustomGeoGebraCommand();
+  };
+
+  window.updateGeoGebraMetrics = function() {
+    const e = parseFloat($("ggb-sl-e")?.value || "20");
+    const g = parseFloat($("ggb-sl-g")?.value || "17");
+    const l = parseFloat($("ggb-sl-lambda")?.value || "0.35");
+    const beff = 1.2 / (1.0 + l * Math.log(Math.max(1.0, e / 20.0)));
+    const y = (50.0 + g - beff * e) / 0.65;
+    const dYdG = 1.0 / 0.65;
+    const dYdE = -beff / 0.65;
+
+    if ($("ggb-kpi-y")) $("ggb-kpi-y").textContent = `${y.toFixed(2)} pts`;
+    if ($("ggb-kpi-multiplier")) $("ggb-kpi-multiplier").textContent = `+${dYdG.toFixed(3)}x`;
+    if ($("ggb-kpi-drag")) $("ggb-kpi-drag").textContent = `${dYdE.toFixed(3)} pts/$`;
+  };
+
   // ---------------------------------------------------------------- INIT
   (async () => {
     const hash = window.location.hash.replace("#", "");
-    if (hash === "validation" || hash === "simulation" || hash === "forecast" || hash === "strategy") {
+    if (hash === "validation" || hash === "simulation" || hash === "forecast" || hash === "strategy" || hash === "geogebra") {
       setTab(hash);
     }
     await runForecast();

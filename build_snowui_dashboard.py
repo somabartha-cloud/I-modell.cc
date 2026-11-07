@@ -335,6 +335,10 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recompute">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
+        <a href="https://www.geogebra.org/3d" target="_blank" class="hidden sm:flex h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white hover:border-[#383838] transition-colors font-medium text-xs items-center gap-1.5" title="Open GeoGebra 3D Calculator">
+          <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>GeoGebra 3D ↗</span>
+        </a>
 
         <a href="/" target="_blank" class="hidden md:flex h-8 px-3 rounded-lg bg-white text-black hover:bg-slate-200 transition-colors font-bold text-xs items-center gap-1.5 shadow-sm">
           <span>I-Engine</span>
@@ -869,6 +873,9 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   <div class="font-bold text-white">Algebraic Geometry:</div>
                   <a href="https://link.springer.com/book/10.1007/978-3-642-37956-7" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
                     <span>Shafarevich: Basic Algebraic Geometry</span> ↗
+                  </a>
+                  <a href="https://www.geogebra.org/3d" target="_blank" class="text-sky-400 hover:underline flex items-center gap-1">
+                    <span>GeoGebra 3D Dynamic Surface Grapher</span> ↗
                   </a>
                 </div>
               </div>
