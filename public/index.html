@@ -217,11 +217,11 @@
         <div class="space-y-0.5">
           <div onclick="window.setTab('forecast')" class="sidebar-pill text-zinc-400 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Overview</span>
+            <span>Live Forecast</span>
           </div>
           <div onclick="window.setTab('simulation')" class="sidebar-pill text-zinc-400 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Projects</span>
+            <span>Gröbner Variety</span>
           </div>
         </div>
       </div>
@@ -231,20 +231,20 @@
         <div class="px-2.5 text-[11px] font-medium text-zinc-500">Dashboards</div>
         <div class="space-y-0.5">
           <button id="nav-btn-forecast" onclick="window.setTab('forecast')" class="w-full sidebar-pill active">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10H12V2z"/></svg>
-            <span>Default</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Live Forecast</span>
           </button>
-          <button onclick="window.setTab('forecast')" class="w-full sidebar-pill">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span>eCommerce</span>
+          <button id="nav-btn-validation" onclick="window.setTab('validation')" class="w-full sidebar-pill">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Regime Validation</span>
           </button>
           <button id="nav-btn-simulation" onclick="window.setTab('simulation')" class="w-full sidebar-pill">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span>Projects</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span>Wavelet Simulator</span>
           </button>
           <button id="nav-btn-strategy" onclick="window.setTab('strategy')" class="w-full sidebar-pill">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
-            <span>Online Courses</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Quant Strategy</span>
           </button>
           <button id="nav-btn-geogebra" onclick="window.setTab('geogebra')" class="w-full sidebar-pill text-indigo-300 hover:text-white">
             <svg class="h-4 w-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
@@ -254,33 +254,25 @@
         </div>
       </div>
 
-      <!-- Pages Section -->
+      <!-- Pages & Labs Section -->
       <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Pages</div>
+        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Pages &amp; Labs</div>
         <div class="space-y-0.5 text-xs text-zinc-400">
-          <div onclick="window.setTab('validation')" class="sidebar-pill cursor-pointer">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>User Profile</span>
-          </div>
-          <div onclick="window.setTab('forecast')" class="sidebar-pill cursor-pointer">
+          <div onclick="window.toggleAlgoGuide(true)" class="sidebar-pill cursor-pointer">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Overview</span>
+            <span>Model Guide</span>
           </div>
           <div onclick="window.setTab('simulation')" class="sidebar-pill cursor-pointer">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Projects</span>
+            <span>3D Variety</span>
           </div>
           <div onclick="window.setTab('strategy')" class="sidebar-pill cursor-pointer">
             <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Campaigns</span>
-          </div>
-          <div onclick="window.toggleAlgoGuide(true)" class="sidebar-pill cursor-pointer">
-            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Documents</span>
+            <span>Backtest Engine</span>
           </div>
           <a href="/math-lab" class="sidebar-pill text-indigo-300 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
-            <span>Hilbert Lab ↗</span>
+            <span>Hilbert-Gröbner Lab ↗</span>
           </a>
         </div>
       </div>
@@ -349,7 +341,7 @@
         <div class="flex items-center gap-2 text-xs font-medium text-zinc-500 ml-1">
           <span class="text-zinc-400 hover:text-white cursor-pointer" onclick="window.setTab('forecast')">Dashboards</span>
           <span class="text-zinc-600">/</span>
-          <span id="breadcrumb-current-tab" class="text-zinc-200">Default</span>
+          <span id="breadcrumb-current-tab" class="text-zinc-200">Live Forecast</span>
         </div>
       </div>
 
@@ -541,17 +533,17 @@
         <!-- ============================================================ TAB 1: DEFAULT BENTO DASHBOARD (ByeWind / SnowUI Style) -->
         <div id="view-forecast" class="space-y-6">
 
-          <!-- Header: eCommerce Title & Simulation Parameters Quick Pill -->
+          <!-- Header: Macroeconomic Title & Simulation Parameters Quick Pill -->
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 class="text-xl font-bold tracking-tight text-white">eCommerce</h1>
-              <p class="text-xs text-zinc-400 font-medium">Real-time macroeconomic equilibrium variety & systematic transmission telemetry.</p>
+              <h1 class="text-xl font-bold tracking-tight text-white">Live Macroeconomic Forecast</h1>
+              <p class="text-xs text-zinc-400 font-medium">Real-time general equilibrium variety & systematic energy shock transmission telemetry.</p>
             </div>
             
             <!-- Simulation Controls Quick Bar Toggle -->
             <div class="flex items-center gap-2">
               <button onclick="window.toggleSimControls()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 transition cursor-pointer select-none">
-                <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 <span>Parameters:</span>
                 <span id="badge-sim-summary" class="font-mono text-white text-[11px]">NG=F · 12M · λ=0.35 · G=17.0</span>
                 <svg id="icon-sim-toggle" class="h-3.5 w-3.5 text-zinc-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
@@ -617,58 +609,58 @@
             <!-- Left: 2x2 Bento Metric Grid (col-span-5) -->
             <div class="lg:col-span-5 grid grid-cols-2 gap-4">
               
-              <!-- Card 1: Top-Left LIGHT CARD (Customers 3,781) -->
+              <!-- Card 1: Top-Left LIGHT CARD (Real GDP Output) -->
               <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">Customers</div>
+                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">Real GDP Output</div>
                   <div class="mt-3">
-                    <span id="fc-card-val-1" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">3,781</span>
+                    <span id="fc-card-val-1" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">99.4 pts</span>
                   </div>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
-                  <span id="fc-card-sub-1" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">+11.01% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-gdp" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">99.4 pts</span>
+                  <span id="fc-card-sub-1" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">+1.4 pts vs Rigid <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-gdp" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">Pre-shock = 100</span>
                 </div>
               </div>
 
-              <!-- Card 2: Top-Right DARK CARD (Orders 1,219) -->
+              <!-- Card 2: Top-Right DARK CARD (Rolling Hurst Exponent) -->
               <div class="snow-card p-5 flex flex-col justify-between rounded-[20px]">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Orders</div>
+                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Rolling Hurst Exponent</div>
                   <div class="mt-3">
-                    <span id="fc-card-val-2" class="text-3xl font-bold tracking-tight text-white font-sans">1,219</span>
+                    <span id="fc-card-val-2" class="text-3xl font-bold tracking-tight text-white font-sans">0.91</span>
                   </div>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
-                  <span id="fc-card-sub-2" class="text-zinc-400 font-semibold text-[12px] flex items-center gap-1">-0.03% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg></span>
-                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">H = 0.84</span>
+                  <span id="fc-card-sub-2" class="text-sky-300 font-semibold text-[12px] flex items-center gap-1">Persistent Memory <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">H &ge; 0.50</span>
                 </div>
               </div>
 
-              <!-- Card 3: Bottom-Left DARK CARD (Revenue $695) -->
+              <!-- Card 3: Bottom-Left DARK CARD (Fiscal Policy Stance G) -->
               <div class="snow-card p-5 flex flex-col justify-between rounded-[20px]">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Revenue</div>
+                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Fiscal Stance (G)</div>
                   <div class="mt-3">
-                    <span id="fc-card-val-3" class="text-3xl font-bold tracking-tight text-white font-sans">$695</span>
+                    <span id="fc-card-val-3" class="text-3xl font-bold tracking-tight text-white font-sans">$17.0B</span>
                   </div>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
-                  <span id="fc-card-sub-3" class="text-zinc-400 font-semibold text-[12px] flex items-center gap-1">+15.03% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">G = 17.0</span>
+                  <span id="fc-card-sub-3" class="text-emerald-400 font-semibold text-[12px] flex items-center gap-1">Multiplier +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">&part;Y/&part;G</span>
                 </div>
               </div>
 
-              <!-- Card 4: Bottom-Right LIGHT CARD (Growth 30.1%) -->
+              <!-- Card 4: Bottom-Right LIGHT CARD (MaxEnt Elasticity Lambda) -->
               <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">Growth</div>
+                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">MaxEnt Elasticity (&lambda;)</div>
                   <div class="mt-3">
-                    <span id="fc-card-val-4" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">30.1%</span>
+                    <span id="fc-card-val-4" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">0.35 &lambda;</span>
                   </div>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
-                  <span id="fc-card-sub-4" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">+6.08% <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-sub-4" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">Adaptive Buffer <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
                   <span id="fc-card-regime" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">TREND</span>
                 </div>
               </div>
@@ -692,24 +684,24 @@
           <!-- ======================== ROW 2: REVENUE SMOOTH WAVE + REVENUE BY LOCATION ======================== -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- Left: Revenue Wave Line Chart (col-span-8) -->
+            <!-- Left: Macro Output Trajectory Line Chart (col-span-8) -->
             <div class="lg:col-span-8 snow-card p-6 flex flex-col justify-between rounded-[20px]">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-4">
-                  <h2 class="text-sm font-semibold tracking-tight text-white">Revenue</h2>
+                  <h2 class="text-sm font-semibold tracking-tight text-white">Macroeconomic Output Trajectory $Y^*(t)$</h2>
                   <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>• Current Week <b class="text-white font-mono font-normal ml-0.5">$58,211</b></span>
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-500"></span>• Previous Week <b class="text-zinc-300 font-mono font-normal ml-0.5">$68,768</b></span>
+                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>• Adaptive I-Engine <b class="text-white font-mono font-normal ml-0.5">$102.4B</b></span>
+                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-500"></span>• Rigid Baseline <b class="text-zinc-300 font-mono font-normal ml-0.5">$96.8B</b></span>
                   </div>
                 </div>
               </div>
               <div id="chart-fc-revenue-wave" class="w-full h-[240px] mt-2"></div>
             </div>
 
-            <!-- Right: Revenue by Location (col-span-4) -->
+            <!-- Right: Transmission by Energy Hub (col-span-4) -->
             <div class="lg:col-span-4 snow-card p-6 flex flex-col justify-between rounded-[20px] space-y-4">
               <div>
-                <h2 class="text-sm font-semibold tracking-tight text-white">Revenue by Location</h2>
+                <h2 class="text-sm font-semibold tracking-tight text-white">Transmission by Energy Hub</h2>
               </div>
 
               <!-- World Map Vector Silhouette with Pinpoints -->
@@ -732,44 +724,44 @@
 
               <!-- City Progress Bars -->
               <div class="space-y-3 pt-1">
-                <!-- New York -->
+                <!-- Henry Hub -->
                 <div>
                   <div class="flex items-center justify-between text-xs mb-1 font-medium">
-                    <span class="text-zinc-300">New York</span>
-                    <span class="text-white font-mono">72K</span>
+                    <span class="text-zinc-300">Henry Hub (US Gas)</span>
+                    <span class="text-white font-mono">72 pts</span>
                   </div>
                   <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
                     <div id="bar-loc-ny" class="h-full bg-white rounded-full transition-all duration-500" style="width: 72%;"></div>
                   </div>
                 </div>
 
-                <!-- San Francisco -->
+                <!-- TTF Europe -->
                 <div>
                   <div class="flex items-center justify-between text-xs mb-1 font-medium">
-                    <span class="text-zinc-300">San Francisco</span>
-                    <span class="text-white font-mono">39K</span>
+                    <span class="text-zinc-300">TTF (European Gas)</span>
+                    <span class="text-white font-mono">39 pts</span>
                   </div>
                   <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
                     <div id="bar-loc-sf" class="h-full bg-white rounded-full transition-all duration-500" style="width: 39%;"></div>
                   </div>
                 </div>
 
-                <!-- Sydney -->
+                <!-- Brent Crude -->
                 <div>
                   <div class="flex items-center justify-between text-xs mb-1 font-medium">
-                    <span class="text-zinc-300">Sydney</span>
-                    <span class="text-white font-mono">25K</span>
+                    <span class="text-zinc-300">Brent Crude (Global)</span>
+                    <span class="text-white font-mono">61 pts</span>
                   </div>
                   <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                    <div id="bar-loc-syd" class="h-full bg-white rounded-full transition-all duration-500" style="width: 25%;"></div>
+                    <div id="bar-loc-syd" class="h-full bg-white rounded-full transition-all duration-500" style="width: 61%;"></div>
                   </div>
                 </div>
 
-                <!-- Singapore -->
+                <!-- JKM LNG -->
                 <div>
                   <div class="flex items-center justify-between text-xs mb-1 font-medium">
-                    <span class="text-zinc-300">Singapore</span>
-                    <span class="text-white font-mono">61K</span>
+                    <span class="text-zinc-300">JKM LNG (Asia)</span>
+                    <span class="text-white font-mono">25 pts</span>
                   </div>
                   <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
                     <div id="bar-loc-sg" class="h-full bg-white rounded-full transition-all duration-500" style="width: 61%;"></div>
@@ -2059,15 +2051,21 @@
       if ($("hdr-hurst-val")) $("hdr-hurst-val").textContent = fmt(reg.hurst_exponent, 2);
       if ($("hdr-vji-val")) $("hdr-vji-val").textContent = `${fmt(reg.volatility_jump_index, 2)}x`;
 
-      // Top 2x2 Bento Cards
-      if ($("fc-card-val-1")) $("fc-card-val-1").textContent = "3,781";
-      if ($("fc-card-val-2")) $("fc-card-val-2").textContent = "1,219";
-      if ($("fc-card-val-3")) $("fc-card-val-3").textContent = "$695";
-      if ($("fc-card-val-4")) $("fc-card-val-4").textContent = "30.1%";
+      // Top 2x2 Bento Cards with authentic Macroeconomic values
+      if ($("fc-card-val-1")) $("fc-card-val-1").textContent = `${fmt(data.forward_metrics.projected_gdp_trough, 1)} pts`;
+      if ($("fc-card-sub-1")) $("fc-card-sub-1").innerHTML = `+${fmt(data.forward_metrics.resilience_points_saved, 1)} pts vs Rigid <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-gdp")) $("fc-card-gdp").textContent = "Pre-shock = 100";
 
-      if ($("fc-card-gdp")) $("fc-card-gdp").textContent = `${fmt(data.forward_metrics.projected_gdp_trough, 1)} pts`;
-      if ($("fc-card-hurst")) $("fc-card-hurst").textContent = `H = ${fmt(reg.hurst_exponent, 2)}`;
-      if ($("fc-card-vji")) $("fc-card-vji").textContent = `G = ${G.toFixed(1)}`;
+      if ($("fc-card-val-2")) $("fc-card-val-2").textContent = fmt(reg.hurst_exponent, 2);
+      if ($("fc-card-sub-2")) $("fc-card-sub-2").innerHTML = `${reg.is_persistent ? "Persistent Memory" : "Turbulent Memory"} <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-hurst")) $("fc-card-hurst").textContent = reg.is_persistent ? "H ≥ 0.50" : "H < 0.50";
+
+      if ($("fc-card-val-3")) $("fc-card-val-3").textContent = `$${G.toFixed(1)}B`;
+      if ($("fc-card-sub-3")) $("fc-card-sub-3").innerHTML = `Multiplier +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-vji")) $("fc-card-vji").textContent = "∂Y/∂G";
+
+      if ($("fc-card-val-4")) $("fc-card-val-4").textContent = `${lambda.toFixed(2)} λ`;
+      if ($("fc-card-sub-4")) $("fc-card-sub-4").innerHTML = `Adaptive Buffer <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
       if ($("fc-card-regime")) $("fc-card-regime").textContent = isTrend ? "TREND" : "SHOCK";
 
       // Location Progress Bars dynamically scaled
