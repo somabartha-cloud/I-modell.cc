@@ -612,126 +612,777 @@
 
       </div>
 
-      <!-- ============================================================ WORKSTATION 1: LEARNING ACADEMY -->
+            <!-- ============================================================ WORKSTATION 1: COMPREHENSIVE LEARNING ACADEMY -->
       <div id="pane-academy" class="workstation-pane hidden space-y-6">
-        <div class="bento-card p-7 space-y-3">
-          <span class="rounded-lg bg-[#181818] border border-[#2b2b2b] text-snow-blueAccent px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            🎓 Interactive Curriculum
-          </span>
-          <h2 class="text-2xl font-extrabold text-white tracking-tight">From Absolute Bases to Real-World Uses</h2>
-          <p class="text-xs text-snow-textMuted font-medium max-w-3xl leading-relaxed">
-            Explore fundamental mathematical concepts step-by-step—from vectors and infinite function spaces, to multivariable polynomial ideals, Buchberger elimination, operator spectra, and macroeconomic geometry.
+        
+        <!-- Academy Hero Bento Banner -->
+        <div class="bento-card p-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="rounded-lg bg-[#181818] border border-[#2b2b2b] text-snow-blueAccent px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+              🎓 Structured Learning Pathways · Beginner to Advanced
+            </span>
+            <div class="flex items-center gap-2 text-xs text-snow-textMuted">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span>26 Curated Modules</span>
+              <span class="text-snow-textSubtle">·</span>
+              <span>MIT OCW &amp; Harvard OpenCourseWare Links</span>
+            </div>
+          </div>
+          
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            From High School Foundations to Hilbert Spaces, Gröbner Bases &amp; Quant Finance
+          </h2>
+          <p class="text-xs text-snow-textMuted font-medium max-w-4xl leading-relaxed">
+            A comprehensive, rigorous curriculum bridging pure algebra, infinite-dimensional functional analysis, and stochastic calculus. Each module integrates theoretical definitions, crisp mathematical formulations, curated free textbooks from MIT, Harvard, and Springer, and live interactive simulators.
           </p>
+
+          <!-- Interactive Track Filter Tabs & Search -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2b2b2b]">
+            <div class="inline-flex rounded-xl bg-[#181818] border border-[#2b2b2b] p-1 text-xs">
+              <button id="academy-filter-all" onclick="filterAcademy('all')" class="px-3.5 py-1.5 rounded-lg font-bold bg-[#282828] text-white transition-all shadow-sm">All Modules (26)</button>
+              <button id="academy-filter-track1" onclick="filterAcademy('track1')" class="px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all">I. Algebra &amp; Gröbner (9)</button>
+              <button id="academy-filter-track2" onclick="filterAcademy('track2')" class="px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all">II. Analysis &amp; Hilbert (12)</button>
+              <button id="academy-filter-track3" onclick="filterAcademy('track3')" class="px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all">III. Quant &amp; Stochastics (5)</button>
+            </div>
+
+            <!-- Instant Search Input -->
+            <div class="flex items-center gap-2 bg-[#181818] border border-[#2b2b2b] rounded-xl px-3 py-1.5 text-xs text-snow-textMuted w-64">
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="academy-search-input" type="text" oninput="searchAcademyCards(this.value)" placeholder="Search topic, formula, or author..." class="bg-transparent text-white outline-none w-full text-xs placeholder:text-snow-textSubtle" />
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          <!-- Pin 1 -->
-          <div class="bento-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <span class="rounded bg-[#181818] text-snow-textMuted px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Level 1 · Absolute Basics</span>
-              <h3 class="text-base font-extrabold text-white">1. Vectors &rarr; Infinite-Dimensional Function Spaces</h3>
-              <p class="text-xs text-snow-textMuted leading-relaxed">
-                A vector \(\vec{u} \in \mathbb{R}^n\) has finite coordinates. A <b>continuous function</b> \(f(x)\) on \([a, b]\) has <i>infinitely many</i> continuum coordinates—one value at every single point \(x\).
-              </p>
-              <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828]">
-                \(\langle f, g \rangle = \int_a^b f(x) \overline{g(x)} dx\)
-              </div>
-            </div>
-            <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-              Test Orthogonality Live &rarr;
-            </button>
+        <!-- ============================================================ TRACK I: ALGEBRA & GRÖBNER -->
+        <div id="section-track1" class="academy-track-section space-y-4">
+          <div class="flex items-center gap-3 px-1">
+            <span class="h-2 w-2 rounded-full bg-snow-blueAccent"></span>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Track I: Geometric &amp; Algebraic Foundations (The Road to Gröbner Bases)</h3>
           </div>
 
-          <!-- Pin 2 -->
-          <div class="bento-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <span class="rounded bg-[#181818] text-snow-textMuted px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Level 2 · Foundations</span>
-              <h3 class="text-base font-extrabold text-white">2. Ideals &amp; Real Algebraic Varieties</h3>
-              <p class="text-xs text-snow-textMuted leading-relaxed">
-                Polynomial equations generate an <b>ideal</b> \(I = \langle f_1, \dots, f_s \rangle\) inside \(\mathbb{R}[x_1, \dots, x_n]\). Its simultaneous zero set forms the geometric <b>Variety</b> \(V(I)\).
-              </p>
-              <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828]">
-                \(V(I) = \{ p \in \mathbb{R}^n : f(p) = 0, \; \forall f \in I \}\)
-              </div>
-            </div>
-            <button onclick="loadPresetFromSidebar('circle_hyperbola_2d')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-              Auto-Graph Circle &amp; Hyperbola &rarr;
-            </button>
-          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
 
-          <!-- Pin 3 -->
-          <div class="bento-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <span class="rounded bg-[#181818] text-snow-textMuted px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Level 3 · Computational Engine</span>
-              <h3 class="text-base font-extrabold text-white">3. Gröbner Bases &amp; S-Polynomials</h3>
-              <p class="text-xs text-snow-textMuted leading-relaxed">
-                Multivariable polynomial division requires a <b>monomial order</b>. Buchberger's algorithm forms S-polynomials to cancel leading terms until all reductions leave zero remainder!
-              </p>
-              <div class="rounded-xl bg-[#181818] p-3 text-xs text-snow-blueAccent border border-[#282828]">
-                \[ S(f_i, f_j) = \frac{\mathrm{lcm}}{\mathrm{LT}_i} f_i - \frac{\mathrm{lcm}}{\mathrm{LT}_j} f_j \]
+            <!-- Card I.1 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="polynomials operations high school roots vieta factor theorem algebra">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.1 · Level 1</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">Beginner</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Polynomials &amp; Fundamental Operations</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  High-school foundations: multinomial expressions, expansion, Euclidean division in one variable, Vieta's formulas relating coefficients to roots, and the Factor Theorem \(P(r)=0 \iff (x-r) \mid P(x)\).
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(P(x) = a_n x^n + \dots + a_0 = a_n \prod_{i=1}^n (x - r_i)\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free Resource:</div>
+                  <a href="https://ocw.mit.edu/courses/mathematics/" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>MIT OCW Precalculus &amp; Algebra</span> ↗
+                  </a>
+                </div>
               </div>
-            </div>
-            <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-              Watch Step-by-Step S-Poly Reduction &rarr;
-            </button>
-          </div>
-
-          <!-- Pin 4 -->
-          <div class="bento-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <span class="rounded bg-[#181818] text-snow-textMuted px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Level 4 · Function Spaces</span>
-              <h3 class="text-base font-extrabold text-white">4. Gram-Schmidt &amp; Parseval Energy</h3>
-              <p class="text-xs text-snow-textMuted leading-relaxed">
-                Standard powers \(\{1, x, x^2, \dots\}\) overlap heavily. Gram-Schmidt recursively subtracts orthogonal projections to forge the Legendre polynomials.
-              </p>
-              <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828]">
-                Parseval: \(\|f\|^2 = \sum |c_k|^2\)
-              </div>
-            </div>
-            <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-              Run Gram-Schmidt &amp; Parseval Meter &rarr;
-            </button>
-          </div>
-
-          <!-- Pin 5 -->
-          <div class="bento-card p-6 flex flex-col justify-between space-y-4">
-            <div class="space-y-3">
-              <span class="rounded bg-[#181818] text-snow-textMuted px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Level 5 · Quantum Operators</span>
-              <h3 class="text-base font-extrabold text-white">5. Self-Adjoint Operators &amp; Heisenberg</h3>
-              <p class="text-xs text-snow-textMuted leading-relaxed">
-                The Hamiltonian \(H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\) has real eigenvalues and orthogonal eigenfunctions, satisfying \(\Delta x \cdot \Delta p \ge \hbar / 2\).
-              </p>
-              <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828]">
-                \(\Delta x \cdot \Delta p \ge 0.5000\)
-              </div>
-            </div>
-            <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-              Solve Tunneling &amp; Uncertainty &rarr;
-            </button>
-          </div>
-
-          <!-- Pin 6 -->
-          <div class="bento-card p-6 flex flex-col justify-between space-y-4 border border-snow-blueAccent/30">
-            <div class="space-y-3">
-              <span class="rounded bg-snow-blueAccent/20 text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Level 6 · Applied Uses</span>
-              <h3 class="text-base font-extrabold text-white">6. Real-World Uses: I-Engine Macro-Geometry</h3>
-              <p class="text-xs text-snow-textMuted leading-relaxed">
-                Gröbner bases eliminate interest rate \(r\) from the nonlinear IS-LM system under \(\mathrm{lex}(r > Y > E > G)\), while \(L^2\) Morlet wavelets damp energy price shocks.
-              </p>
-              <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] font-mono text-xs text-snow-blueAccent">
-                \(Y^*(E, G) = \frac{aM + hG - hb_{\text{eff}}E}{h(1-c) + ak}\)
-              </div>
-            </div>
-            <div class="space-y-2">
-              <button onclick="loadPresetFromSidebar('macro_islm_4d')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
-                Auto-Graph Macro IS-LM &rarr;
+              <button onclick="loadPresetFromSidebar('cubic_roots_1d')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Solve 1D Cubic Roots Live &rarr;
               </button>
-              <a href="/" target="_blank" class="block w-full rounded-xl bg-[#2a2a2a] hover:bg-[#333333] text-white font-bold text-xs py-2.5 transition-all text-center">
-                Launch Main I-Engine Platform ↗
-              </a>
             </div>
+
+            <!-- Card I.2 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="systems linear equations matrices gaussian elimination rank nullity strang">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.2 · Level 2</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">Beginner</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Systems of Linear Equations &amp; Matrices</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Moving from single equations to simultaneous linear systems. Gaussian elimination, row echelon forms, matrix multiplication, determinants, and the Rank-Nullity theorem.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(A\mathbf{x} = \mathbf{b} \iff \mathrm{rref}([A \mid \mathbf{b}])\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free MIT Course:</div>
+                  <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Gilbert Strang: Linear Algebra (MIT 18.06)</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('bridge')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                View Quotient Matrix Operators &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.3 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="vector spaces bases linear independence span transformations">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.3 · Level 3</span>
+                  <span class="rounded-full bg-sky-400/10 text-sky-400 border border-sky-400/20 px-2 py-0.5 text-[10px] font-bold">Intermediate</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Vector Spaces &amp; Bases</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Axiomatic vector spaces over fields, linear independence \(\sum c_i v_i = 0 \implies c_i = 0\), spanning sets, coordinate representations, and linear transformations \(T: V \to W\).
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(\mathrm{span}\{v_1, \dots, v_k\} = \left\{ \sum_{i=1}^k c_i v_i \mid c_i \in k \right\}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Textbook Reference:</div>
+                  <a href="https://math.mit.edu/~gs/linearalgebra/" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Intro to Linear Algebra, Strang</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Test Monomial Bases Live &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.4 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="rings fields abstract algebra commutative polynomial ring k[x]">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.4 · Level 4</span>
+                  <span class="rounded-full bg-sky-400/10 text-sky-400 border border-sky-400/20 px-2 py-0.5 text-[10px] font-bold">Intermediate</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Rings &amp; Fields (Abstract Algebra)</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Fields \(k = \mathbb{R}, \mathbb{C}\) where division is defined. Commutative rings with unity, integral domains, and the multivariate polynomial ring \(k[x_1, \dots, x_n]\).
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(f \in k[x_1, \dots, x_n] \implies f = \sum_{\alpha} c_\alpha x_1^{\alpha_1} \cdots x_n^{\alpha_n}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Harvard Course:</div>
+                  <a href="https://projects.iq.harvard.edu/algebra" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Harvard Abstract Algebra (Benedict Gross)</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('autograph')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Input Polynomial Ring Variables &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.5 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="ideals polynomial rings generators membership cox little oshea">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.5 · Level 5</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Advanced</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Ideals in Polynomial Rings</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  An ideal \(I \subset R\) is closed under addition and absorbs multiplication: \(r \cdot i \in I\). Generated by polynomials \(\langle f_1, \dots, f_s \rangle\). The central Ideal Membership Problem: is \(f \in I\)?
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(I = \langle f_1, \dots, f_s \rangle = \left\{ \sum_{i=1}^s h_i f_i \;\middle|\; h_i \in R \right\}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Classic Reference:</div>
+                  <a href="https://link.springer.com/book/10.1007/978-3-319-16721-3" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Ideals, Varieties &amp; Algorithms (Cox, Little, O'Shea)</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Test Ideal Generators Live &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.6 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="multivariate division monomial orders lex grlex grevlex remainder">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.6 · Level 6</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Advanced</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Multivariate Division &amp; Monomial Orders</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Why 1D division fails in \(\ge 2\) variables. Establishing well-ordered monomial orders: lexicographic (`lex`), graded lex (`grlex`), and graded reverse lex (`grevlex`), computing multivariable remainders.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(\mathrm{LM}(f) = x^\alpha \succ x^\beta \iff \text{first non-zero } \alpha_i - \beta_i > 0\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Theory Guide:</div>
+                  <a href="https://link.springer.com/book/10.1007/978-3-319-16721-3" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Cox, Little, O'Shea: Chapter 2 Monomial Orders</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Toggle Orderings (lex/grlex/grevlex) &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.7 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="hilbert basis theorem ascending chain condition noetherian finite generation">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.7 · Level 7</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Hilbert's Basis Theorem</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The Ascending Chain Condition (ACC). Proof that if ring \(R\) is Noetherian, then \(R[x_1, \dots, x_n]\) is Noetherian, guaranteeing that <i>every</i> polynomial ideal is finitely generated!
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(I_1 \subseteq I_2 \subseteq \dots \implies \exists N : I_N = I_{N+1} = \dots\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Graduate Algebra:</div>
+                  <a href="https://link.springer.com/book/10.1007/978-1-4612-5350-1" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>David Eisenbud: Commutative Algebra</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Inspect Finite Basis Count &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.8 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="algebraic varieties geometry zero locus zariski nullstellensatz clebsch">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.8 · Level 8</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Algebraic Varieties (Algebraic Geometry)</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The geometric zero locus \(V(I)\). Hilbert's Nullstellensatz connecting algebra and geometry. Real algebraic varieties in \(\mathbb{R}^3\), such as spheres, tori, and the Clebsch cubic surface.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(V(I) = \{ p \in \mathbb{R}^n \mid f(p) = 0, \; \forall f \in I \}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Algebraic Geometry:</div>
+                  <a href="https://link.springer.com/book/10.1007/978-3-642-37956-7" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Shafarevich: Basic Algebraic Geometry</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="loadPresetFromSidebar('clebsch_surface_3d')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Render 3D Clebsch Surface &rarr;
+              </button>
+            </div>
+
+            <!-- Card I.9 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track1" data-keywords="buchberger algorithm grobner basis s-polynomials elimination syzygy">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">I.9 · Level 9</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Buchberger's Algorithm &amp; Gröbner Bases</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Formation of S-polynomials to cancel leading monomials. Buchberger's criterion: \(G\) is a Gröbner basis iff all S-polynomial remainders vanish. Exact non-linear elimination theory.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ S(f_i, f_j) = \frac{\mathrm{lcm}}{\mathrm{LT}_i} f_i - \frac{\mathrm{lcm}}{\mathrm{LT}_j} f_j, \quad \overline{S}^G = 0 \]
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Original Paper:</div>
+                  <a href="https://link.springer.com/article/10.1007/BF01201886" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
+                    <span>Bruno Buchberger: An Algorithm for Finding a Basis (1965)</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
+                Step Through Buchberger Live &rarr;
+              </button>
+            </div>
+
           </div>
         </div>
+
+        <!-- ============================================================ TRACK II: ANALYSIS & HILBERT SPACE -->
+        <div id="section-track2" class="academy-track-section space-y-4 pt-4">
+          <div class="flex items-center gap-3 px-1">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Track II: Analysis &amp; Functional Analysis (The Road to Hilbert Space)</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+            <!-- Card II.1 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="functions limits continuity epsilon delta calculus behavior">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.1 · Level 1</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">Beginner</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Functions, Limits &amp; Continuity</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Rigorous \((\epsilon, \delta)\) definition of limits. Continuous functions, Intermediate Value Theorem, domain boundaries, and asymptotic behavior as \(x \to \infty\).
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\forall \epsilon > 0, \exists \delta > 0 : 0 < |x - c| < \delta \implies |f(x) - L| < \epsilon\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free Course:</div>
+                  <a href="https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.01 Single Variable Calculus</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="loadPresetFromSidebar('cubic_roots_1d')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Analyze 1D Real Functions &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.2 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="differential calculus derivatives taylor series strang greeks">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.2 · Level 2</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">Beginner</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Differential Calculus &amp; Taylor Expansions</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The derivative as best linear approximation, chain rule, tangent hyperplanes, and Taylor polynomial expansions approximating arbitrary nonlinear curves.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + R_n(x)\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free Textbook:</div>
+                  <a href="https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/pages/open-textbook/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Calculus, Gilbert Strang (MIT Open Textbook)</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Test Approximation Polynomials &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.3 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="integral calculus riemann sums ftc parts substitution">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.3 · Level 3</span>
+                  <span class="rounded-full bg-sky-400/10 text-sky-400 border border-sky-400/20 px-2 py-0.5 text-[10px] font-bold">Intermediate</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Integral Calculus &amp; Fundamental Theorem</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Riemann partition sums, the Fundamental Theorem of Calculus relating derivatives and integrals, integration by parts, and integration over multidimensional regions.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\int_a^b f(x) dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i^*) \Delta x = F(b) - F(a)\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free MIT Course:</div>
+                  <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.02 Multivariable Calculus</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Explore L² Continuous Integrals &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.4 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="complex numbers euler formula imaginary plane c">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.4 · Level 4</span>
+                  <span class="rounded-full bg-sky-400/10 text-sky-400 border border-sky-400/20 px-2 py-0.5 text-[10px] font-bold">Intermediate</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Complex Numbers &amp; Euler's Formula</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The imaginary unit \(i^2 = -1\), Euler's formula \(e^{i\theta} = \cos\theta + i\sin\theta\), polar representations \(z = r e^{i\theta}\), and roots of unity on the unit circle.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(e^{i\theta} = \cos\theta + i\sin\theta, \quad |z|^2 = z \bar{z}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">MIT Complex Analysis:</div>
+                  <a href="https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.04 Complex Variables</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('bridge')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                View Complex Roots in Stickelberger &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.5 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="differential equations odes oscillators harmonic schrodinger">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.5 · Level 5</span>
+                  <span class="rounded-full bg-sky-400/10 text-sky-400 border border-sky-400/20 px-2 py-0.5 text-[10px] font-bold">Intermediate</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Differential Equations (ODEs) &amp; Oscillators</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  First and second-order linear differential equations with constant coefficients, characteristic polynomials, harmonic oscillators, and boundary value eigenvalue problems.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi = E\psi\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free Course:</div>
+                  <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.03SC Differential Equations</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Solve Harmonic Potentials Live &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.6 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="measure theory lebesgue integral sigma algebra tao monotone convergence">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.6 · Level 6</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Advanced</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Measure Theory &amp; The Lebesgue Integral</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Why Riemann integration fails on pointwise limits (e.g. Dirichlet's indicator function). \(\sigma\)-algebras, Lebesgue measure \(\mu(E)\), and the Dominated Convergence Theorem.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\int_E f d\mu = \lim_{n \to \infty} \sum_{k} y_k \cdot \mu(f^{-1}([y_k, y_{k+1})))\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Free Tao Monograph:</div>
+                  <a href="https://terrytao.wordpress.com/books/an-introduction-to-measure-theory/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Terence Tao: Intro to Measure Theory</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Compute L² Integrals on [a, b] &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.7 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="metric spaces topology cauchy completeness convergence rudin">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.7 · Level 7</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Advanced</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Metric Spaces &amp; Topology</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Distance metric \(d(x, y)\) satisfying positivity, symmetry, and triangle inequality. Cauchy sequences: \(\lim d(x_n, x_m) = 0\). Completeness (every Cauchy sequence converges).
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(d(x, z) \le d(x, y) + d(y, z), \quad \lim_{n,m \to \infty} d(x_n, x_m) = 0\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Analysis Benchmark:</div>
+                  <a href="https://www.mheducation.com" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Walter Rudin: Principles of Mathematical Analysis</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Measure L² Function Distances &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.8 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="normed spaces banach spaces vector norms lp kreyszig">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.8 · Level 8</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Advanced</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Normed Spaces &amp; Banach Spaces</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Vector norms \(\|v\|\) quantifying length, inducing metric \(d(u,v) = \|u-v\|\). Complete normed spaces are Banach spaces, including \(L^p(\Omega)\) function spaces.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\|f + g\| \le \|f\| + \|g\|, \quad \|f\|_p = \left( \int_\Omega |f|^p \right)^{1/p}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Functional Analysis:</div>
+                  <a href="https://www.wiley.com" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Erwin Kreyszig: Introductory Functional Analysis</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Verify Function Norms &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.9 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="inner product spaces orthogonality cauchy schwarz gram schmidt">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.9 · Level 9</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Advanced</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Inner Product Spaces &amp; Orthogonality</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Sesquilinear inner product \(\langle f, g \rangle\), Cauchy-Schwarz inequality, orthogonality \(\langle f, g \rangle = 0\), and recursive Gram-Schmidt orthogonalization.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\langle f, g \rangle = \int_a^b f(x) \overline{g(x)} dx, \quad |\langle f, g \rangle|^2 \le \langle f, f \rangle \langle g, g \rangle\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">MIT Notes:</div>
+                  <a href="https://math.mit.edu/~gs/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Gilbert Strang: Function Spaces &amp; Orthogonality</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Run Gram-Schmidt Animator &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.10 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="hilbert space l2 complete inner product riesz representation reed simon">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.10 · Level 10</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">The Definition of Hilbert Space (\(L^2\))</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  A Hilbert space \(\mathcal{H}\) is a complete inner product space. The Parallelogram Law characterizes inner product norms. Riesz Representation: all continuous functionals are \(\langle \cdot, y \rangle\).
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\mathcal{H} = \left\{ f : [a,b] \to \mathbb{C} \;\middle|\; \int_a^b |f(x)|^2 dx < \infty \right\}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Mathematical Physics:</div>
+                  <a href="https://www.elsevier.com" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Reed &amp; Simon: Methods of Modern Mathematical Physics</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Explore L² Complete Space Live &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.11 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="orthogonal bases fourier series parseval legendre chebyshev">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.11 · Level 11</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Orthogonal Bases &amp; Fourier Series</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Decomposing infinite-dimensional functions into orthonormal coordinate bases \(\{e_n\}\). Parseval's identity (total energy conservation) and Legendre/Chebyshev polynomials.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(f(x) = \sum_{n=1}^\infty \langle f, e_n \rangle e_n(x), \quad \|f\|^2 = \sum_{n=1}^\infty |\langle f, e_n \rangle|^2\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">MIT 18.03 Module:</div>
+                  <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.03 Fourier Series &amp; Bases</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                View Legendre &amp; Parseval Meter &rarr;
+              </button>
+            </div>
+
+            <!-- Card II.12 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track2" data-keywords="wavelet transform morlet time frequency localization mallat heisenberg">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">II.12 · Level 12</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">Wavelet Transform &amp; Morlet Wavelets</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Overcoming Fourier's global time limitation. Morlet wavelets achieve minimal Heisenberg time-frequency uncertainty \(\Delta t \cdot \Delta \omega = 1/2\), damping acute macroeconomic energy shocks.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\psi(t) = \pi^{-1/4} e^{i\omega_0 t} e^{-\frac{t^2}{2\sigma^2}}, \quad W f(a,b) = \int f(t) \overline{\psi_{a,b}(t)} dt\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Definitive Monograph:</div>
+                  <a href="https://www.elsevier.com" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1">
+                    <span>Stéphane Mallat: A Wavelet Tour of Signal Processing</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
+                Test Heisenberg Uncertainty Live &rarr;
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ============================================================ TRACK III: QUANTITATIVE FINANCE & STOCHASTIC CALCULUS -->
+        <div id="section-track3" class="academy-track-section space-y-4 pt-4">
+          <div class="flex items-center gap-3 px-1">
+            <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Track III: Quantitative Finance, Stochastic Calculus &amp; Applied Geometry</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+            <!-- Card III.1 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track3" data-keywords="calculus quant finance greeks delta gamma theta strang mit ocw chrispathway">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">III.1 · Quant Step 1</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Quant Core</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">1. Calculus: The Greeks &amp; Rates of Change</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Quant finance is about how things change: Greeks are partial derivatives (\(\Delta = \partial V/\partial S, \Gamma = \partial^2 V/\partial S^2, \Theta = \partial V/\partial t\)), risk is Taylor expanded, and expectations are integrals.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(\Delta V \approx \Delta \cdot \Delta S + \frac{1}{2}\Gamma \cdot (\Delta S)^2 + \Theta \cdot \Delta t\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Curated Free Resources:</div>
+                  <a href="https://ocw.mit.edu/courses/res-18-001-calculus-fall-2023/pages/open-textbook/" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>Calculus, Gilbert Strang (MIT Open Textbook PDF)</span> ↗
+                  </a>
+                  <a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.02 Multivariable Calculus Course</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('autograph')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Analyze Sensitivities in Auto-Graph &rarr;
+              </button>
+            </div>
+
+            <!-- Card III.2 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track3" data-keywords="linear algebra quant finance covariance cholesky pca stefanica strang">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">III.2 · Quant Step 2</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Quant Core</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">2. Linear Algebra: Covariance Geometry</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  With multiple assets, everything becomes vectors and matrices: portfolio risk \(\mathbf{w}^T \Sigma \mathbf{w}\), Cholesky decomposition \(L L^T = \Sigma\) for simulating correlated assets, and principal components.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(\sigma_p^2 = \mathbf{w}^T \Sigma \mathbf{w}, \quad \Sigma = L L^T \implies \mathbf{X} = L \mathbf{Z}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Curated Free Resources:</div>
+                  <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>Gilbert Strang: MIT OCW 18.06 Course</span> ↗
+                  </a>
+                  <div class="text-[10px] text-snow-textSubtle italic">Book: Dan Stefanica - A Linear Algebra Primer for Financial Engineering</div>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('bridge')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Inspect Gram Covariance Matrix &rarr;
+              </button>
+            </div>
+
+            <!-- Card III.3 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track3" data-keywords="probability quant finance blitzstein stat 110 expectation bayes zhou">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">III.3 · Quant Step 3</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Quant Core</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">3. Probability: The Heart of Quantitative Risk</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Every asset price, option payoff, and VaR figure is a random variable. Probability distributions, conditional expectation \(\mathbb{E}[X \mid \mathcal{F}_t]\), and Bayes rule under incomplete market information.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(\mathbb{E}[X] = \int_{-\infty}^\infty x f_X(x) dx, \quad \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Curated Free Resources:</div>
+                  <a href="http://probabilitybook.net" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>Blitzstein &amp; Hwang: Intro to Probability (Free Book)</span> ↗
+                  </a>
+                  <a href="https://stat110.hsites.harvard.edu/" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>Harvard Stat 110 Full Course Series</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Solve Quantum Wavepacket Probability &rarr;
+              </button>
+            </div>
+
+            <!-- Card III.4 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="track3" data-keywords="stochastic calculus brownian motion ito lemma shreve mit 18.s096 baxter">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">III.4 · Quant Step 4</span>
+                  <span class="rounded-full bg-rose-400/10 text-rose-400 border border-rose-400/20 px-2 py-0.5 text-[10px] font-bold">Quant Mastery</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">4. Stochastic Calculus: Brownian Motion &amp; Itô</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Prices move continuously and randomly: Brownian motion \(W_t\), Wiener quadratic variation \((dW_t)^2 = dt\), and Itô's Lemma expanding nonlinear option curves under stochastic drift and volatility.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(df(S,t) = \left( \frac{\partial f}{\partial t} + \mu S \frac{\partial f}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 f}{\partial S^2} \right)dt + \sigma S \frac{\partial f}{\partial S} dW\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Curated Free Resources:</div>
+                  <a href="https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>MIT OCW 18.S096 Finance Mathematics</span> ↗
+                  </a>
+                  <a href="https://link.springer.com/book/9780387401010" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>Steven Shreve: Stochastic Calculus for Finance I &amp; II</span> ↗
+                  </a>
+                </div>
+              </div>
+              <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Solve Wave Equations &amp; Potentials &rarr;
+              </button>
+            </div>
+
+            <!-- Card III.5 -->
+            <div class="bento-card p-6 flex flex-col justify-between space-y-4 border border-amber-400/30 academy-card" data-track="track3" data-keywords="pricing black scholes hull grzelak is-lm macro grobner elimination">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-amber-400/20 text-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">III.5 · Applied Synthesis</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">Applied Capstone</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">5. Pricing &amp; Macro-Geometric Synthesis</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Where algebra meets stochastic finance: No-arbitrage pricing, Black-Scholes PDE, and I-Engine's Gröbner elimination: eliminating rate shocks \(r\) from the IS-LM equilibrium and hedging regimes.
+                </p>
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(Y^*(E, G) = \frac{aM + hG - hb_{\text{eff}}E}{h(1-c) + ak}, \quad \text{IS-LM Gröbner Elimination}\)
+                </div>
+                <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
+                  <div class="font-bold text-white">Curated Free Resources:</div>
+                  <a href="https://www.youtube.com/playlist?list=PL6zzGYGhbWrPaI-op1UfNl0uDglxdkaOB" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>Lech Grzelak: Computational Finance Course (Python)</span> ↗
+                  </a>
+                  <a href="https://www.pearson.com/store/en-us/p/options-futures-and-other-derivatives/P200000005938" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
+                    <span>John Hull: Options, Futures &amp; Other Derivatives</span> ↗
+                  </a>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <button onclick="loadPresetFromSidebar('macro_islm_4d')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
+                  Auto-Graph Macro IS-LM Manifold &rarr;
+                </button>
+                <a href="/" target="_blank" class="block w-full rounded-xl bg-[#2a2a2a] hover:bg-[#333333] text-white font-bold text-xs py-2.5 transition-all text-center">
+                  Launch Main I-Engine Platform ↗
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       </div>
 
       <!-- ============================================================ WORKSTATION 2: GRÖBNER & 3D VARIETIES -->
@@ -1277,6 +1928,56 @@
         // Fallback to client-side Edge analytical simulation
       }
       return computeClientSideMathLab(url, options);
+    }
+
+    
+    // Academy Filter & Search Functions
+    function filterAcademy(track) {
+      ["all", "track1", "track2", "track3"].forEach(t => {
+        const btn = document.getElementById("academy-filter-" + t);
+        if (btn) {
+          if (t === track) {
+            btn.className = "px-3.5 py-1.5 rounded-lg font-bold bg-[#282828] text-white transition-all shadow-sm";
+          } else {
+            btn.className = "px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all";
+          }
+        }
+      });
+
+      const sec1 = document.getElementById("section-track1");
+      const sec2 = document.getElementById("section-track2");
+      const sec3 = document.getElementById("section-track3");
+
+      if (track === "all") {
+        if (sec1) sec1.classList.remove("hidden");
+        if (sec2) sec2.classList.remove("hidden");
+        if (sec3) sec3.classList.remove("hidden");
+      } else if (track === "track1") {
+        if (sec1) sec1.classList.remove("hidden");
+        if (sec2) sec2.classList.add("hidden");
+        if (sec3) sec3.classList.add("hidden");
+      } else if (track === "track2") {
+        if (sec1) sec1.classList.add("hidden");
+        if (sec2) sec2.classList.remove("hidden");
+        if (sec3) sec3.classList.add("hidden");
+      } else if (track === "track3") {
+        if (sec1) sec1.classList.add("hidden");
+        if (sec2) sec2.classList.add("hidden");
+        if (sec3) sec3.classList.remove("hidden");
+      }
+    }
+
+    function searchAcademyCards(query) {
+      const q = (query || "").toLowerCase().trim();
+      document.querySelectorAll(".academy-card").forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const kw = (card.getAttribute("data-keywords") || "").toLowerCase();
+        if (!q || text.includes(q) || kw.includes(q)) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
     }
 
     function toggleSidebar(id) {
