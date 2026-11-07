@@ -1,13 +1,13 @@
 # I-Engine: Macroeconomic Geometry & Decomposition
 
-[![Firebase Hosting](https://img.shields.io/badge/Firebase-Hosting%20Live-orange?logo=firebase)](https://i-engine-macro.web.app)
+[![Firebase Hosting](https://img.shields.io/badge/Firebase-Hosting%20Live-orange?logo=firebase)](https://i-engine-c7609.web.app)
 [![FastAPI](https://img.shields.io/badge/FastAPI-2.1.0-009688?logo=fastapi)](https://fastapi.tiangolo.com)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg?logo=python)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 An advanced macroeconomic simulation, forecasting, and quantitative investment platform built on **Algebraic Geometry (Gröbner Bases)**, **Morlet Wavelet Decomposition ($L^2$ Hilbert Space)**, and **Maximum Entropy (MaxEnt) Adaptive Information Theory**.
 
-Live Web Application: [https://i-engine-macro.web.app](https://i-engine-macro.web.app)
+Live Web Application: [https://i-engine-c7609.web.app](https://i-engine-c7609.web.app) (Mirror: [https://i-engine-macro.web.app](https://i-engine-macro.web.app))
 
 ---
 

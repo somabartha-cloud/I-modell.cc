@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "i-engine-macro"
+    "default": "i-engine-c7609",
+    "i-engine": "i-engine-c7609",
+    "macro": "i-engine-macro"
   }
 }
