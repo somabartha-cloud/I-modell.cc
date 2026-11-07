@@ -33,6 +33,14 @@
     ],
     "rewrites": [
       {
+        "source": "/math-lab",
+        "destination": "/math-lab/index.html"
+      },
+      {
+        "source": "/math-lab/**",
+        "destination": "/math-lab/index.html"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
