@@ -221,17 +221,17 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
         <button id="nav-btn-academy" onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          <span>eCommerce / Academy</span>
+          <span>Gröbner Academy</span>
         </button>
 
         <button id="nav-btn-grobner" onclick="switchWorkstation('grobner')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
-          <span>Projects / Gröbner 3D</span>
+          <span>Gröbner 3D Varieties</span>
         </button>
 
         <button id="nav-btn-hilbert" onclick="switchWorkstation('hilbert')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
-          <span>Online Courses / Hilbert</span>
+          <span>Hilbert Space L²</span>
         </button>
 
         <button id="nav-btn-spectral" onclick="switchWorkstation('spectral')" class="snow-nav-item w-full text-left">
@@ -252,7 +252,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         </div>
         <button onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left text-xs py-1.5">
           <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>User Profile</span>
+          <span>Polynomial Rings</span>
         </button>
         <button onclick="loadPresetFromSidebar('circle_hyperbola_2d')" class="snow-nav-item w-full text-left text-xs py-1.5">
           <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
@@ -354,10 +354,10 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       <!-- ============================================================ WORKSTATION: DEFAULT (BYEWIND BENTO) -->
       <div id="pane-autograph" class="workstation-pane space-y-6">
         
-        <!-- Page Title inside dashboard: "eCommerce" in image -->
+        <!-- Page Title inside dashboard: Autograph Workspace -->
         <div class="flex items-center justify-between select-none">
           <div>
-            <h1 class="text-lg font-bold text-white tracking-tight">eCommerce</h1>
+            <h1 class="text-lg font-bold text-white tracking-tight">Autograph Workspace</h1>
             <p class="text-xs text-snow-textSubtle">Polynomial Ideal Operations & Hilbert Space Analysis</p>
           </div>
           <div id="header-status-badge" class="flex items-center gap-2 rounded-lg bg-[#202020] border border-[#2b2b2b] px-3 py-1 text-xs font-mono font-semibold text-snow-blueAccent">
@@ -372,61 +372,61 @@ HTML_CONTENT = r'''<!DOCTYPE html>
           <!-- Left 2 Columns: 2x2 Bento Metric Grid (Matches exact pattern from ByeWind image!) -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 select-none">
             
-            <!-- Metric 1: Customers / Dimensionality (LIGHT CARD in screenshot) -->
+            <!-- Metric 1: Affine Dimension (LIGHT CARD in screenshot) -->
             <div class="bento-light-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Customers</span>
+                <span class="text-xs font-semibold text-slate-700">Affine Dimension</span>
                 <span class="text-[10px] font-mono text-slate-500 font-bold">N=2</span>
               </div>
               <div>
-                <div id="metric-dim-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">3,781</div>
+                <div id="metric-dim-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">dim 2</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>+11.01%</span>
+                  <span>&reals;[x, y] Ring</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
               </div>
             </div>
 
-            <!-- Metric 2: Orders / System Equations (DARK CARD in screenshot) -->
+            <!-- Metric 2: Generating Ideal (DARK CARD in screenshot) -->
             <div class="bento-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-snow-textMuted">Orders</span>
+                <span class="text-xs font-medium text-snow-textMuted">Generating Ideal</span>
                 <span class="text-[10px] font-mono text-snow-textSubtle">Ideal I</span>
               </div>
               <div>
-                <div id="metric-eq-val" class="text-3xl font-extrabold text-white tracking-tight">1,219</div>
+                <div id="metric-eq-val" class="text-3xl font-extrabold text-white tracking-tight">2 Eqns</div>
                 <div class="flex items-center gap-1.5 text-xs font-medium text-snow-textMuted mt-1">
-                  <span>-0.03%</span>
-                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
-                </div>
-              </div>
-            </div>
-
-            <!-- Metric 3: Revenue / Quotient Ring (DARK CARD in screenshot) -->
-            <div class="bento-card p-5 flex flex-col justify-between h-36">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-snow-textMuted">Revenue</span>
-                <span class="text-[10px] font-mono text-snow-textSubtle">Stickelberger</span>
-              </div>
-              <div>
-                <div id="metric-revenue-val" class="text-3xl font-extrabold text-white tracking-tight">$695</div>
-                <div class="flex items-center gap-1.5 text-xs font-medium text-emerald-400 mt-1">
-                  <span>+15.03%</span>
+                  <span>Order: lex</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
               </div>
             </div>
 
-            <!-- Metric 4: Growth / Real Roots (LIGHT CARD in screenshot) -->
+            <!-- Metric 3: Quotient Ring Dim (DARK CARD in screenshot) -->
+            <div class="bento-card p-5 flex flex-col justify-between h-36">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-snow-textMuted">Quotient Ring Dim</span>
+                <span class="text-[10px] font-mono text-snow-textSubtle">Stickelberger</span>
+              </div>
+              <div>
+                <div id="metric-quotient-val" class="text-3xl font-extrabold text-white tracking-tight">dim 4</div>
+                <div class="flex items-center gap-1.5 text-xs font-medium text-emerald-400 mt-1">
+                  <span>Finite Spectrum</span>
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Metric 4: Real Zero Locus (LIGHT CARD in screenshot) -->
             <div class="bento-light-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Growth</span>
+                <span class="text-xs font-semibold text-slate-700">Real Zero Locus</span>
                 <span class="text-[10px] font-mono text-slate-500 font-bold">V(I)</span>
               </div>
               <div>
-                <div id="metric-roots-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">30.1%</div>
+                <div id="metric-roots-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">4 Roots</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>+6.08%</span>
+                  <span>Isolated Witness</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
               </div>
@@ -448,24 +448,24 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
         </div>
 
-        <!-- ============================================================ MIDDLE ROW: WIDE REVENUE CHART + REVENUE BY LOCATION -->
+        <!-- ============================================================ MIDDLE ROW: WIDE ZERO LOCUS CHART + CRITICAL ROOT WITNESSES -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
-          <!-- Wide Chart Card: Revenue / Adaptive Variety Viewport (Matches Wide Line Chart from ByeWind image!) -->
+          <!-- Wide Chart Card: Zero Locus Manifold Viewport -->
           <div class="lg:col-span-8 bento-card p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
               <div>
-                <h3 id="viewport-title" class="text-sm font-bold text-white">Revenue</h3>
+                <h3 id="viewport-title" class="text-sm font-bold text-white">Zero Locus Manifold</h3>
                 <p id="viewport-subtitle" class="text-xs text-snow-textMuted">Adaptive Zero Locus & Elimination Ideal</p>
               </div>
               <div class="flex items-center gap-4 text-xs">
                 <div class="flex items-center gap-1.5 font-medium text-white">
                   <span class="h-2 w-2 rounded-full bg-white"></span>
-                  <span>Current Week <b id="legend-current-val">$58,211</b></span>
+                  <span>Generator <b id="legend-current-val">f₁(x) = 0</b></span>
                 </div>
                 <div class="flex items-center gap-1.5 font-medium text-snow-textMuted">
                   <span class="h-2 w-2 rounded-full bg-[#80b3ff]"></span>
-                  <span>Previous Week <b id="legend-prev-val">$68,768</b></span>
+                  <span>Elimination <b id="legend-prev-val">I₁ = ⟨g₁⟩</b></span>
                 </div>
               </div>
             </div>
@@ -474,11 +474,11 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div id="plot-autograph-main" class="w-full h-[400px] rounded-xl overflow-hidden bg-[#181818]"></div>
           </div>
 
-          <!-- Side Card: Revenue by Location / Critical Root Witnesses -->
+          <!-- Side Card: Critical Root Witnesses -->
           <div class="lg:col-span-4 bento-card p-5 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
-                <h3 class="text-xs font-bold text-white">Revenue by Location</h3>
+                <h3 class="text-xs font-bold text-white">Critical Root Witnesses</h3>
                 <span class="text-[10px] font-mono text-snow-blueAccent">Isolated Locus</span>
               </div>
 
@@ -489,8 +489,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
               <div id="location-progress-list" class="space-y-2.5 pt-1 text-xs">
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">New York</span>
-                    <span class="text-snow-textMuted">72K</span>
+                    <span class="text-white">Witness &alpha;<sub>1</sub> (1.41, 1.00)</span>
+                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>1</sub>&Vert; = 1.73</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                     <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 72%"></div>
@@ -499,31 +499,31 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">San Francisco</span>
-                    <span class="text-snow-textMuted">39K</span>
+                    <span class="text-white">Witness &alpha;<sub>2</sub> (-1.41, 1.00)</span>
+                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>2</sub>&Vert; = 1.73</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
-                    <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 39%"></div>
+                    <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 58%"></div>
                   </div>
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">Sydney</span>
-                    <span class="text-snow-textMuted">25K</span>
+                    <span class="text-white">Witness &alpha;<sub>3</sub> (0.00, -1.00)</span>
+                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>3</sub>&Vert; = 1.00</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
-                    <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 25%"></div>
+                    <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 40%"></div>
                   </div>
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">Singapore</span>
-                    <span class="text-snow-textMuted">61K</span>
+                    <span class="text-white">Witness &alpha;<sub>4</sub> (1.00, 0.00)</span>
+                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>4</sub>&Vert; = 1.00</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
-                    <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 61%"></div>
+                    <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 40%"></div>
                   </div>
                 </div>
               </div>
@@ -1557,7 +1557,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
     const WORKSTATION_NAMES = {
       'autograph': 'Default',
-      'academy': 'eCommerce / Learning Academy',
+      'academy': 'Gröbner Academy',
       'grobner': 'Projects / Gröbner 3D',
       'hilbert': 'Online Courses / L² Hilbert',
       'spectral': 'Quantum Spectra',
@@ -2203,7 +2203,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       Plotly.newPlot("plot-projections-bar", traces, layout, { responsive: true, displayModeBar: false });
     }
 
-    // Render Revenue by Location / Critical Root Witnesses
+    // Render Critical Root Witnesses
     function renderLocationBreakdown(data) {
       const roots = data.intersection_points || [];
       const container = document.getElementById("location-progress-list");
@@ -2229,14 +2229,13 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
       if (roots.length > 0) {
         container.innerHTML = roots.slice(0, 4).map((pt, idx) => {
-          const pct = Math.min(100, Math.max(15, Math.round(Math.abs(pt[0] + pt[1]) * 20 + 25)));
-          const names = ['New York', 'San Francisco', 'Sydney', 'Singapore'];
-          const locName = names[idx % names.length];
+          const norm = Math.sqrt(pt[0]*pt[0] + pt[1]*pt[1]);
+          const pct = Math.min(100, Math.max(15, Math.round(norm * 25 + 20)));
           return `
             <div class="space-y-1">
               <div class="flex justify-between font-medium">
-                <span class="text-white">${locName} (${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})</span>
-                <span class="text-snow-textMuted">${pct}K</span>
+                <span class="text-white">Witness &alpha;<sub>${idx+1}</sub> (${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})</span>
+                <span class="text-snow-textMuted">&Vert;&alpha;<sub>${idx+1}</sub>&Vert; = ${norm.toFixed(2)}</span>
               </div>
               <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                 <div class="h-full bg-[#a8d0ff] rounded-full" style="width: ${pct}%"></div>
@@ -2249,20 +2248,20 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
     function renderAutoGraphResult(data) {
       document.getElementById("header-badge-text").textContent = data.badge_text || "Graph Active";
-      document.getElementById("viewport-title").textContent = "Revenue";
+      document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
       document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Viewport: ${data.mode}`;
 
       const diagBox = document.getElementById("autograph-diagnostics");
       const cadPanel = document.getElementById("cad-results-panel");
       const rootsMetric = document.getElementById("metric-roots-val");
-      const revenueMetric = document.getElementById("metric-revenue-val");
+      const quotientMetric = document.getElementById("metric-quotient-val");
 
       // 1D RENDERING
       if (data.mode === "1D_ROOTS") {
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
         rootsMetric.textContent = `${rootCount} Roots`;
-        revenueMetric.textContent = `$${(rootCount * 175 + 120)}`;
+        quotientMetric.textContent = `dim ${Math.max(1, rootCount)}`;
 
         const traces = [
           {
@@ -2270,7 +2269,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             y: data.curves[0].y_vals,
             type: 'scatter',
             mode: 'lines',
-            name: 'Current Week',
+            name: 'Generator f₁ = 0',
             line: { color: '#ffffff', width: 2.5, shape: 'spline' },
           },
           {
@@ -2278,7 +2277,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             y: [0, 0],
             type: 'scatter',
             mode: 'lines',
-            name: 'Previous Week',
+            name: 'Elimination f₂ = 0',
             line: { color: '#80b3ff', dash: 'dot', width: 2 },
           },
         ];
@@ -2314,7 +2313,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
         rootsMetric.textContent = `${rootCount} Roots`;
-        revenueMetric.textContent = `$${(rootCount * 175 + 120)}`;
+        quotientMetric.textContent = `dim ${Math.max(1, rootCount)}`;
 
         const traces = [];
         const colors = ['#ffffff', '#a8d0ff', '#80b3ff', '#fbcfe8'];
@@ -2362,7 +2361,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       else if (data.mode === "3D_SURFACE" || data.mode === "3D_SPACE_CURVE" || data.mode === "3D_POINT_CLOUD") {
         cadPanel.classList.add("hidden");
         rootsMetric.textContent = data.space_curve ? "1D Curve" : "2D Surface";
-        revenueMetric.textContent = "$940";
+        quotientMetric.textContent = "dim ∞";
 
         const traces = [];
         const colorscales = ['Blues', 'Viridis', 'Cividis'];
@@ -2420,9 +2419,9 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       else if (data.mode === "ND_HYPER_MANIFOLD") {
         renderAutoGraphResult(data.slice_3d_data);
         rootsMetric.textContent = `${data.dimension}D Slice`;
-        revenueMetric.textContent = "$1,120";
+        quotientMetric.textContent = `dim ${data.dimension * 2}`;
 
-        document.getElementById("viewport-title").textContent = "Revenue";
+        document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
         document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Cross-Section`;
 
         diagBox.innerHTML = `
