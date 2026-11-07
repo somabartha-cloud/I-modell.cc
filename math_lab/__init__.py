@@ -1,0 +1,3 @@
+"""
+Hilbert-Gröbner Lab package.
+"""

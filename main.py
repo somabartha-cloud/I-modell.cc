@@ -229,3 +229,21 @@ def strategy_performance(
     )
     return JSONResponse(res)
 
+
+
+# --------------------------------------------------------------------------- #
+# Mount Hilbert-Gröbner Lab Portal & API Router
+# --------------------------------------------------------------------------- #
+from math_lab.api import router as math_lab_router
+
+app.include_router(math_lab_router)
+
+MATH_LAB_INDEX = BASE_DIR / "math_lab" / "static" / "index.html"
+
+
+@app.get("/math-lab")
+def serve_math_lab():
+    """Serves the Hilbert-Gröbner Lab interactive mathematical visualization portal."""
+    if MATH_LAB_INDEX.exists():
+        return FileResponse(MATH_LAB_INDEX)
+    raise HTTPException(status_code=404, detail="Hilbert-Gröbner Lab UI not found")

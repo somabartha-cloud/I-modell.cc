@@ -92,3 +92,24 @@ python agent_simulation_test.py
 
 ## 📄 License
 MIT License. Created by Soma Bartha.
+
+
+---
+
+## 🏛️ Hilbert-Gröbner Lab: Math & Operator Visualization Platform
+
+An interactive educational & computational workbench unifying **Multivariate Algebraic Geometry (Gröbner Bases)**, **Function Hilbert Spaces ($L^2([a,b])$)**, and **Self-Adjoint Operator Spectral Theory**.
+
+### 🌟 4 Interactive Workstations
+1. **Gröbner Bases & 3D Varieties:** Step-by-step Buchberger algorithm animator, monomial orderings (`lex`, `grlex`, `grevlex`), elimination ideals, and real 3D algebraic variety ($V(I) \subset \mathbb{R}^3$) WebGL isosurfaces.
+2. **$L^2$ Hilbert Space & Gram-Schmidt:** Step-by-step function orthogonalization, orthogonal projections (Legendre, Chebyshev, Fourier, Morlet wavelets), and Parseval energy convergence.
+3. **Spectral Theory & Heisenberg Uncertainty:** 1D Schrödinger Hamiltonian eigensolver for harmonic, double-well, and lattice potentials, paired with position-momentum wavepacket evolution and live Heisenberg uncertainty gauge ($\Delta x \cdot \Delta p \ge \hbar / 2$).
+4. **The Algebraic-Hilbert Bridge:** Finite-dimensional Hilbert space on quotient ring $\mathbb{C}[x]/I$ with discrete trace inner products, Gram matrix heatmaps, multiplication operators $M_y$, and variety root recovery via Stickelberger's Theorem.
+
+### 🚀 Launching the Math Lab
+```bash
+python run_math_lab.py
+```
+Open **[http://127.0.0.1:8050](http://127.0.0.1:8050)** in your browser.
+
+Or access via the unified server at **[http://127.0.0.1:8000/math-lab](http://127.0.0.1:8000/math-lab)**.
