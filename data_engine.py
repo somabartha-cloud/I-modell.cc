@@ -316,6 +316,19 @@ class DataEngine:
             for e, y, m in zip(E_t, Y_arr, month_labels)
         ]
 
+        # Python-accelerated 3D Variety Surface Mesh (Vectorized NumPy broadcasting)
+        e_max = float(max(80.0, np.ceil(np.max(E_t) * 1.3 / 10.0) * 10.0))
+        E_grid = np.linspace(15.0, e_max, 40)
+        G_grid = np.linspace(10.0, 30.0, 25)
+        EE, GG = np.meshgrid(E_grid, G_grid)
+        beff_grid = self.engine.b_effective(EE, lambda_entropy=applied_lambda, E_base=self.engine.shock.E_base)
+        ZZ_grid = self.engine.equilibrium_output(EE, beff_grid, G=GG)
+        variety_surface_3d = {
+            "x": np.round(E_grid, 2).tolist(),
+            "y": np.round(G_grid, 2).tolist(),
+            "z": np.round(ZZ_grid, 3).tolist(),
+        }
+
         return {
             "asset": quote,
             "horizon_months": horizon_months,
@@ -341,6 +354,7 @@ class DataEngine:
                 "regimes_rolling": rolling_detector["regimes"],
             },
             "variety_trajectory": variety_trajectory,
+            "variety_surface_3d": variety_surface_3d,
             "forward_metrics": {
                 "current_price": current_price,
                 "hurst_exponent": H,

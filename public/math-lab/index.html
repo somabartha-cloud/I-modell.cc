@@ -1925,16 +1925,39 @@
     }
 
     async function safeFetchJson(url, options) {
+      let data = null;
       try {
         const res = await fetch(url, options);
         const ct = res.headers.get("content-type") || "";
         if (res.ok && ct.includes("application/json")) {
-          return await res.json();
+          data = await res.json();
         }
       } catch (err) {
         // Fallback to client-side Edge analytical simulation
       }
-      return computeClientSideMathLab(url, options);
+      if (!data) {
+        data = computeClientSideMathLab(url, options);
+      }
+      const wrapper = (data && typeof data === "object") ? Object.assign({}, data) : {};
+      Object.defineProperty(wrapper, "json", {
+        value: async () => data,
+        writable: true,
+        configurable: true,
+        enumerable: false
+      });
+      Object.defineProperty(wrapper, "ok", {
+        value: true,
+        writable: true,
+        configurable: true,
+        enumerable: false
+      });
+      Object.defineProperty(wrapper, "status", {
+        value: 200,
+        writable: true,
+        configurable: true,
+        enumerable: false
+      });
+      return wrapper;
     }
 
     
