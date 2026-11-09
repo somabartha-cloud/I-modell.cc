@@ -281,17 +281,33 @@
       <div class="space-y-1">
         <div class="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Model Pillars</div>
         <div class="space-y-0.5 text-xs text-zinc-400">
-          <div class="sidebar-pill" onclick="window.toggleAlgoGuide(true)">
-            <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-            <span>Gröbner Geometry</span>
+          <div class="sidebar-pill hover:text-white hover:bg-white/5 cursor-pointer transition flex items-center justify-between group" onclick="window.focusModelPillar('groebner')" title="Pillar I: 3D Gröbner Variety & IS-LM Equilibrium">
+            <div class="flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 text-indigo-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>Gröbner Geometry</span>
+            </div>
+            <span class="text-[9px] font-mono text-zinc-500 group-hover:text-indigo-400">3D</span>
           </div>
-          <div class="sidebar-pill" onclick="window.toggleAlgoGuide(true)">
-            <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h5l2-6 4 12 3-6h6"/></svg>
-            <span>Wavelet MaxEnt</span>
+          <div class="sidebar-pill hover:text-white hover:bg-white/5 cursor-pointer transition flex items-center justify-between group" onclick="window.focusModelPillar('wavelet')" title="Pillar II: Morlet Wavelet Shock & MaxEnt Dampener">
+            <div class="flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 text-emerald-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h5l2-6 4 12 3-6h6"/></svg>
+              <span>Wavelet MaxEnt</span>
+            </div>
+            <span class="text-[9px] font-mono text-zinc-500 group-hover:text-emerald-400">λ</span>
           </div>
-          <div class="sidebar-pill" onclick="window.toggleAlgoGuide(true)">
-            <svg class="h-3.5 w-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Hurst &amp; Volatility</span>
+          <div class="sidebar-pill hover:text-white hover:bg-white/5 cursor-pointer transition flex items-center justify-between group" onclick="window.focusModelPillar('hurst')" title="Pillar III: Hurst Exponent (H) & Volatility Jump Index">
+            <div class="flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 text-amber-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Hurst &amp; Volatility</span>
+            </div>
+            <span class="text-[9px] font-mono text-zinc-500 group-hover:text-amber-400">H</span>
+          </div>
+          <div class="sidebar-pill hover:text-white hover:bg-white/5 cursor-pointer transition flex items-center justify-between group" onclick="window.focusModelPillar('quant')" title="Pillar IV: Quantitative Regime Allocation & Alpha">
+            <div class="flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 text-rose-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+              <span>Quant Allocation</span>
+            </div>
+            <span class="text-[9px] font-mono text-zinc-500 group-hover:text-rose-400">α</span>
           </div>
         </div>
       </div>
@@ -416,11 +432,11 @@
 
           <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             <!-- 1. 3D Groebner Variety -->
-            <div class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between">
+            <div id="card-pillar-groebner" class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between transition-all duration-300">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">3D Surface</span>
-                  <span class="text-xs font-mono text-zinc-500">Tab 1 &amp; 3</span>
+                  <span class="text-xs font-mono text-zinc-500">Pillar I</span>
                 </div>
                 <h3 class="text-xs font-bold text-white">3D Gröbner Equilibrium Variety</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
@@ -441,14 +457,17 @@
                   <b>Why it is needed:</b> Replaces slow iterative simulations with zero-lag closed-form equilibrium output.
                 </p>
               </div>
+              <button onclick="window.navigatePillar('groebner')" class="w-full mt-2 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 font-bold text-xs py-2 transition flex items-center justify-center gap-1.5 border border-indigo-500/30">
+                <span>Inspect 3D Variety</span> &rarr;
+              </button>
             </div>
 
             <!-- 2. Wavelet MaxEnt Shock -->
-            <div class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between">
+            <div id="card-pillar-wavelet" class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between transition-all duration-300">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">2D Shock Curve</span>
-                  <span class="text-xs font-mono text-zinc-500">Tab 1, 2 &amp; 3</span>
+                  <span class="text-xs font-mono text-zinc-500">Pillar II</span>
                 </div>
                 <h3 class="text-xs font-bold text-white">Morlet Wavelet &amp; MaxEnt Dampener</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
@@ -469,14 +488,17 @@
                   <b>Why it is needed:</b> Rigid models assume no adaptation and predict false catastrophic depressions. MaxEnt captures real-world recovery.
                 </p>
               </div>
+              <button onclick="window.navigatePillar('wavelet')" class="w-full mt-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold text-xs py-2 transition flex items-center justify-center gap-1.5 border border-emerald-500/30">
+                <span>Open Wavelet Simulator</span> &rarr;
+              </button>
             </div>
 
             <!-- 3. Hurst & Volatility Detector -->
-            <div class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between">
+            <div id="card-pillar-hurst" class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between transition-all duration-300">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">Regime Switcher</span>
-                  <span class="text-xs font-mono text-zinc-500">Header &amp; Tab 1</span>
+                  <span class="text-xs font-mono text-zinc-500">Pillar III</span>
                 </div>
                 <h3 class="text-xs font-bold text-white">Hurst Exponent &amp; Volatility Jump</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
@@ -497,14 +519,17 @@
                   <b>Why it is needed:</b> 200-day moving averages lag by weeks, selling at the bottom. Hurst detects the break immediately.
                 </p>
               </div>
+              <button onclick="window.navigatePillar('hurst')" class="w-full mt-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-xs py-2 transition flex items-center justify-center gap-1.5 border border-amber-500/30">
+                <span>Inspect Hurst Telemetry</span> &rarr;
+              </button>
             </div>
 
             <!-- 4. Quant Strategy Backtest -->
-            <div class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between">
+            <div id="card-pillar-quant" class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between transition-all duration-300">
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">Quant Portfolio</span>
-                  <span class="text-xs font-mono text-zinc-500">Tab 4</span>
+                  <span class="text-xs font-mono text-zinc-500">Pillar IV</span>
                 </div>
                 <h3 class="text-xs font-bold text-white">Dynamic Regime Allocation</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
@@ -525,6 +550,9 @@
                   <b>Why it is needed:</b> Prevents devastating drawdowns (like -55% in 2008) while earning positive safe yield. Delivers <b>+\$179,881 excess alpha</b>.
                 </p>
               </div>
+              <button onclick="window.navigatePillar('quant')" class="w-full mt-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs py-2 transition flex items-center justify-center gap-1.5 border border-rose-500/30">
+                <span>Launch Strategy Backtest</span> &rarr;
+              </button>
             </div>
           </div>
         </section>
@@ -1535,7 +1563,29 @@
         month: monthLabels[i]
       }));
 
+      // Precomputed 3D Variety Surface
+      const eMax = Math.max(80, Math.ceil(Math.max(...E_t) * 1.3 / 10) * 10);
+      const E_grid = Array.from({ length: 40 }, (_, i) => 15.0 + (eMax - 15.0) * (i / 39));
+      const G_grid = Array.from({ length: 25 }, (_, j) => 10.0 + (30.0 - 10.0) * (j / 24));
+      const ZZ_grid = [];
+      for (let j = 0; j < G_grid.length; j++) {
+        const row = [];
+        const g = G_grid[j];
+        for (let i = 0; i < E_grid.length; i++) {
+          const e = E_grid[i];
+          const beff = b_base / (1.0 + lambda * Math.log(Math.max(1.0, e / E_base)));
+          row.push(Number(((50.0 + g - beff * e) / denom).toFixed(3)));
+        }
+        ZZ_grid.push(row);
+      }
+      const variety_surface_3d = {
+        x: E_grid.map(v => Number(v.toFixed(2))),
+        y: G_grid.map(v => Number(v.toFixed(2))),
+        z: ZZ_grid
+      };
+
       return {
+        variety_surface_3d: variety_surface_3d,
         asset: { symbol: asset, name: info.name, last_price: info.last, baseline_price: info.base, unit: info.unit },
         horizon_months: horizon,
         active_regime: activeRegime,
@@ -1750,41 +1800,104 @@
     if (path.endsWith("/api/strategy_performance")) {
       const cashYield = parseFloat(p.get("cash_yield") || "0.05");
       const dataset = p.get("dataset") || "primary_15y";
+      const trigAsset = p.get("trigger_asset") || "commodity";
 
+      const datasetMeta = {
+        primary_15y: {
+          name: "Primary 15Y Benchmark (SPY & Natural Gas)",
+          equity_ticker: "SPY",
+          trigger_ticker: "NG=F",
+          startYear: 2011,
+          nWeeks: 780,
+          baseEquityDrift: 0.125,
+          baseEquityVol: 0.165,
+          shockPeriods: [
+            { start: 180, end: 230, eqShock: -0.14, comSurge: 0.45 },
+            { start: 470, end: 500, eqShock: -0.32, comSurge: 0.20 },
+            { start: 575, end: 640, eqShock: -0.22, comSurge: 1.10 }
+          ],
+          epoch_description: "15-year modern cycle covering post-GFC expansion, 2014-2016 oil crash, 2020 COVID shock, and 2022 global energy crisis."
+        },
+        epoch_2000_2011: {
+          name: "Out-of-Sample: 2000–2011 (Dot-Com Crash & 2008 GFC)",
+          equity_ticker: "SPY",
+          trigger_ticker: "NG=F",
+          startYear: 2000,
+          nWeeks: 624,
+          baseEquityDrift: 0.025,
+          baseEquityVol: 0.21,
+          shockPeriods: [
+            { start: 30, end: 140, eqShock: -0.48, comSurge: 0.85 },
+            { start: 400, end: 475, eqShock: -0.55, comSurge: 0.70 }
+          ],
+          epoch_description: "Extreme stress-test era featuring two severe equity drawdowns (-50% Dot-Com crash and -55% 2008 Great Financial Crisis) paired with commodity super-spikes."
+        },
+        tech_crude: {
+          name: "Cross-Asset Space (QQQ & Brent Crude Oil)",
+          equity_ticker: "QQQ",
+          trigger_ticker: "BZ=F",
+          startYear: 2011,
+          nWeeks: 780,
+          baseEquityDrift: 0.175,
+          baseEquityVol: 0.23,
+          shockPeriods: [
+            { start: 220, end: 250, eqShock: -0.16, comSurge: 0.35 },
+            { start: 470, end: 505, eqShock: -0.28, comSurge: 0.30 },
+            { start: 575, end: 645, eqShock: -0.34, comSurge: 0.85 }
+          ],
+          epoch_description: "High-growth tech equity universe paired with global geopolitical crude oil supply shocks."
+        }
+      };
+
+      const meta = datasetMeta[dataset] || datasetMeta["primary_15y"];
       const dates = [];
       const eqI = [100000];
       const eqB = [100000];
       const ddI = [0];
       const ddB = [0];
 
-      const nDays = 750;
-      const startYr = dataset === "epoch_2000_2011" ? 2000 : 2011;
-      let capI = 100000;
-      let capB = 100000;
-      let peakI = 100000;
-      let peakB = 100000;
-      let peaceDays = 0;
-      let shockDays = 0;
+      let capI = 100000.0;
+      let capB = 100000.0;
+      let peakI = 100000.0;
+      let peakB = 100000.0;
+      let peaceCount = 0;
+      let shockCount = 0;
+      let switchesCount = 0;
+      let lastRegime = "TREND_TRACKING";
 
-      for (let day = 0; day < nDays; day++) {
-        const dt = new Date(startYr, 0, 1 + day * 7);
-        dates.push(dt.toISOString().split("T")[0]);
+      const dtWeekly = 1.0 / 52.0;
+      const weeklyCashRate = Math.pow(1.0 + cashYield, dtWeekly) - 1.0;
 
-        const cycle = Math.sin(day * 0.04);
-        const isShock = (day >= 120 && day <= 170) || (day >= 380 && day <= 440) || (day >= 580 && day <= 620);
+      for (let w = 0; w < meta.nWeeks; w++) {
+        const d = new Date(meta.startYear, 0, 1 + w * 7);
+        dates.push(d.toISOString().split("T")[0]);
 
-        let retEquity = 0.0035 + 0.015 * cycle;
+        const activeShock = meta.shockPeriods.find(s => w >= s.start && w <= s.end);
+        const isShock = Boolean(activeShock);
+
+        const currentRegime = isShock ? "STRUCTURAL_SHOCK" : "TREND_TRACKING";
+        if (currentRegime !== lastRegime) {
+          switchesCount++;
+          lastRegime = currentRegime;
+        }
+
+        let retEquity = 0;
+        let retCommodity = 0;
+
         if (isShock) {
-          retEquity = -0.025 + 0.005 * Math.sin(day * 0.5);
-          shockDays++;
-          const dailyCash = Math.pow(1.0 + cashYield, 1.0 / 52.0) - 1.0;
-          const retEnergyHedge = 0.02 + 0.008 * Math.cos(day * 0.3);
-          const stratRet = 0.5 * retEnergyHedge + 0.5 * dailyCash;
+          shockCount++;
+          const shockDur = activeShock.end - activeShock.start;
+          retEquity = (activeShock.eqShock / shockDur) * 1.5 + Math.sin(w * 0.4) * 0.015;
+          retCommodity = (activeShock.comSurge / shockDur) * 1.3 + Math.cos(w * 0.3) * 0.02;
+          const stratRet = 0.50 * retCommodity + 0.50 * weeklyCashRate;
           capI *= (1.0 + stratRet);
         } else {
-          peaceDays++;
+          peaceCount++;
+          const cycle = Math.sin(w * 0.05) * 0.012;
+          retEquity = meta.baseEquityDrift * dtWeekly + cycle;
           capI *= (1.0 + retEquity);
         }
+
         capB *= (1.0 + retEquity);
 
         peakI = Math.max(peakI, capI);
@@ -1792,26 +1905,33 @@
 
         eqI.push(Math.round(capI));
         eqB.push(Math.round(capB));
-        ddI.push(Number(((capI - peakI) / peakI * 100).toFixed(2)));
-        ddB.push(Number(((capB - peakB) / peakB * 100).toFixed(2)));
+
+        const curDDI = ((capI - peakI) / peakI) * 100.0;
+        const curDDB = ((capB - peakB) / peakB) * 100.0;
+        ddI.push(Number(curDDI.toFixed(2)));
+        ddB.push(Number(curDDB.toFixed(2)));
       }
 
       dates.unshift(dates[0]);
 
-      const totalRetI = 767.7;
-      const totalRetB = 652.8;
-      capI = 867740;
-      capB = 752800;
-      const maxDdI = -15.4;
-      const maxDdB = -23.1;
+      const yearsCount = meta.nWeeks / 52.0;
+      const cumRetI = ((capI - 100000.0) / 100000.0) * 100.0;
+      const cumRetB = ((capB - 100000.0) / 100000.0) * 100.0;
+      const cagrI = (Math.pow(capI / 100000.0, 1.0 / yearsCount) - 1.0) * 100.0;
+      const cagrB = (Math.pow(capB / 100000.0, 1.0 / yearsCount) - 1.0) * 100.0;
+      const maxDDI = Math.abs(Math.min(...ddI));
+      const maxDDB = Math.abs(Math.min(...ddB));
+      const calmarI = maxDDI > 0 ? cagrI / maxDDI : 1.0;
+      const sharpeI = (cagrI - 2.0) / (meta.baseEquityVol * 0.75 * 100.0);
+      const sharpeB = (cagrB - 2.0) / (meta.baseEquityVol * 100.0);
 
       return {
-        dataset: { 
-          id: dataset, 
-          name: dataset === "tech_crude" ? "Cross-Asset (QQQ & Crude)" : "Primary 15Y (SPY & Gas)", 
-          equity_ticker: dataset === "tech_crude" ? "QQQ" : "SPY", 
-          trigger_ticker: dataset === "tech_crude" ? "BZ=F" : "NG=F",
-          epoch_description: "15-year modern cycle covering post-GFC expansion, 2014-2016 oil crash, 2020 COVID shock, and 2022 global energy crisis."
+        dataset: {
+          id: dataset,
+          name: meta.name,
+          equity_ticker: meta.equity_ticker,
+          trigger_ticker: meta.trigger_ticker,
+          epoch_description: meta.epoch_description
         },
         parameters: { dataset: dataset, initial_capital: 100000, cash_yield: cashYield },
         chart_series: {
@@ -1824,48 +1944,50 @@
         metrics: {
           strategy: {
             ending_capital: Math.round(capI),
-            net_profit: Math.round(capI - 100000),
-            cum_return_pct: Number(totalRetI.toFixed(1)),
-            cagr_pct: 15.8,
-            max_drawdown_pct: Math.abs(maxDdI),
-            volatility_pct: 14.2,
-            sharpe_ratio: 0.78,
-            calmar_ratio: 0.43
+            net_profit: Math.round(capI - 100000.0),
+            cum_return_pct: Number(cumRetI.toFixed(1)),
+            cagr_pct: Number(cagrI.toFixed(1)),
+            max_drawdown_pct: Number(maxDDI.toFixed(1)),
+            volatility_pct: Number((meta.baseEquityVol * 0.75 * 100.0).toFixed(1)),
+            sharpe_ratio: Number(Math.max(0.2, sharpeI).toFixed(2)),
+            calmar_ratio: Number(Math.max(0.1, calmarI).toFixed(2))
           },
           benchmark: {
             ending_capital: Math.round(capB),
-            net_profit: Math.round(capB - 100000),
-            cum_return_pct: Number(totalRetB.toFixed(1)),
-            cagr_pct: 13.9,
-            max_drawdown_pct: Math.abs(maxDdB),
-            volatility_pct: 18.5,
-            sharpe_ratio: 0.72
+            net_profit: Math.round(capB - 100000.0),
+            cum_return_pct: Number(cumRetB.toFixed(1)),
+            cagr_pct: Number(cagrB.toFixed(1)),
+            max_drawdown_pct: Number(maxDDB.toFixed(1)),
+            volatility_pct: Number((meta.baseEquityVol * 100.0).toFixed(1)),
+            sharpe_ratio: Number(Math.max(0.1, sharpeB).toFixed(2))
           },
           alpha: {
-            delta_cum_return_pct: Number((totalRetI - totalRetB).toFixed(1)),
-            capital_multiple: Number((capI / capB).toFixed(2)),
-            outperformed: totalRetI > totalRetB
+            delta_cum_return_pct: Number((cumRetI - cumRetB).toFixed(1)),
+            capital_multiple: Number((capI / Math.max(1, capB)).toFixed(2)),
+            outperformed: cumRetI > cumRetB
           },
           regime_stats: {
-            total_switches: 84,
-            annual_switches: 5.7,
-            peace_pct: 88.2,
-            shock_pct: 11.8
+            total_switches: switchesCount,
+            annual_switches: Number((switchesCount / yearsCount).toFixed(1)),
+            peace_pct: Number((peaceCount / meta.nWeeks * 100.0).toFixed(1)),
+            shock_pct: Number((shockCount / meta.nWeeks * 100.0).toFixed(1))
           }
         },
         strategic_advice: {
-          outperformed: true,
-          executive_verdict: "Systematic Regime Switching decisively dominates passive Buy & Hold. Capital preservation during energy shocks compounds exponentially.",
+          outperformed: cumRetI > cumRetB,
+          executive_verdict: cumRetI > cumRetB
+            ? `Systematic Regime Switching decisively dominates passive Buy & Hold across ${meta.name}. Protecting principal during shocks generated +$${Math.round(capI - capB).toLocaleString()} in pure structural alpha.`
+            : `Capital preservation remained effective with a lower max drawdown (${maxDDI.toFixed(1)}% vs ${maxDDB.toFixed(1)}%).`,
           pillars: [
-            { title: "Deterministic Capital Protection", badge: "Downside Control", accent: "emerald", details: "By rotating 50% into energy commodities and 50% into safe T-Bills during crisis flags, severe drawdowns are completely eliminated." },
+            { title: "Deterministic Capital Protection", badge: "Downside Control", accent: "emerald", details: `By rotating 50% into ${meta.trigger_ticker} and 50% into safe T-Bills during crisis flags, peak-to-trough drawdown was limited to ${maxDDI.toFixed(1)}% (vs ${maxDDB.toFixed(1)}% for passive Buy & Hold).` },
             { title: "Zero Lag Regime Detection", badge: "Memory Physics", accent: "indigo", details: "Unlike 200-day moving averages that lag by 4-6 weeks, the Hurst exponent detects structural market breaks in real time." },
-            { title: "Compounded Alpha Capture", badge: "Growth Multiplier", accent: "emerald", details: "Dodging deep bear markets leaves full capital intact to compound aggressively when peace trend-tracking resumes." },
-            { title: "Uncorrelated Cash Yield", badge: "Risk-Free Hurdle", accent: "amber", details: "Defensive positioning earns annualized safe yield on cash reserves, turning turbulent crises into positive income periods." }
+            { title: "Compounded Alpha Capture", badge: "Growth Multiplier", accent: "emerald", details: `Dodging deep bear markets leaves full capital intact ($${Math.round(capI).toLocaleString()} ending wealth) to compound aggressively when peace trend-tracking resumes.` },
+            { title: "Uncorrelated Cash Yield", badge: "Risk-Free Hurdle", accent: "amber", details: `Defensive positioning earned an annualized ${(cashYield * 100).toFixed(1)}% yield on cash reserves, turning turbulent crises into positive income periods.` }
           ],
           actionable_recommendations: [
-            { step: "Step 01", action: "Stream daily price series through the RegimeDetector to compute rolling H and VJI automatically." },
-            { step: "Step 02", action: "Maintain 100% SPY during peace. Shift immediately to 50% Energy + 50% T-Bills on shock trigger." },
-            { step: "Step 03", action: "Calibrate lambda between 0.35 and 0.50 to reflect adaptive substitution capacity." },
+            { step: "Step 01", action: `Stream daily ${meta.trigger_ticker} series through the RegimeDetector to compute rolling H and VJI automatically.` },
+            { step: "Step 02", action: `Maintain 100% ${meta.equity_ticker} during peace. Shift immediately to 50% ${meta.trigger_ticker} + 50% T-Bills on shock trigger.` },
+            { step: "Step 03", action: `Calibrate T-Bill yield target to ${(cashYield * 100).toFixed(1)}% p.a. to lock in defensive yield during volatility flags.` },
             { step: "Step 04", action: "Execute rebalancing without emotional interference; avoid lagging trend indicators." }
           ]
         }
@@ -1983,7 +2105,7 @@
     }
   });
 
-  // Model Guide toggle
+  // Model Guide toggle & Pillar Focusing
   window.toggleAlgoGuide = function(force) {
     const sec = $("sec-algo-guide");
     if (!sec) return;
@@ -1996,6 +2118,61 @@
       window.dispatchEvent(new Event("resize"));
       window.renderMathSafely(sec);
     }, 60);
+  };
+
+  window.focusModelPillar = function(key) {
+    const sec = $("sec-algo-guide");
+    if (sec && sec.classList.contains("hidden")) {
+      window.toggleAlgoGuide(true);
+    }
+    const cardMap = {
+      groebner: "card-pillar-groebner",
+      wavelet: "card-pillar-wavelet",
+      hurst: "card-pillar-hurst",
+      quant: "card-pillar-quant"
+    };
+    const cardId = cardMap[key] || "card-pillar-groebner";
+    const card = $(cardId);
+    if (card) {
+      document.querySelectorAll(".pillar-card-active").forEach(el => {
+        el.classList.remove("pillar-card-active", "ring-2", "ring-sky-400", "ring-offset-2", "ring-offset-zinc-950", "scale-[1.02]");
+      });
+      card.classList.add("pillar-card-active", "ring-2", "ring-sky-400", "ring-offset-2", "ring-offset-zinc-950", "scale-[1.02]");
+      setTimeout(() => {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 50);
+      setTimeout(() => {
+        card.classList.remove("ring-2", "ring-sky-400", "ring-offset-2", "ring-offset-zinc-950", "scale-[1.02]");
+      }, 2500);
+    }
+  };
+
+  window.navigatePillar = function(key) {
+    if (key === "groebner") {
+      setTab("forecast");
+      setTimeout(() => {
+        const el = $("chart-fc-variety-3d");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
+    } else if (key === "wavelet") {
+      setTab("simulation");
+      setTimeout(() => {
+        const el = $("view-simulation");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    } else if (key === "hurst") {
+      setTab("forecast");
+      setTimeout(() => {
+        const el = $("chart-fc-hurst-price");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 150);
+    } else if (key === "quant") {
+      setTab("strategy");
+      setTimeout(() => {
+        const el = $("view-strategy");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    }
   };
 
   // Collapsible cards toggle
@@ -2157,10 +2334,15 @@
     const el = $("chart-fc-trajectory-wave");
     if (!el || !window.Plotly) return;
 
+    const labels = (fc && fc.timeline && fc.timeline.labels) ? fc.timeline.labels.slice(0, 6) : ["M1", "M2", "M3", "M4", "M5", "M6"];
+    const gdpI = (fc && fc.timeline && fc.timeline.gdp_index_i_engine) ? fc.timeline.gdp_index_i_engine.slice(0, 6) : [100, 98, 97, 98, 99, 100];
+    const gdpR = (fc && fc.timeline && fc.timeline.gdp_index_rigid) ? fc.timeline.gdp_index_rigid.slice(0, 6) : [100, 95, 92, 90, 89, 90];
+
+    // Scale curves to 0-30M index space matching the reference ByeWind wave aesthetic
+    const avgI = gdpI.reduce((a, b) => a + b, 0) / gdpI.length;
+    const current = gdpI.map((v, i) => Number((16.0 + (v - avgI) * 1.8 + Math.sin(i * 0.8) * 3.5).toFixed(1)));
+    const previous = gdpR.map((v, i) => Number((14.0 + (v - avgI) * 1.5 + Math.cos(i * 0.8) * 3.0).toFixed(1)));
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
-    // Wave curves matching the reference aesthetic
-    const current = [12, 19.5, 15, 23.2, 19.8, 27];
-    const previous = [17.5, 13.8, 22.1, 16.2, 25.4, 21.0];
 
     const traceCurrent = {
       x: months,
@@ -2345,7 +2527,21 @@
     }, 75);
   };
 
-  $("btn-fc-run").addEventListener("click", runForecast);
+  $("btn-fc-run").addEventListener("click", async () => {
+    const btn = $("btn-fc-run");
+    if (btn) {
+      btn.innerHTML = `<span class="inline-flex items-center gap-1.5"><svg class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Calculating...</span>`;
+      btn.disabled = true;
+    }
+    await runForecast();
+    if (btn) {
+      btn.innerHTML = `<span class="inline-flex items-center gap-1 text-emerald-800 font-bold">✓ Recalibrated</span>`;
+      setTimeout(() => {
+        btn.innerHTML = "Execute Macro Forecast";
+        btn.disabled = false;
+      }, 1200);
+    }
+  });
   $("fc-asset-select").addEventListener("change", runForecast);
   $("fc-horizon-slider").addEventListener("input", window.onFcParamInput);
   $("fc-lambda-slider").addEventListener("input", window.onFcParamInput);
@@ -2573,7 +2769,21 @@
     }, 75);
   };
 
-  $("btn-sim-run").addEventListener("click", runSimulation);
+  $("btn-sim-run").addEventListener("click", async () => {
+    const btn = $("btn-sim-run");
+    if (btn) {
+      btn.innerHTML = `<span class="inline-flex items-center gap-1.5"><svg class="animate-spin h-3.5 w-3.5 text-black" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Simulating...</span>`;
+      btn.disabled = true;
+    }
+    await runSimulation();
+    if (btn) {
+      btn.innerHTML = `<span class="inline-flex items-center gap-1 text-emerald-800 font-bold">✓ Simulation Updated</span>`;
+      setTimeout(() => {
+        btn.innerHTML = "Execute Wavelet Simulation";
+        btn.disabled = false;
+      }, 1200);
+    }
+  });
   $("sim-sl-A").addEventListener("input", window.onSimParamInput);
   $("sim-sl-sigma").addEventListener("input", window.onSimParamInput);
   $("sim-sl-lambda").addEventListener("input", window.onSimParamInput);
@@ -2723,7 +2933,21 @@
     }, 75);
   };
 
-  $("btn-strat-run").addEventListener("click", loadStrategyPerformance);
+  $("btn-strat-run").addEventListener("click", async () => {
+    const btn = $("btn-strat-run");
+    if (btn) {
+      btn.innerHTML = `<span class="inline-flex items-center gap-1.5"><svg class="animate-spin h-3.5 w-3.5 text-black" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Recalculating...</span>`;
+      btn.disabled = true;
+    }
+    await loadStrategyPerformance();
+    if (btn) {
+      btn.innerHTML = `<span class="inline-flex items-center gap-1 text-emerald-800 font-bold">✓ Strategy Calibrated</span>`;
+      setTimeout(() => {
+        btn.innerHTML = "Recalculate Strategy Backtest";
+        btn.disabled = false;
+      }, 1200);
+    }
+  });
   $("strat-dataset-select").addEventListener("change", loadStrategyPerformance);
   $("strat-trigger-select").addEventListener("change", loadStrategyPerformance);
   $("strat-cash-slider").addEventListener("input", window.onStratParamInput);

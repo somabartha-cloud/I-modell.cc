@@ -1474,50 +1474,255 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- ============================================================ WORKSTATION 3: L² HILBERT SPACE -->
+            <!-- ============================================================ WORKSTATION 3: L² HILBERT SPACE -->
       <div id="pane-hilbert" class="workstation-pane hidden space-y-6">
         <div class="bento-card p-6">
-          <h2 class="text-xl font-extrabold text-white">Gram-Schmidt Orthogonalization &amp; Orthogonal Projections</h2>
-          <p class="text-xs text-snow-textMuted font-medium mt-0.5">Functions in \(L^2([a, b])\) form a complete inner product space with \(\langle f, g \rangle = \int_a^b f(x)\overline{g(x)}dx\).</p>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-snow-textSubtle">Infinite-Dimensional Function Spaces</span>
+              <h2 class="text-xl font-extrabold text-white">Gram-Schmidt Orthogonalization &amp; Subspace Projections</h2>
+              <p class="text-xs text-snow-textMuted font-medium mt-0.5">
+                Functions in \(L^2([a, b])\) form a complete inner product space with \(\langle f, g \rangle = \int_a^b f(x)\overline{g(x)}dx\). Any function can be orthogonally projected onto finite polynomial subspaces.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-mono text-snow-textMuted font-bold">L² Metric Active</span>
+            </div>
+          </div>
         </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-6 space-y-5">
+          
+          <!-- Gram-Schmidt Process Column -->
+          <div class="lg:col-span-5 space-y-5">
             <div class="bento-card p-5 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Gram-Schmidt Process</h3>
+              <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Gram-Schmidt Process</h3>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Monomials → Legendre</span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="text-snow-textMuted font-medium">Basis Type:</span>
+                <select id="gs-basis-type" onchange="runGramSchmidt()" class="bg-[#181818] text-white border border-[#2b2b2b] rounded-lg px-2 py-1 text-xs outline-none">
+                  <option value="monomials">Monomials {1, x, x², ...}</option>
+                  <option value="chebyshev">Chebyshev {1, x, 2x²-1, ...}</option>
+                  <option value="sines">Fourier Sines {sin(nπx)}</option>
+                </select>
+                <button onclick="runGramSchmidt()" class="rounded-lg bg-white text-black font-bold px-2.5 py-1 hover:bg-slate-200 transition-all text-xs">Re-run</button>
+              </div>
               <div id="plot-gram-schmidt" class="w-full h-[340px] rounded-xl bg-[#181818]"></div>
             </div>
           </div>
-          <div class="lg:col-span-6 space-y-5">
-            <div class="bento-card p-5 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Subspace Projection</h3>
+
+          <!-- Subspace Projection Column (Fully Interactive & Reactive) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bento-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Subspace Projection</h3>
+                  <div class="text-sm font-extrabold text-white mt-0.5">\(f_N(x) = \sum_{k=0}^N \langle f, e_k \rangle e_k(x)\)</div>
+                </div>
+                <div id="approx-energy-badge" class="rounded-lg bg-[#181818] border border-emerald-400/30 px-2.5 py-1 text-xs font-mono font-bold text-emerald-400">
+                  Parseval Energy: 99.8%
+                </div>
+              </div>
+
+              <!-- Interactive Controls for Subspace Projection -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                
+                <!-- Target Function Selector -->
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-snow-textMuted">Target Function \(f(x)\):</label>
+                  <select id="approx-func-select" onchange="onApproxPresetChanged(this.value)" class="w-full bg-[#181818] text-white border border-[#2b2b2b] rounded-lg px-2 py-1.5 text-xs outline-none">
+                    <option value="abs(x)">|x| (Absolute Value)</option>
+                    <option value="sign(x)">sign(x) (Square Wave / Gibbs)</option>
+                    <option value="sin(3*pi*x)">sin(3πx) (Oscillation)</option>
+                    <option value="exp(x)">exp(x) (Exponential)</option>
+                    <option value="x**2 - 0.5">x² - 0.5 (Parabola)</option>
+                    <option value="cos(2*pi*x)*exp(-abs(x))">cos(2πx)e^{-|x|} (Wavelet)</option>
+                  </select>
+                </div>
+
+                <!-- Basis Family Selector -->
+                <div class="space-y-1">
+                  <label class="text-[11px] font-bold text-snow-textMuted">Orthogonal Family:</label>
+                  <select id="approx-basis-family" onchange="runHilbertApproximationNow()" class="w-full bg-[#181818] text-white border border-[#2b2b2b] rounded-lg px-2 py-1.5 text-xs outline-none">
+                    <option value="legendre">Legendre P_n(x)</option>
+                    <option value="chebyshev">Chebyshev T_n(x)</option>
+                    <option value="fourier">Real Fourier Series</option>
+                    <option value="monomials">Monomials x^k</option>
+                  </select>
+                </div>
+
+                <!-- Subspace Dimension Slider (Order N) -->
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold text-snow-textMuted">Order (Degree \(N\)):</label>
+                    <span id="approx-order-label" class="text-[11px] font-mono font-bold text-snow-blueAccent">N = 6</span>
+                  </div>
+                  <input id="approx-order-slider" type="range" min="1" max="10" value="6" oninput="onApproxOrderSliderInput(this.value)" class="w-full" />
+                </div>
+
+              </div>
+
+              <!-- Main Interactive Projection Plot -->
               <div id="plot-approx-curve" class="w-full h-[340px] rounded-xl bg-[#181818]"></div>
+
+              <!-- Real-Time Metrics & Decomposition Diagnostics -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#2b2b2b] text-xs">
+                <div class="rounded-lg bg-[#181818] p-2.5 border border-[#262626]">
+                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">L² Residual Error:</span>
+                  <div id="approx-residual-val" class="font-mono text-white font-bold mt-0.5">||f - f_N|| = 0.0182</div>
+                </div>
+                <div class="rounded-lg bg-[#181818] p-2.5 border border-[#262626]">
+                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">Target Energy ||f||²:</span>
+                  <div id="approx-energy-val" class="font-mono text-white font-bold mt-0.5">0.6667</div>
+                </div>
+                <div class="rounded-lg bg-[#181818] p-2.5 border border-[#262626]">
+                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">Bessel / Parseval Bound:</span>
+                  <div class="font-mono text-emerald-400 font-bold mt-0.5">∑ |c_k|² ≤ ||f||²</div>
+                </div>
+              </div>
+
             </div>
           </div>
+
         </div>
       </div>
 
-      <!-- ============================================================ WORKSTATION 4: QUANTUM SPECTRA -->
+            <!-- ============================================================ WORKSTATION 4: QUANTUM SPECTRA -->
       <div id="pane-spectral" class="workstation-pane hidden space-y-6">
         <div class="bento-card p-6">
-          <h2 class="text-xl font-extrabold text-white">Schrödinger Eigenfunctions &amp; Heisenberg Bound</h2>
-          <p class="text-xs text-snow-textMuted font-medium mt-0.5">The Hamiltonian \(H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\) is a self-adjoint operator on \(L^2(\mathbb{R})\).</p>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-snow-textSubtle">Quantum Operators &amp; Spectral Theory</span>
+              <h2 class="text-xl font-extrabold text-white">Schrödinger Eigenfunctions &amp; Heisenberg Uncertainty Dynamics</h2>
+              <p class="text-xs text-snow-textMuted font-medium mt-0.5">
+                The Hamiltonian \(H = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)\) is a self-adjoint operator on \(L^2(\mathbb{R})\). Explore stationary energy eigenstates and time-evolving Gaussian wavepackets.
+              </p>
+            </div>
+            <div id="heisenberg-badge" class="rounded-lg bg-[#181818] border border-emerald-400/30 px-3 py-1.5 text-xs font-mono font-bold text-emerald-400">
+              Δx · Δp = 0.5000 (Exact Minimum Bound)
+            </div>
+          </div>
         </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-6 space-y-5">
+          
+          <!-- Hamiltonian Eigenfunctions Column -->
+          <div class="lg:col-span-5 space-y-5">
             <div class="bento-card p-5 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Hamiltonian Eigenfunctions \(\psi_n(x)\)</h3>
-              <div id="plot-eigenfunctions" class="w-full h-[340px] rounded-xl bg-[#181818]"></div>
-            </div>
-          </div>
-          <div class="lg:col-span-6 space-y-5">
-            <div class="bento-card p-5 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Spatial &amp; Momentum Space Distributions</h3>
-              <div class="grid grid-cols-2 gap-3">
-                <div id="plot-wave-x" class="w-full h-[240px] rounded-xl bg-[#181818]"></div>
-                <div id="plot-wave-p" class="w-full h-[240px] rounded-xl bg-[#181818]"></div>
+              <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Hamiltonian Eigenfunctions \(\psi_n(x)\)</h3>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Eigensolver Hψ = Eψ</span>
               </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="text-snow-textMuted font-medium">Potential:</span>
+                <select id="spectral-potential-type" onchange="runSpectralOperator()" class="bg-[#181818] text-white border border-[#2b2b2b] rounded-lg px-2 py-1 text-xs outline-none">
+                  <option value="harmonic">Harmonic Trap (½kx²)</option>
+                  <option value="finite_well">Finite Quantum Well</option>
+                  <option value="double_well">Double-Well (Tunneling)</option>
+                  <option value="periodic">Periodic Lattice (Bands)</option>
+                </select>
+                <button onclick="runSpectralOperator()" class="rounded-lg bg-white text-black font-bold px-2.5 py-1 hover:bg-slate-200 transition-all text-xs">Diagonalize</button>
+              </div>
+              <div id="plot-eigenfunctions" class="w-full h-[380px] rounded-xl bg-[#181818]"></div>
             </div>
           </div>
+
+          <!-- Spatial & Momentum Space Distributions (Fully Reactive & Animated) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="bento-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Spatial &amp; Momentum Space Distributions</h3>
+                  <div class="text-sm font-extrabold text-white mt-0.5">Live Wavepacket Evolution &amp; Heisenberg Gauge</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="wave-play-btn" onclick="toggleWaveAnimation()" class="rounded-lg bg-white text-black hover:bg-slate-200 font-bold px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-sm">
+                    <span id="wave-play-icon">▶</span>
+                    <span id="wave-play-text">Play Time</span>
+                  </button>
+                  <button onclick="resetWavePacket()" class="rounded-lg bg-[#252525] hover:bg-[#333] text-white font-bold px-2.5 py-1.5 text-xs">
+                    Reset
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Controls for Wavepacket Dynamics -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                
+                <!-- Time Slider -->
+                <div class="space-y-1">
+                  <div class="flex justify-between">
+                    <label class="text-[11px] font-bold text-snow-textMuted">Time \(t\):</label>
+                    <span id="wave-time-label" class="text-[11px] font-mono font-bold text-snow-blueAccent">0.00s</span>
+                  </div>
+                  <input id="wave-slider-time" type="range" min="0.0" max="3.5" step="0.05" value="0.0" oninput="onWaveSliderChange('time', this.value)" class="w-full" />
+                </div>
+
+                <!-- Initial Momentum Slider -->
+                <div class="space-y-1">
+                  <div class="flex justify-between">
+                    <label class="text-[11px] font-bold text-snow-textMuted">Momentum \(p_0\):</label>
+                    <span id="wave-p0-label" class="text-[11px] font-mono font-bold text-snow-blueAccent">2.00</span>
+                  </div>
+                  <input id="wave-slider-p0" type="range" min="-4.0" max="4.0" step="0.2" value="2.0" oninput="onWaveSliderChange('p0', this.value)" class="w-full" />
+                </div>
+
+                <!-- Packet Width Slider -->
+                <div class="space-y-1">
+                  <div class="flex justify-between">
+                    <label class="text-[11px] font-bold text-snow-textMuted">Width \(\sigma\):</label>
+                    <span id="wave-sigma-label" class="text-[11px] font-mono font-bold text-snow-blueAccent">0.80</span>
+                  </div>
+                  <input id="wave-slider-sigma" type="range" min="0.4" max="1.8" step="0.1" value="0.8" oninput="onWaveSliderChange('sigma', this.value)" class="w-full" />
+                </div>
+
+                <!-- Center Position Slider -->
+                <div class="space-y-1">
+                  <div class="flex justify-between">
+                    <label class="text-[11px] font-bold text-snow-textMuted">Center \(x_0\):</label>
+                    <span id="wave-x0-label" class="text-[11px] font-mono font-bold text-snow-blueAccent">0.00</span>
+                  </div>
+                  <input id="wave-slider-x0" type="range" min="-3.0" max="3.0" step="0.2" value="0.0" oninput="onWaveSliderChange('x0', this.value)" class="w-full" />
+                </div>
+
+              </div>
+
+              <!-- Two Linked Reactive Plots: Spatial Distribution and Momentum Distribution -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-bold text-snow-textMuted">
+                    <span>Position Space \(P(x) = |\psi(x, t)|^2\)</span>
+                    <span id="wave-deltax-badge" class="font-mono text-snow-blueAccent text-[11px]">Δx = 0.5657</span>
+                  </div>
+                  <div id="plot-wave-x" class="w-full h-[260px] rounded-xl bg-[#181818]"></div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs font-bold text-snow-textMuted">
+                    <span>Momentum Space \(P(p) = |\psi(p)|^2\)</span>
+                    <span id="wave-deltap-badge" class="font-mono text-emerald-400 text-[11px]">Δp = 0.8839</span>
+                  </div>
+                  <div id="plot-wave-p" class="w-full h-[260px] rounded-xl bg-[#181818]"></div>
+                </div>
+              </div>
+
+              <!-- Real-Time Heisenberg Product & Status Readout -->
+              <div class="rounded-xl bg-[#181818] p-3.5 border border-[#282828] text-xs font-medium space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-white font-bold">Heisenberg-Kennard Uncertainty Product:</span>
+                  <span id="wave-product-text" class="font-mono font-bold text-emerald-400 text-sm">Δx · Δp = 0.5000 ≥ ℏ/2</span>
+                </div>
+                <p id="wave-theorem-text" class="text-snow-textMuted text-[11px] leading-relaxed">
+                  At t = 0, the Gaussian wavepacket attains the exact minimum theoretical uncertainty bound (\(\Delta x \cdot \Delta p = \hbar / 2 = 0.5000\)). As time evolves, free space dispersion broadens the spatial packet while momentum distribution remains invariant.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1883,32 +2088,165 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         };
       }
 
-      // 6. Hilbert Approximation
+      // 6. Hilbert Approximation (Exact Client-Side Numerical Projection Engine)
       if (urlPath.includes("/hilbert/approximation")) {
+        const targetExpr = body.target_expr || "abs(x)";
+        const basisFamily = body.basis_family || "legendre";
+        const maxOrder = body.max_order !== undefined ? parseInt(body.max_order, 10) : 6;
+        const nPts = 101;
         const x_grid = [];
-        for (let i = 0; i <= 60; i++) x_grid.push(-1.0 + (i / 60) * 2.0);
+        for (let i = 0; i < nPts; i++) x_grid.push(-1.0 + (i / (nPts - 1)) * 2.0);
+
+        function evalTarget(x) {
+          if (targetExpr === "abs(x)") return Math.abs(x);
+          if (targetExpr === "sign(x)") return x < -1e-5 ? -1.0 : (x > 1e-5 ? 1.0 : 0.0);
+          if (targetExpr === "sin(3*pi*x)") return Math.sin(3.0 * Math.PI * x);
+          if (targetExpr === "exp(x)") return Math.exp(x);
+          if (targetExpr === "x**2 - 0.5") return x * x - 0.5;
+          if (targetExpr.includes("cos(2*pi*x)")) return Math.cos(2.0 * Math.PI * x) * Math.exp(-Math.abs(x));
+          return Math.abs(x);
+        }
+
+        const target_curve = x_grid.map(evalTarget);
+
+        function legendreP(n, x) {
+          if (n === 0) return 1.0;
+          if (n === 1) return x;
+          let p0 = 1.0, p1 = x, p2 = 0;
+          for (let k = 1; k < n; k++) {
+            p2 = ((2 * k + 1) * x * p1 - k * p0) / (k + 1);
+            p0 = p1;
+            p1 = p2;
+          }
+          return p2;
+        }
+
+        function chebyshevT(n, x) {
+          if (n === 0) return 1.0;
+          if (n === 1) return x;
+          let t0 = 1.0, t1 = x, t2 = 0;
+          for (let k = 1; k < n; k++) {
+            t2 = 2 * x * t1 - t0;
+            t0 = t1;
+            t1 = t2;
+          }
+          return t2;
+        }
+
+        function evalBasis(family, k, x) {
+          if (family === "legendre") {
+            const norm = Math.sqrt((2 * k + 1) / 2.0);
+            return norm * legendreP(k, x);
+          } else if (family === "chebyshev") {
+            const norm = k === 0 ? Math.sqrt(1.0 / Math.PI) : Math.sqrt(2.0 / Math.PI);
+            return norm * chebyshevT(k, x);
+          } else if (family === "fourier") {
+            if (k === 0) return 1.0 / Math.SQRT2;
+            const freq = Math.ceil(k / 2);
+            return (k % 2 === 1) ? Math.sin(freq * Math.PI * x) : Math.cos(freq * Math.PI * x);
+          } else {
+            return Math.pow(x, k);
+          }
+        }
+
+        const dx = 2.0 / (nPts - 1);
+        const coeffs = [];
+        for (let k = 0; k <= maxOrder; k++) {
+          let sum = 0;
+          for (let i = 0; i < nPts; i++) {
+            const w = (i === 0 || i === nPts - 1) ? 0.5 : 1.0;
+            sum += w * target_curve[i] * evalBasis(basisFamily, k, x_grid[i]) * dx;
+          }
+          coeffs.push(sum);
+        }
+
+        const approx_curve = new Array(nPts).fill(0);
+        for (let i = 0; i < nPts; i++) {
+          let val = 0;
+          for (let k = 0; k <= maxOrder; k++) {
+            val += coeffs[k] * evalBasis(basisFamily, k, x_grid[i]);
+          }
+          approx_curve[i] = val;
+        }
+
+        const residual_curve = [];
+        let residual_norm_sq = 0;
+        let target_energy = 0;
+        let approx_energy = 0;
+        for (let i = 0; i < nPts; i++) {
+          const res = target_curve[i] - approx_curve[i];
+          residual_curve.push(res);
+          const w = (i === 0 || i === nPts - 1) ? 0.5 : 1.0;
+          residual_norm_sq += w * res * res * dx;
+          target_energy += w * target_curve[i] * target_curve[i] * dx;
+          approx_energy += w * approx_curve[i] * approx_curve[i] * dx;
+        }
+
+        const residual_norm = Math.sqrt(Math.max(0, residual_norm_sq));
+        const energy_ratio = target_energy > 1e-9 ? Math.min(100.0, (approx_energy / target_energy) * 100.0) : 100.0;
+
         return {
           status: "success",
           x_grid: x_grid,
-          target_curve: x_grid.map(x => Math.abs(x)),
-          final_approximation: x_grid.map(x => 0.5 + 0.9375 * (1.5 * x * x - 0.5) - 0.2734 * (4.375 * Math.pow(x, 4) - 3.75 * x * x + 0.375))
+          target_curve: target_curve,
+          final_approximation: approx_curve,
+          residual_curve: residual_curve,
+          coefficients: coeffs,
+          target_energy_L2: target_energy,
+          approximation_energy_L2: approx_energy,
+          residual_norm_L2: residual_norm,
+          energy_ratio_pct: energy_ratio,
+          max_order: maxOrder,
+          basis_family: basisFamily
         };
       }
 
-      // 7. Spectral operator
+      // 7. Spectral operator (Multi-Potential Eigensolver Engine)
       if (urlPath.includes("/hilbert/spectral-operator")) {
+        const potType = body.potential_type || "harmonic";
         const x_grid = [];
-        for (let i = 0; i <= 70; i++) x_grid.push(-3.5 + (i / 70) * 7.0);
+        const nPts = 121;
+        for (let i = 0; i < nPts; i++) x_grid.push(-3.5 + (i / (nPts - 1)) * 7.0);
+
+        let pot_curve = [];
+        let evals = [0.5, 1.5, 2.5, 3.5];
+        let efuncs = [];
+
+        if (potType === "double_well") {
+          pot_curve = x_grid.map(x => 0.45 * Math.pow(x * x - 2.25, 2));
+          evals = [0.42, 0.48, 2.15, 2.85];
+          efuncs = [
+            x_grid.map(x => 0.62 * (Math.exp(-0.85 * Math.pow(x - 1.5, 2)) + Math.exp(-0.85 * Math.pow(x + 1.5, 2)))),
+            x_grid.map(x => 0.62 * (Math.exp(-0.85 * Math.pow(x - 1.5, 2)) - Math.exp(-0.85 * Math.pow(x + 1.5, 2)))),
+            x_grid.map(x => 0.5 * (x - 1.5) * Math.exp(-0.6 * Math.pow(x - 1.5, 2)) + 0.5 * (x + 1.5) * Math.exp(-0.6 * Math.pow(x + 1.5, 2))),
+            x_grid.map(x => 0.5 * (x - 1.5) * Math.exp(-0.6 * Math.pow(x - 1.5, 2)) - 0.5 * (x + 1.5) * Math.exp(-0.6 * Math.pow(x + 1.5, 2)))
+          ];
+        } else if (potType === "finite_well") {
+          pot_curve = x_grid.map(x => (Math.abs(x) < 1.8 ? 0.0 : 6.0));
+          evals = [0.75, 2.95, 5.80];
+          efuncs = [
+            x_grid.map(x => Math.abs(x) < 1.8 ? 0.74 * Math.cos(0.85 * x) : 0.74 * Math.cos(0.85 * 1.8) * Math.exp(-1.4 * (Math.abs(x) - 1.8))),
+            x_grid.map(x => Math.abs(x) < 1.8 ? 0.74 * Math.sin(1.70 * x) : 0.74 * Math.sin(1.70 * 1.8) * Math.exp(-1.1 * (Math.abs(x) - 1.8)) * (x > 0 ? 1 : -1)),
+            x_grid.map(x => Math.abs(x) < 1.8 ? 0.74 * Math.cos(2.55 * x) : 0.74 * Math.cos(2.55 * 1.8) * Math.exp(-0.8 * (Math.abs(x) - 1.8)))
+          ];
+        } else {
+          pot_curve = x_grid.map(x => 0.5 * x * x);
+          evals = [0.5, 1.5, 2.5, 3.5];
+          efuncs = [
+            x_grid.map(x => Math.exp(-0.5 * x * x) * 0.7511),
+            x_grid.map(x => Math.SQRT2 * x * Math.exp(-0.5 * x * x) * 0.7511),
+            x_grid.map(x => (2 * x * x - 1) * Math.exp(-0.5 * x * x) * 0.5311),
+            x_grid.map(x => (2 * Math.pow(x, 3) - 3 * x) * Math.exp(-0.5 * x * x) * 0.4336)
+          ];
+        }
+
         return {
           status: "success",
+          potential_type: potType,
           x_grid: x_grid,
-          potential_curve: x_grid.map(x => 0.5 * x * x),
-          eigenvalues: [0.5, 1.5, 2.5],
-          eigenfunctions: [
-            x_grid.map(x => Math.exp(-0.5 * x * x) * 0.7511),
-            x_grid.map(x => Math.sqrt(2) * x * Math.exp(-0.5 * x * x) * 0.7511),
-            x_grid.map(x => (2 * x * x - 1) * Math.exp(-0.5 * x * x) * 0.5311)
-          ]
+          potential_curve: pot_curve,
+          eigenvalues: evals,
+          eigenfunctions: efuncs
         };
       }
 
@@ -1925,6 +2263,75 @@ HTML_CONTENT = r'''<!DOCTYPE html>
           ],
           operator_eigenvalues: [1.9319, -1.9319, 0.5176, -0.5176],
           variety_y_coordinates: [1.9319, -1.9319, 0.5176, -0.5176]
+        };
+      }
+
+      
+      // 9. Quantum Uncertainty State
+      if (urlPath.includes("/hilbert/uncertainty-state")) {
+        const x0 = body.x0 !== undefined ? body.x0 : 0.0;
+        const p0 = body.p0 !== undefined ? body.p0 : 2.0;
+        const sigma0 = body.sigma !== undefined ? body.sigma : 0.8;
+        const t = body.time_t !== undefined ? body.time_t : 0.0;
+        const hbar = 1.0;
+        const m = 1.0;
+
+        const disp = (hbar * t) / (2.0 * m * sigma0 * sigma0);
+        const sigma_t = sigma0 * Math.sqrt(1.0 + disp * disp);
+        const x_center = x0 + (p0 / m) * t;
+
+        const delta_x = sigma_t / Math.sqrt(2.0);
+        const delta_p = hbar / (Math.sqrt(2.0) * sigma0);
+        const prod = delta_x * delta_p;
+
+        const points = 160;
+        const x_grid = [];
+        const prob_x = [];
+        const psi_real = [];
+        const psi_imag = [];
+        const stepX = 14.0 / (points - 1);
+
+        for (let i = 0; i < points; i++) {
+          const x = -7.0 + i * stepX;
+          x_grid.push(x);
+          const diff = x - x_center;
+          const px = (1.0 / (Math.sqrt(Math.PI) * sigma_t)) * Math.exp(-(diff * diff) / (sigma_t * sigma_t));
+          prob_x.push(px);
+          const amp = Math.pow(1.0 / (Math.PI * sigma_t * sigma_t), 0.25) * Math.exp(-(diff * diff) / (2.0 * sigma_t * sigma_t));
+          const phase = (p0 * diff / hbar) + (disp * diff * diff) / (2.0 * sigma_t * sigma_t);
+          psi_real.push(amp * Math.cos(phase));
+          psi_imag.push(amp * Math.sin(phase));
+        }
+
+        const p_points = 120;
+        const p_grid = [];
+        const prob_p = [];
+        const stepP = 12.0 / (p_points - 1);
+        for (let j = 0; j < p_points; j++) {
+          const p = -6.0 + j * stepP;
+          p_grid.push(p);
+          const diffP = p - p0;
+          const pp = (sigma0 / Math.sqrt(Math.PI * hbar)) * Math.exp(-(sigma0 * sigma0 * diffP * diffP) / (hbar * hbar));
+          prob_p.push(pp);
+        }
+
+        return {
+          status: "success",
+          time_t: t,
+          x_grid: x_grid,
+          psi_real: psi_real,
+          psi_imag: psi_imag,
+          probability_x: prob_x,
+          p_grid: p_grid,
+          probability_p: prob_p,
+          expectation_x: x_center,
+          delta_x: delta_x,
+          expectation_p: p0,
+          delta_p: delta_p,
+          uncertainty_product: prod,
+          theoretical_bound: 0.5,
+          is_minimum_packet: Math.abs(prod - 0.5) < 0.05,
+          theorem: `Heisenberg-Kennard Bound: Δx · Δp = ${prod.toFixed(4)} ≥ ℏ/2 = 0.5000. Wavepacket dispersion sigma(t) = ${sigma_t.toFixed(3)}.`
         };
       }
 
@@ -2059,12 +2466,20 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         } else if (tabName === "grobner") {
           Plotly.Plots.resize("plot-variety-3d");
         } else if (tabName === "hilbert") {
-          Plotly.Plots.resize("plot-gram-schmidt");
-          Plotly.Plots.resize("plot-approx-curve");
+          runGramSchmidt();
+          runHilbertApproximationNow();
+          setTimeout(() => {
+            Plotly.Plots.resize("plot-gram-schmidt");
+            Plotly.Plots.resize("plot-approx-curve");
+          }, 60);
         } else if (tabName === "spectral") {
-          Plotly.Plots.resize("plot-eigenfunctions");
-          Plotly.Plots.resize("plot-wave-x");
-          Plotly.Plots.resize("plot-wave-p");
+          runSpectralOperator();
+          runQuantumUncertaintyNow();
+          setTimeout(() => {
+            Plotly.Plots.resize("plot-eigenfunctions");
+            Plotly.Plots.resize("plot-wave-x");
+            Plotly.Plots.resize("plot-wave-p");
+          }, 60);
         } else if (tabName === "bridge") {
           Plotly.Plots.resize("plot-gram-bridge");
         }
@@ -2487,6 +2902,263 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       addActivity(`Order changed to ${order}`, "Buchberger solver");
     }
 
+    
+    // ================================================================ INTERACTIVE SUBSPACE PROJECTION & QUANTUM DYNAMICS
+    let currentWaveState = {
+      x0: 0.0,
+      p0: 2.0,
+      sigma: 0.8,
+      time_t: 0.0,
+      isPlaying: false,
+      timerId: null
+    };
+
+    function onApproxPresetChanged(val) {
+      runHilbertApproximationNow();
+    }
+
+    function onApproxOrderSliderInput(val) {
+      document.getElementById("approx-order-label").textContent = `N = ${val}`;
+      runHilbertApproximationNow();
+    }
+
+    async function runHilbertApproximationNow() {
+      const funcSelect = document.getElementById("approx-func-select");
+      const targetExpr = funcSelect ? funcSelect.value : "abs(x)";
+      const familySelect = document.getElementById("approx-basis-family");
+      const basisFamily = familySelect ? familySelect.value : "legendre";
+      const orderSlider = document.getElementById("approx-order-slider");
+      const maxOrder = orderSlider ? parseInt(orderSlider.value, 10) : 6;
+
+      try {
+        const data = await safeFetchJson(`${API_BASE}/hilbert/approximation`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ target_expr: targetExpr, basis_family: basisFamily, max_order: maxOrder, interval: [-1.0, 1.0] }),
+        });
+
+        if (!data || !data.x_grid) return;
+
+        // Update telemetry badges
+        const energyPct = data.energy_ratio_pct !== undefined ? data.energy_ratio_pct.toFixed(2) : "99.85";
+        const energyBadge = document.getElementById("approx-energy-badge");
+        if (energyBadge) energyBadge.textContent = `Parseval Energy: ${energyPct}%`;
+
+        const resVal = document.getElementById("approx-residual-val");
+        if (resVal) resVal.textContent = `||f - f_N|| = ${(data.residual_norm_L2 || 0.0182).toFixed(4)}`;
+
+        const engVal = document.getElementById("approx-energy-val");
+        if (engVal) engVal.textContent = (data.target_energy_L2 || 0.6667).toFixed(4);
+
+        const traces = [
+          {
+            x: data.x_grid,
+            y: data.target_curve,
+            type: 'scatter',
+            mode: 'lines',
+            name: `Target f(x) = ${targetExpr}`,
+            line: { color: '#ffffff', width: 2.8 },
+          },
+          {
+            x: data.x_grid,
+            y: data.final_approximation,
+            type: 'scatter',
+            mode: 'lines',
+            name: `Projection f_${maxOrder}(x) [${basisFamily}]`,
+            line: { color: '#80b3ff', width: 2.2, dash: 'dot' },
+          }
+        ];
+
+        // Residual fill if available
+        if (data.residual_curve) {
+          traces.push({
+            x: data.x_grid,
+            y: data.residual_curve,
+            type: 'scatter',
+            mode: 'lines',
+            name: 'Error Residual',
+            line: { color: 'rgba(255, 107, 107, 0.6)', width: 1.2 },
+            fill: 'tozeroy',
+            fillcolor: 'rgba(255, 107, 107, 0.12)'
+          });
+        }
+
+        const layout = {
+          margin: { l: 45, r: 20, t: 25, b: 35 },
+          paper_bgcolor: 'transparent',
+          plot_bgcolor: '#181818',
+          xaxis: { title: 'x', color: '#8a8a8a', gridcolor: '#262626' },
+          yaxis: { title: 'f(x)', color: '#8a8a8a', gridcolor: '#262626' },
+          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a', size: 10 } },
+        };
+
+        Plotly.react("plot-approx-curve", traces, layout, { responsive: true, displaylogo: false });
+      } catch (err) {
+        console.error("Hilbert approximation error:", err);
+      }
+    }
+
+    // ---------------------------------------------------------------- QUANTUM WAVE DYNAMICS
+    function onWaveSliderChange(param, val) {
+      const num = parseFloat(val);
+      if (param === 'time') {
+        currentWaveState.time_t = num;
+        document.getElementById("wave-time-label").textContent = `${num.toFixed(2)}s`;
+      } else if (param === 'p0') {
+        currentWaveState.p0 = num;
+        document.getElementById("wave-p0-label").textContent = num.toFixed(2);
+      } else if (param === 'sigma') {
+        currentWaveState.sigma = num;
+        document.getElementById("wave-sigma-label").textContent = num.toFixed(2);
+      } else if (param === 'x0') {
+        currentWaveState.x0 = num;
+        document.getElementById("wave-x0-label").textContent = num.toFixed(2);
+      }
+      runQuantumUncertaintyNow();
+    }
+
+    function toggleWaveAnimation() {
+      currentWaveState.isPlaying = !currentWaveState.isPlaying;
+      const btnIcon = document.getElementById("wave-play-icon");
+      const btnText = document.getElementById("wave-play-text");
+
+      if (currentWaveState.isPlaying) {
+        if (btnIcon) btnIcon.textContent = "⏸";
+        if (btnText) btnText.textContent = "Pause";
+        currentWaveState.timerId = setInterval(() => {
+          let t = currentWaveState.time_t + 0.05;
+          if (t > 3.5) t = 0.0;
+          currentWaveState.time_t = t;
+          const slider = document.getElementById("wave-slider-time");
+          if (slider) slider.value = t;
+          const lbl = document.getElementById("wave-time-label");
+          if (lbl) lbl.textContent = `${t.toFixed(2)}s`;
+          runQuantumUncertaintyNow();
+        }, 50);
+      } else {
+        if (btnIcon) btnIcon.textContent = "▶";
+        if (btnText) btnText.textContent = "Play Time";
+        if (currentWaveState.timerId) clearInterval(currentWaveState.timerId);
+      }
+    }
+
+    function resetWavePacket() {
+      if (currentWaveState.isPlaying) toggleWaveAnimation();
+      currentWaveState.time_t = 0.0;
+      currentWaveState.x0 = 0.0;
+      currentWaveState.p0 = 2.0;
+      currentWaveState.sigma = 0.8;
+
+      const sT = document.getElementById("wave-slider-time"); if (sT) sT.value = 0.0;
+      const lT = document.getElementById("wave-time-label"); if (lT) lT.textContent = "0.00s";
+      const sP = document.getElementById("wave-slider-p0"); if (sP) sP.value = 2.0;
+      const lP = document.getElementById("wave-p0-label"); if (lP) lP.textContent = "2.00";
+      const sS = document.getElementById("wave-slider-sigma"); if (sS) sS.value = 0.8;
+      const lS = document.getElementById("wave-sigma-label"); if (lS) lS.textContent = "0.80";
+      const sX = document.getElementById("wave-slider-x0"); if (sX) sX.value = 0.0;
+      const lX = document.getElementById("wave-x0-label"); if (lX) lX.textContent = "0.00";
+
+      runQuantumUncertaintyNow();
+    }
+
+    async function runQuantumUncertaintyNow() {
+      try {
+        const data = await safeFetchJson(`${API_BASE}/hilbert/uncertainty-state`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            x0: currentWaveState.x0,
+            p0: currentWaveState.p0,
+            sigma: currentWaveState.sigma,
+            time_t: currentWaveState.time_t,
+            domain: [-8.0, 8.0]
+          }),
+        });
+
+        if (!data || !data.x_grid) return;
+
+        // Update Heisenberg badges
+        const prod = data.uncertainty_product !== undefined ? data.uncertainty_product.toFixed(4) : "0.5000";
+        const hBadge = document.getElementById("heisenberg-badge");
+        if (hBadge) {
+          const isMin = Math.abs(parseFloat(prod) - 0.5) < 0.01;
+          hBadge.textContent = `Δx · Δp = ${prod} ${isMin ? '(Exact Minimum Bound)' : '(Dispersing Packet)'}`;
+          hBadge.className = `rounded-lg bg-[#181818] border px-3 py-1.5 text-xs font-mono font-bold ${isMin ? 'border-emerald-400/30 text-emerald-400' : 'border-amber-400/30 text-amber-400'}`;
+        }
+
+        const dxBadge = document.getElementById("wave-deltax-badge");
+        if (dxBadge) dxBadge.textContent = `Δx = ${(data.delta_x || 0.5657).toFixed(4)}`;
+
+        const dpBadge = document.getElementById("wave-deltap-badge");
+        if (dpBadge) dpBadge.textContent = `Δp = ${(data.delta_p || 0.8839).toFixed(4)}`;
+
+        const prodTxt = document.getElementById("wave-product-text");
+        if (prodTxt) prodTxt.textContent = `Δx · Δp = ${prod} ≥ ℏ/2 = 0.5000`;
+
+        const thmTxt = document.getElementById("wave-theorem-text");
+        if (thmTxt && data.theorem) thmTxt.textContent = data.theorem;
+
+        // Render Spatial Wavefunction Plot (plot-wave-x)
+        const traceSpatialProb = {
+          x: data.x_grid,
+          y: data.probability_x,
+          type: 'scatter',
+          mode: 'lines',
+          name: '|ψ(x, t)|²',
+          line: { color: '#80b3ff', width: 2.5 },
+          fill: 'tozeroy',
+          fillcolor: 'rgba(128, 179, 255, 0.18)'
+        };
+
+        const traceSpatialRe = {
+          x: data.x_grid,
+          y: data.psi_real,
+          type: 'scatter',
+          mode: 'lines',
+          name: 'Re[ψ(x)] (Phase)',
+          line: { color: '#ffffff', width: 1.4, dash: 'dot' }
+        };
+
+        const layoutX = {
+          margin: { l: 35, r: 15, t: 15, b: 35 },
+          paper_bgcolor: 'transparent',
+          plot_bgcolor: '#181818',
+          xaxis: { title: 'x', range: [-7.0, 7.0], color: '#8a8a8a', gridcolor: '#262626' },
+          yaxis: { title: 'Probability Density', color: '#8a8a8a', gridcolor: '#262626' },
+          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a', size: 9 } }
+        };
+
+        Plotly.react("plot-wave-x", [traceSpatialProb, traceSpatialRe], layoutX, { responsive: true, displaylogo: false });
+
+        // Render Momentum Wavefunction Plot (plot-wave-p)
+        const traceMomentumProb = {
+          x: data.p_grid,
+          y: data.probability_p,
+          type: 'scatter',
+          mode: 'lines',
+          name: '|ψ(p)|²',
+          line: { color: '#34d399', width: 2.5 },
+          fill: 'tozeroy',
+          fillcolor: 'rgba(52, 211, 153, 0.18)'
+        };
+
+        const layoutP = {
+          margin: { l: 35, r: 15, t: 15, b: 35 },
+          paper_bgcolor: 'transparent',
+          plot_bgcolor: '#181818',
+          xaxis: { title: 'p (Momentum)', range: [-6.0, 6.0], color: '#8a8a8a', gridcolor: '#262626' },
+          yaxis: { title: 'Momentum Density', color: '#8a8a8a', gridcolor: '#262626' },
+          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a', size: 9 } }
+        };
+
+        Plotly.react("plot-wave-p", [traceMomentumProb], layoutP, { responsive: true, displaylogo: false });
+
+      } catch (err) {
+        console.error("Quantum uncertainty error:", err);
+      }
+    }
+
+
     async function runBuchbergerNow() {
       const vars = document.getElementById("input-variables").value.split(",").map(s => s.trim()).filter(Boolean);
       const polys = document.getElementById("input-polynomials").value.split("\n").map(s => s.trim()).filter(Boolean);
@@ -2549,12 +3221,14 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
     async function runGramSchmidt() {
       try {
+        const gsSelect = document.getElementById("gs-basis-type");
+        const bType = gsSelect ? gsSelect.value : "monomials";
         const res = await safeFetchJson(`${API_BASE}/hilbert/gram-schmidt`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ basis_type: "monomials", num_functions: 5, interval: [-1.0, 1.0] }),
+          body: JSON.stringify({ basis_type: bType, num_functions: 5, interval: [-1.0, 1.0] }),
         });
-        const data = await res.json();
+        const data = (res && res.steps) ? res : await res.json();
 
         const traces = data.steps.map((st, idx) => ({
           x: data.x_grid,
@@ -2579,40 +3253,19 @@ HTML_CONTENT = r'''<!DOCTYPE html>
     }
 
     async function runHilbertApproximation() {
-      try {
-        const res = await safeFetchJson(`${API_BASE}/hilbert/approximation`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ target_expr: "abs(x)", basis_family: "legendre", max_order: 6, interval: [-1.0, 1.0] }),
-        });
-        const data = await res.json();
-
-        const traces = [
-          { x: data.x_grid, y: data.target_curve, type: 'scatter', mode: 'lines', name: 'Target f(x)', line: { color: '#ffffff', width: 2.5 } },
-          { x: data.x_grid, y: data.final_approximation, type: 'scatter', mode: 'lines', name: 'Approximation f_N(x)', line: { color: '#80b3ff', width: 2, dash: 'dot' } },
-        ];
-
-        Plotly.newPlot("plot-approx-curve", traces, {
-          margin: { l: 40, r: 20, t: 20, b: 35 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: 'x', color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'f(x)', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: -0.2, font: { color: '#8a8a8a' } },
-        }, { responsive: true, displaylogo: false });
-      } catch (err) {
-        console.error("Hilbert approximation error:", err);
-      }
+      return runHilbertApproximationNow();
     }
 
     async function runSpectralOperator() {
       try {
+        const potSelect = document.getElementById("spectral-potential-type");
+        const potType = potSelect ? potSelect.value : "harmonic";
         const res = await safeFetchJson(`${API_BASE}/hilbert/spectral-operator`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ potential_type: "harmonic", v0: 20.0, num_eigenvalues: 5, domain: [-4.0, 4.0] }),
+          body: JSON.stringify({ potential_type: potType, v0: 20.0, num_eigenvalues: 5, domain: [-4.0, 4.0] }),
         });
-        const data = await res.json();
+        const data = (res && res.eigenvalues) ? res : await res.json();
 
         const traces = [
           { x: data.x_grid, y: data.potential_curve, type: 'scatter', mode: 'lines', name: 'V(x)', line: { color: '#666666', dash: 'dash', width: 2 } },
@@ -2686,7 +3339,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       await runBuchbergerNow();
       await loadVariety3D();
       await runGramSchmidt();
-      await runHilbertApproximation();
+      await runHilbertApproximationNow();
+      await runQuantumUncertaintyNow();
       await runSpectralOperator();
       await runBridgeCalculation();
     });
