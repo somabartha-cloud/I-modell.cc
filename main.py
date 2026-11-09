@@ -213,6 +213,7 @@ def strategy_performance(
     initial_capital: float = Query(100000.0, ge=1000.0, le=10000000.0, description="Starting capital USD"),
     cash_yield: float = Query(0.05, ge=0.0, le=0.25, description="Annualized cash yield during crisis stance"),
     rf_hurdle: float = Query(0.02, ge=0.0, le=0.15, description="Annualized risk-free hurdle rate for Sharpe ratio"),
+    crisis_com_weight: float = Query(0.50, ge=0.0, le=1.0, description="Commodity weight during crisis stance (remainder in cash)"),
 ) -> JSONResponse:
     """
     Backtests the dynamic Regime-Switching strategy across historical epochs:
@@ -220,12 +221,19 @@ def strategy_performance(
     - Compares I-Engine dynamic allocation against Buy & Hold benchmark.
     - Delivers structured quantitative investment strategy advisory commentary.
     """
+    weight = getattr(crisis_com_weight, 'default', crisis_com_weight)
+    try:
+        weight = float(weight)
+    except Exception:
+        weight = 0.50
+
     res = strategy_engine.run_strategy_backtest(
         dataset_id=dataset,
         trigger_asset=trigger_asset,
         initial_capital=initial_capital,
         cash_yield_annual=cash_yield,
         rf_hurdle_annual=rf_hurdle,
+        crisis_com_weight=weight,
     )
     return JSONResponse(res)
 

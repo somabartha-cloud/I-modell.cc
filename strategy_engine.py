@@ -171,12 +171,13 @@ class StrategyEngine:
         initial_capital: float = 100000.0,
         cash_yield_annual: float = 0.05,
         rf_hurdle_annual: float = 0.02,
+        crisis_com_weight: float = 0.50,
         warmup_days: int = 60,
     ) -> Dict[str, Any]:
         """
         Runs regime-switched backtest without lookahead bias and calculates institutional metrics.
         """
-        cache_key = f"{dataset_id}_{trigger_asset}_{initial_capital}_{cash_yield_annual}_{rf_hurdle_annual}_{warmup_days}"
+        cache_key = f"{dataset_id}_{trigger_asset}_{initial_capital}_{cash_yield_annual}_{rf_hurdle_annual}_{crisis_com_weight}_{warmup_days}"
         if cache_key in self._backtest_cache:
             return self._backtest_cache[cache_key]
 
@@ -237,12 +238,19 @@ class StrategyEngine:
                     "portfolio_value": round(float(strat_val[t - 1]), 2),
                 })
 
+            if hasattr(crisis_com_weight, 'default'):
+                crisis_com_weight = crisis_com_weight.default
+            try:
+                w_com = max(0.0, min(1.0, float(crisis_com_weight)))
+            except Exception:
+                w_com = 0.50
+            w_cash = 1.0 - w_com
             if cur_regime == "TREND_TRACKING":
                 # 100% Equity (SPY or QQQ)
                 r_strat = eq_returns[t]
             else:
-                # 50% Commodity + 50% Cash (T-Bills)
-                r_strat = 0.50 * com_returns[t] + 0.50 * r_cash_daily
+                # Dynamic Crisis Stance: w_com Commodity + w_cash Cash (T-Bills)
+                r_strat = w_com * com_returns[t] + w_cash * r_cash_daily
 
             r_bench = eq_returns[t]
 
@@ -352,6 +360,7 @@ class StrategyEngine:
                 "initial_capital": initial_capital,
                 "cash_yield_annual_pct": round(cash_yield_annual * 100.0, 1),
                 "rf_hurdle_annual_pct": round(rf_hurdle_annual * 100.0, 1),
+                "crisis_com_weight": crisis_com_weight,
                 "warmup_days": warmup_days,
             },
             "metrics": {
