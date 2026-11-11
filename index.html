@@ -1228,12 +1228,18 @@
               <p id="strat-epoch-desc" class="text-xs text-zinc-400 font-medium flex-1 min-w-[280px]">
                 15-year modern cycle covering post-GFC expansion, 2014-2016 oil crash, 2020 COVID shock, and 2022 global energy crisis.
               </p>
-              <button id="btn-strat-run" class="rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs px-6 py-2.5 transition shadow-md shadow-white/10 flex items-center gap-2">
-                <svg class="h-3.5 w-3.5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                <span>Recalculate Strategy Backtest</span>
-              </button>
+              <div class="flex items-center gap-2.5">
+                <button id="btn-strat-export-csv" onclick="window.exportStrategyCSV()" class="rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 font-semibold text-xs px-4 py-2.5 transition flex items-center gap-1.5 cursor-pointer" title="Export daily equity curves and drawdowns as CSV">
+                  <svg class="h-3.5 w-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Export CSV</span>
+                </button>
+                <button id="btn-strat-run" class="rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs px-6 py-2.5 transition shadow-md shadow-white/10 flex items-center gap-2 cursor-pointer">
+                  <svg class="h-3.5 w-3.5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Recalculate Strategy Backtest</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -3107,6 +3113,38 @@
       triggerSelect.value = options[0].value;
     }
   }
+
+  window.exportStrategyCSV = function() {
+    const d = state.strategyData;
+    if (!d || !d.chart_series || !d.chart_series.dates) {
+      alert("Please wait for strategy backtest to load before exporting.");
+      return;
+    }
+    const cs = d.chart_series;
+    const n = cs.dates.length;
+    const rows = [
+      ["Date", "Strategy_Wealth_USD", "Benchmark_Wealth_USD", "Strategy_Drawdown_Pct", "Benchmark_Drawdown_Pct", "Active_Regime"]
+    ];
+    for (let i = 0; i < n; i++) {
+      const dt = cs.dates[i];
+      const sw = cs.strategy_val && cs.strategy_val[i] !== undefined ? cs.strategy_val[i] : "";
+      const bw = cs.benchmark_val && cs.benchmark_val[i] !== undefined ? cs.benchmark_val[i] : "";
+      const sdd = cs.strategy_dd && cs.strategy_dd[i] !== undefined ? cs.strategy_dd[i] : "";
+      const bdd = cs.benchmark_dd && cs.benchmark_dd[i] !== undefined ? cs.benchmark_dd[i] : "";
+      const reg = cs.regimes && cs.regimes[i] !== undefined ? cs.regimes[i] : "";
+      rows.push([dt, sw, bw, sdd, bdd, reg]);
+    }
+    const csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    const dsId = (d.dataset && d.dataset.id) ? d.dataset.id : "backtest";
+    const trig = (d.trigger_asset || "strategy").replace(/[^a-zA-Z0-9_-]/g, "_");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", `i_engine_backtest_${dsId}_${trig}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   window.selectStratTrigger = function(ticker) {
     const datasetSelect = $("strat-dataset-select");
