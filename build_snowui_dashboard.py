@@ -10,7 +10,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hilbert-Gröbner Lab · SnowUI Dark Bento Math Platform</title>
+  <title>Hilbert-Gröbner Lab · Algebraic Geometry & Hilbert Space Platform</title>
 
   <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -76,7 +76,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       background: #3a3a3a;
     }
 
-    /* Bento Cards (Exact 20px squircle as in ByeWind image) */
+    /* Bento Cards (Exact 20px squircle as in I-Engine image) */
     .bento-card {
       background-color: #222222;
       border: 1px solid #2b2b2b;
@@ -87,7 +87,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       border-color: #383838;
     }
 
-    /* High-contrast SnowUI Light Bento Metric Card */
+    /* High-contrast Light Bento Metric Card */
     .bento-light-card {
       background-color: #eaf4fe;
       color: #111827;
@@ -173,40 +173,71 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       overflow-x: auto;
       padding: 0.1rem 0;
     }
+
+    /* Light Mode Theme Overrides */
+    body.light-mode {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+    }
+    body.light-mode #left-sidebar,
+    body.light-mode header {
+      background-color: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+    }
+    body.light-mode .flex-1.bg-\[\#141414\] {
+      background-color: #F8FAFC !important;
+    }
+    body.light-mode .bento-card {
+      background-color: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+      color: #0F172A !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    body.light-mode .text-white {
+      color: #0F172A !important;
+    }
+    body.light-mode .snow-nav-item {
+      color: #475569 !important;
+    }
+    body.light-mode .snow-nav-item:hover,
+    body.light-mode .snow-nav-item.active {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+    }
+    body.light-mode .snow-input,
+    body.light-mode .bg-\[\#202020\],
+    body.light-mode .bg-\[\#181818\],
+    body.light-mode .bg-\[\#1c1c1c\],
+    body.light-mode .bg-\[\#252525\] {
+      background-color: #F1F5F9 !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.light-mode select option {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+    }
   </style>
 </head>
 <body class="h-full flex overflow-hidden bg-[#141414] text-[#f3f4f6]">
 
-  <!-- ================================================================ 1. LEFT SIDEBAR (BYEWIND STYLE) -->
+  <!-- ================================================================ 1. LEFT SIDEBAR  -->
   <aside id="left-sidebar" class="w-64 h-full bg-[#181818] border-r border-[#242424] flex flex-col justify-between shrink-0 p-4 select-none transition-all duration-200">
     
     <div class="space-y-6 overflow-y-auto">
       
-      <!-- Brand Profile: ByeWind / Hilbert-Gröbner -->
+      <!-- Brand Profile: I-Engine / Hilbert-Gröbner -->
       <div class="flex items-center gap-3 px-2 py-1">
         <div class="h-8 w-8 rounded-full bg-white text-black font-extrabold grid place-items-center text-sm shadow-sm">
           Ω
         </div>
         <div class="leading-tight">
-          <div class="text-xs font-extrabold text-white tracking-wide">ByeWind</div>
+          <div class="text-xs font-extrabold text-white tracking-wide">I-Engine</div>
           <div class="text-[11px] font-medium text-snow-textSubtle">Hilbert-Gröbner Lab</div>
         </div>
       </div>
 
-      <!-- Category: Favorites -->
-      <div class="space-y-1">
-        <div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-snow-textSubtle mb-1.5">
-          Favorites
-        </div>
-        <button onclick="switchWorkstation('autograph')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-snow-blueAccent"></span>
-          <span>Overview</span>
-        </button>
-        <button onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-          <span>Projects</span>
-        </button>
-      </div>
+
 
       <!-- Category: Dashboards -->
       <div class="space-y-1">
@@ -243,41 +274,23 @@ HTML_CONTENT = r'''<!DOCTYPE html>
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v6a2 2 0 0 0 2 2h4"/><path d="M17 13V7a2 2 0 0 0-2-2h-4"/></svg>
           <span>Algebraic Bridge</span>
         </button>
-      </div>
 
-      <!-- Category: Pages -->
-      <div class="space-y-1">
-        <div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-snow-textSubtle mb-1.5">
-          Pages
-        </div>
-        <button onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>Polynomial Rings</span>
-        </button>
-        <button onclick="loadPresetFromSidebar('circle_hyperbola_2d')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
-          <span>Overview</span>
-        </button>
-        <button onclick="loadPresetFromSidebar('macro_islm_4d')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
-          <span>Projects</span>
-        </button>
-        <a href="/" target="_blank" class="snow-nav-item w-full text-left text-xs py-1.5 text-white">
-          <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>Macro I-Engine</span>
+        <a href="/" class="snow-nav-item w-full text-left text-emerald-400 hover:text-white mt-2">
+          <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Macro I-Engine ↗</span>
         </a>
       </div>
 
     </div>
 
-    <!-- Sidebar Bottom: SnowUI Logo -->
+    <!-- Sidebar Bottom: Logo -->
     <div class="pt-4 border-t border-[#242424] space-y-2">
       <div class="flex items-center gap-2 px-2 text-xs font-bold text-snow-textMuted">
         <svg class="h-4 w-4 text-snow-blueAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
-        <span>snowui</span>
+        <span>I-Engine v2.1</span>
       </div>
       <div class="px-2 text-[10px] text-snow-textSubtle">
-        Followers · ByeWind 2026
+        Algebraic & Hilbert Engine
       </div>
     </div>
 
@@ -286,7 +299,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
   <!-- ================================================================ 2. CENTER WORKSPACE -->
   <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#141414]">
     
-    <!-- Top Header: ByeWind Breadcrumb & Action Bar -->
+    <!-- Top Header: I-Engine Breadcrumb & Action Bar -->
     <header class="h-14 bg-[#181818] border-b border-[#242424] px-6 flex items-center justify-between shrink-0 select-none">
       
       <!-- Left: Breadcrumbs -->
@@ -294,25 +307,15 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         <button onclick="toggleSidebar('left-sidebar')" class="text-snow-textMuted hover:text-white transition-colors" title="Toggle Left Sidebar">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         </button>
-        <button class="text-snow-textMuted hover:text-amber-300 transition-colors" title="Favorite">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </button>
+
         <span class="text-snow-textSubtle">/</span>
         <span class="text-snow-textMuted font-medium">Dashboards</span>
         <span class="text-snow-textSubtle">/</span>
         <span id="breadcrumb-current" class="text-white font-bold">Default</span>
       </div>
 
-      <!-- Right: Search, Tools & Right Rail Toggle -->
-      <div class="flex items-center gap-3">
-        
-        <!-- Search Pill (ByeWind Style: "Search ⌘K") -->
-        <div class="hidden sm:flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-3 py-1.5 text-xs text-snow-textMuted w-44">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" placeholder="Search..." class="bg-transparent text-white outline-none w-full text-xs placeholder:text-snow-textSubtle" />
-          <span class="text-[10px] text-snow-textSubtle font-mono border border-[#333] rounded px-1">⌘K</span>
-        </div>
-
+      <!-- Right: Preset Selector & Theme Tools -->
+      <div class="flex items-center gap-2.5">
         <!-- Preset Selector Dropdown -->
         <div class="flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2.5 py-1.5 text-xs">
           <span class="text-snow-textMuted font-medium">Preset:</span>
@@ -328,8 +331,9 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         </div>
 
         <!-- Tools: Theme, Recompute, I-Engine -->
-        <button class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Theme Toggle">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button id="ml-theme-toggle" onclick="window.toggleTheme()" class="h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] flex items-center gap-1.5 text-xs font-medium text-snow-textMuted hover:text-white transition-colors cursor-pointer" title="Toggle Light / Dark Mode">
+          <svg id="ml-theme-icon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="ml-theme-label">Light Mode</span>
         </button>
 
         <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recompute">
@@ -351,7 +355,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
     <!-- Scrollable Main Content -->
     <main class="flex-1 overflow-y-auto p-6 space-y-6">
 
-      <!-- ============================================================ WORKSTATION: DEFAULT (BYEWIND BENTO) -->
+      <!-- ============================================================ WORKSTATION: DEFAULT  -->
       <div id="pane-autograph" class="workstation-pane space-y-6">
         
         <!-- Page Title inside dashboard: Autograph Workspace -->
@@ -369,7 +373,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         <!-- ============================================================ TOP ROW: 2x2 METRIC CARDS + PROJECTIONS VS ACTUALS -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
-          <!-- Left 2 Columns: 2x2 Bento Metric Grid (Matches exact pattern from ByeWind image!) -->
+          <!-- Left 2 Columns: 2x2 Bento Metric Grid (Matches exact pattern from I-Engine image!) -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 select-none">
             
             <!-- Metric 1: Affine Dimension (LIGHT CARD in screenshot) -->
@@ -644,13 +648,14 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             From Foundational Principles to Hilbert Spaces, Gröbner Bases &amp; Quant Finance
           </h2>
           <p class="text-xs text-snow-textMuted font-medium max-w-4xl leading-relaxed">
-            A comprehensive, rigorous curriculum bridging pure algebra, infinite-dimensional functional analysis, and stochastic calculus. Each module integrates theoretical definitions, crisp mathematical formulations, curated free textbooks from MIT, Harvard, and Springer, and live interactive simulators.
+            A comprehensive, rigorous curriculum bridging pure algebra, infinite-dimensional functional analysis, and stochastic calculus. Each module integrates theoretical definitions, crisp mathematical formulations, curated free textbooks from MIT, Harvard, and Springer, and interactive simulators.
           </p>
 
           <!-- Interactive Track Filter Tabs & Search -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#2b2b2b]">
             <div class="inline-flex rounded-xl bg-[#181818] border border-[#2b2b2b] p-1 text-xs">
-              <button id="academy-filter-all" onclick="filterAcademy('all')" class="px-3.5 py-1.5 rounded-lg font-bold bg-[#282828] text-white transition-all shadow-sm">All Modules (26)</button>
+              <button id="academy-filter-all" onclick="filterAcademy('all')" class="px-3.5 py-1.5 rounded-lg font-bold bg-[#282828] text-white transition-all shadow-sm">All Modules (26 + Treatise)</button>
+              <button id="academy-filter-treatise" onclick="filterAcademy('treatise')" class="px-3.5 py-1.5 rounded-lg font-medium text-amber-400 hover:text-white transition-all">🏛️ I-Engine Treatise (6 Pillars)</button>
               <button id="academy-filter-track1" onclick="filterAcademy('track1')" class="px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all">I. Algebra &amp; Gröbner (9)</button>
               <button id="academy-filter-track2" onclick="filterAcademy('track2')" class="px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all">II. Analysis &amp; Hilbert (12)</button>
               <button id="academy-filter-track3" onclick="filterAcademy('track3')" class="px-3.5 py-1.5 rounded-lg font-medium text-snow-textMuted hover:text-white transition-all">III. Quant &amp; Stochastics (5)</button>
@@ -663,6 +668,432 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             </div>
           </div>
         </div>
+
+                <!-- ============================================================ I-ENGINE MASTER TREATISE: MACROECONOMIC GEOMETRY & DECOMPOSITION -->
+        <div id="section-treatise" class="academy-track-section space-y-6">
+
+          <!-- Master Treatise Hero Bento Banner -->
+          <div class="bento-card p-7 space-y-4 border border-amber-400/30">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="rounded-lg bg-amber-400/10 border border-amber-400/30 text-amber-300 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+                🏛️ I-Engine Master Architecture · Complete Theoretical Treatise
+              </span>
+              <div class="flex items-center gap-2 text-xs text-snow-textMuted">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                <span>Pillars I – IV Mathematical Synthesis</span>
+                <span class="text-snow-textSubtle">·</span>
+                <span>English Academic Edition</span>
+              </div>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              I-Engine: The Macroeconomic Geometry and Decomposition System
+            </h2>
+            <p class="text-xs text-snow-textMuted font-medium max-w-4xl leading-relaxed">
+              A comprehensive mathematical framework engineered for systemic structural shocks—such as the 2022 European energy crisis. 
+              By replacing rigid numerical approximations with algebraic elimination in polynomial rings, continuous Morlet wavelet projections in Hilbert space, and fractal Hurst regime detection, the I-Engine delivers closed-form equilibrium varieties and dynamic asymmetric regime allocations.
+            </p>
+
+            <!-- Quick Jump Navigator -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#2b2b2b] text-xs">
+              <span class="text-snow-textSubtle font-bold uppercase tracking-wider text-[10px]">Jump to Section:</span>
+              <a href="#treatise-sec1" class="px-2.5 py-1 rounded-lg bg-[#181818] hover:bg-[#282828] text-snow-blueAccent transition-all border border-[#2b2b2b]">1. Overview &amp; Objective</a>
+              <a href="#treatise-sec2" class="px-2.5 py-1 rounded-lg bg-[#181818] hover:bg-[#282828] text-snow-blueAccent transition-all border border-[#2b2b2b]">2. Pillar I: Macro-Geometry</a>
+              <a href="#treatise-sec3" class="px-2.5 py-1 rounded-lg bg-[#181818] hover:bg-[#282828] text-snow-blueAccent transition-all border border-[#2b2b2b]">3. Pillar II: Wavelets &amp; MaxEnt</a>
+              <a href="#treatise-sec4" class="px-2.5 py-1 rounded-lg bg-[#181818] hover:bg-[#282828] text-amber-400 transition-all border border-[#2b2b2b]">4. Pillar III: Hurst Radar</a>
+              <a href="#treatise-sec5" class="px-2.5 py-1 rounded-lg bg-[#181818] hover:bg-[#282828] text-emerald-400 transition-all border border-[#2b2b2b]">5. Pillar IV: Portfolio Strategy</a>
+              <a href="#treatise-sec6" class="px-2.5 py-1 rounded-lg bg-[#181818] hover:bg-[#282828] text-purple-400 transition-all border border-[#2b2b2b]">6. Sensitivity Extensions</a>
+            </div>
+          </div>
+
+          <!-- Master Treatise Content Bento Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+            <!-- Card 1: System Overview & Objective -->
+            <div id="treatise-sec1" class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="treatise" data-keywords="overview objective crisis energy 2022 dsge shock architecture paradigm switch hurst">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Section 1 · Foundations</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">System Architecture</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">1. System Overview &amp; Theoretical Objective</h4>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The <strong class="text-white">I-Engine</strong> is a quantitative macroeconomic architecture specifically engineered to model, quantify, and navigate sudden, structural-break regime shifts—such as the 2022 European energy crisis. Conventional macroeconomic models (including standard DSGE frameworks) frequently collapse during systemic crises because they rely on rigid iterative numerical simulations and static equilibrium assumptions.
+                </p>
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  Instead of continuous iterative approximations, the I-Engine replaces classical economics with a unified three-pillar mathematical paradigm:
+                </p>
+                
+                <div class="space-y-2 pt-1 text-xs">
+                  <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1">
+                    <span class="font-bold text-snow-blueAccent text-[11px]">Pillar I – Macro-Geometry (Gröbner Basis Equilibrium):</span>
+                    <p class="text-snow-textMuted text-[11px] leading-relaxed">Grounds macroeconomic equilibrium in algebraic geometry by algorithmically eliminating intermediate variables using Buchberger&rsquo;s algorithm.</p>
+                  </div>
+                  <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1">
+                    <span class="font-bold text-sky-400 text-[11px]">Pillar II – Shock Dampening &amp; Adaptation (Morlet Wavelet &amp; MaxEnt):</span>
+                    <p class="text-snow-textMuted text-[11px] leading-relaxed">Decomposes volatile price signals in the time-frequency domain in Hilbert space and deploys Jaynes&rsquo; Maximum Entropy Principle to model endogenous economic adaptation.</p>
+                  </div>
+                  <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1">
+                    <span class="font-bold text-amber-400 text-[11px]">Pillar III – Regime-Switching Radar (Hurst Exponent):</span>
+                    <p class="text-snow-textMuted text-[11px] leading-relaxed">Deploys fractal dimension analysis to demarcate persistent trending regimes from chaotic crisis dynamics in real time.</p>
+                  </div>
+                </div>
+
+                <p class="text-xs text-snow-textMuted leading-relaxed pt-1">
+                  At the heart of the system is the <strong class="text-white">Hurst exponent (\(H\))</strong>, which acts as an autonomous dynamic switch between peaceful (trend-compounding) and crisis (chaotic) market regimes, delivering an instantaneous, exact mathematical characterization of macroeconomic adaptation.
+                </p>
+              </div>
+
+              <div class="pt-2 border-t border-[#282828] flex items-center justify-between text-[11px] text-snow-textSubtle">
+                <span>Core Paradigm: Algebraic &amp; Wavelet Synthesis</span>
+                <span class="text-emerald-400 font-semibold">100% Deterministic</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Pillar I – Macro-Geometry & The Elimination Ideal -->
+            <div id="treatise-sec2" class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="treatise" data-keywords="pillar 1 macro geometry elimination ideal grobner basis variety is-lm buchberger polynomial ring sandbox wireframe flashlight">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-snow-blueAccent px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Section 2 · Pillar I</span>
+                  <span class="rounded-full bg-blue-400/10 text-snow-blueAccent border border-blue-400/20 px-2 py-0.5 text-[10px] font-bold">Algebraic Geometry</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">2. Pillar I: Macro-Geometry &amp; The Elimination Ideal (3D Gröbner Variety)</h4>
+                
+                <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed">
+                  <div class="font-bold text-white text-xs">Algebraic Foundations: The Polynomial Ring</div>
+                  <p>
+                    To establish a foundation free from numerical simulation drift, macroeconomic relations are embedded in the commutative multivariate polynomial ring \(\mathbb{Q}[r, Y, E, G]\). Within this ring, variables are strictly governed by addition, subtraction, and multiplication.
+                  </p>
+                </div>
+
+                <!-- Intuitive Analogy 1 -->
+                <div class="rounded-xl bg-[#1c1a14] border border-amber-500/20 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-amber-300 text-[11px] uppercase tracking-wider">
+                    <span>💡 Intuitive Analogy: The Mathematical Sandbox</span>
+                  </div>
+                  <p class="leading-relaxed text-[11px] text-amber-100/80">
+                    Imagine a mathematical &ldquo;sandbox&rdquo; where you are only allowed to bring numbers, letters, addition, subtraction, and multiplication&mdash;no division or roots permitted! Inside this rigorously bounded environment, we build the exact structural relationships between macroeconomic variables.
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] space-y-1">
+                  <div>\(r\): Real Interest Rate &nbsp;|&nbsp; \(Y\): Real GDP / Aggregate Output</div>
+                  <div>\(E\): Energy Price Index &nbsp;|&nbsp; \(G\): Government Expenditure</div>
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Algebraic Formulation of the IS-LM Equilibrium:</div>
+                  <p>Goods Market (IS): \(f_1 = Y - (c \cdot Y + I_0 - d \cdot r + G - b \cdot E) = 0\)</p>
+                  <p>Money Market (LM): \(f_2 = M - (k \cdot Y - a \cdot r) = 0\)</p>
+                  <span class="text-[11px] text-snow-textSubtle">(where \(c\) = MPC, \(b\) = energy sensitivity, \(d\) = interest elasticity of investment, \(M\) = money supply, \(k, a\) = liquidity sensitivities).</span>
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Variable Elimination via Buchberger&rsquo;s Algorithm:</div>
+                  <p>
+                    We eliminate the intermediary, endogenously fluctuating interest rate \(r\) using a Lexicographical monomial ordering: \(	ext{lex}(r > Y > E > G)\).
+                    The Elimination Theorem guarantees that the elimination ideal \(I_1 = \langle f_1, f_2 angle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
+                  </p>
+                </div>
+
+                <!-- Intuitive Analogy 2 -->
+                <div class="rounded-xl bg-[#141b24] border border-blue-500/20 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-sky-300 text-[11px] uppercase tracking-wider">
+                    <span>💡 Intuitive Analogy: Flashlight and the 3D Wireframe</span>
+                  </div>
+                  <p class="leading-relaxed text-[11px] text-sky-100/80">
+                    Envision a 3D wireframe sculpture in a dark room. When illuminated from overhead with a flashlight, it projects a flat 2D shadow onto the floor. In this projection, the vertical height&mdash;representing the interest rate \(r\)&mdash;is completely eliminated, yet the fundamental geometric structure and exact relationships between the remaining variables (GDP, Energy, Spending) are perfectly preserved in the shadow.
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \(Y^*(E, G) = rac{a \cdot M + h \cdot G - h \cdot b \cdot E}{h(1 - c) + a \cdot k} \quad (h \equiv d)\)
+                </div>
+                <p class="text-[11px] text-snow-textSubtle leading-relaxed">
+                  This 3D algebraic variety defines the exact geometric equilibrium of the economy as an explicit function of structural energy shocks and fiscal policy.
+                </p>
+              </div>
+
+              <button onclick="loadPresetFromSidebar('macro_islm_4d'); switchWorkstation('grobner');" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Auto-Graph 3D Equilibrium Variety &rarr;
+              </button>
+            </div>
+
+            <!-- Card 3: Pillar II – Shock Dampening & Adaptation -->
+            <div id="treatise-sec3" class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="treatise" data-keywords="pillar 2 shock dampening adaptation morlet wavelet maxent hilbert space dirac delta warehouse tweezers splash pond stone entropy">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-sky-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Section 3 · Pillar II</span>
+                  <span class="rounded-full bg-sky-400/10 text-sky-400 border border-sky-400/20 px-2 py-0.5 text-[10px] font-bold">Functional Analysis</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">3. Pillar II: Shock Dampening &amp; Adaptation (Morlet Wavelet &amp; MaxEnt)</h4>
+                
+                <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed">
+                  <div class="font-bold text-white text-xs">Hilbert Space (\(L^2\)) &amp; The Dirac Delta Operator</div>
+                  <p>
+                    Empirical market data (such as TTF natural gas spot prices) are volatile, continuous-time trajectories. We treat these time series as vectors in the infinite-dimensional Hilbert space \(L^2(\mathbb{R})\), endowed with the inner product: \(\langle f, g angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
+                  </p>
+                </div>
+
+                <!-- Intuitive Analogy 3 -->
+                <div class="rounded-xl bg-[#161a22] border border-cyan-500/20 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-cyan-300 text-[11px] uppercase tracking-wider">
+                    <span>💡 Intuitive Analogy: The Infinite-Dimensional Warehouse</span>
+                  </div>
+                  <p class="leading-relaxed text-[11px] text-cyan-100/80">
+                    Rather than describing spatial coordinates with a standard 3D arrow, imagine a vast warehouse with an infinite number of dimensions. An entire continuous time series (such as two years of daily natural gas price history) exists in this space as a single, unique vector possessing infinitely many coordinates.
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-sky-400 border border-[#282828] overflow-x-auto">
+                  \(f(t_0) = \int_{-\infty}^{\infty} f(t) \cdot \delta(t - t_0) \, dt\)
+                </div>
+
+                <!-- Intuitive Analogy 4 -->
+                <div class="rounded-xl bg-[#1c1824] border border-purple-500/20 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-purple-300 text-[11px] uppercase tracking-wider">
+                    <span>💡 Intuitive Analogy: The Mathematical Tweezers</span>
+                  </div>
+                  <p class="leading-relaxed text-[11px] text-purple-100/80">
+                    The Dirac delta operates like ultra-precise mathematical &ldquo;tweezers.&rdquo; When applied via the inner product integral across the infinite-dimensional time series vector, this needle-sharp distribution plucks out the exact price of a single specified day from the continuous historical continuum.
+                  </p>
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Morlet Wavelet Decomposition:</div>
+                  <p>
+                    Raw price series are projected onto a Morlet wavelet&mdash;a localized complex sinusoid enveloped within a Gaussian bell curve:
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-sky-400 border border-[#282828] overflow-x-auto">
+                  \(\psi(t) = \pi^{-1/4} \cdot e^{i \omega_0 t} \cdot e^{-t^2 / 2}\)
+                </div>
+
+                <!-- Intuitive Analogy 5 -->
+                <div class="rounded-xl bg-[#151c1a] border border-emerald-500/20 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-emerald-300 text-[11px] uppercase tracking-wider">
+                    <span>💡 Intuitive Analogy: Stone in a Pond (The Splash)</span>
+                  </div>
+                  <p class="leading-relaxed text-[11px] text-emerald-100/80">
+                    While traditional Fourier analysis relies on eternal, infinitely repeating sine waves, a Morlet wavelet behaves like the ripple created by a stone dropped into a calm pond: it erupts suddenly, reaches a concentrated peak, and quickly dissipates. This localized spatiotemporal structure is ideal for modeling abrupt, transient shocks sweeping across financial markets.
+                  </p>
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Entropy Maximization (MaxEnt Dampener):</div>
+                  <p>
+                    In naive linear models, a massive energy spike results in a total GDP collapse. In reality, economic agents adapt through fuel substitution, efficiency conservation, and technological adjustments. Embeds this via the <strong class="text-white">Maximum Entropy Principle (MaxEnt)</strong>:
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(b_{	ext{eff}}(t) = rac{b_{	ext{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, rac{E(t)}{E_0}ight)ight)}\)
+                </div>
+                <div class="text-[11px] text-snow-textSubtle leading-relaxed space-y-1">
+                  <div>\(rac{E(t)}{E_0}\): Relative magnitude of the energy price shock.</div>
+                  <div>\(\lambda\): Structural adaptation / economic elasticity coefficient.</div>
+                  <div><strong class="text-white">Mechanics:</strong> As prices surge (\(E(t) > E_0\)), the logarithmic denominator expands monotonically, continuously reducing effective sensitivity \(b_{	ext{eff}}(t)\) and shielding the macroeconomy from linear collapse.</div>
+                </div>
+              </div>
+
+              <button onclick="switchWorkstation('hilbert');" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
+                Explore Wavelets &amp; Hilbert Space &rarr;
+              </button>
+            </div>
+
+            <!-- Card 4: Pillar III – Regime-Switching Radar -->
+            <div id="treatise-sec4" class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="treatise" data-keywords="pillar 3 regime switching radar hurst exponent volatility jump vji rescaled range memory coin toss table">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Section 4 · Pillar III</span>
+                  <span class="rounded-full bg-amber-400/10 text-amber-400 border border-amber-400/20 px-2 py-0.5 text-[10px] font-bold">Stochastic Radar</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">4. Pillar III: The Regime-Switching Radar (Hurst Exponent &amp; Volatility Jump)</h4>
+                
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The framework must autonomously and dynamically decide whether to enforce rigid algebraic geometry (Pillar I) or engage the adaptive shock-dampening machinery (Pillar II).
+                </p>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed">
+                  <div class="font-bold text-white text-xs">Rescaled Range (\(R/S\)) Analysis &amp; The Hurst Exponent (\(H\)):</div>
+                  <p>
+                    The fractal memory structure of financial time series is quantified by the Hurst exponent (\(H\)), estimated via the empirical scaling law of rescaled cumulative deviations:
+                  </p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
+                  \(\mathbb{E}\left[rac{R(n)}{S(n)}ight] = C \cdot n^H\)
+                </div>
+
+                <!-- Intuitive Analogy 6 -->
+                <div class="rounded-xl bg-[#1c1a14] border border-amber-500/20 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex items-center gap-2 font-bold text-amber-300 text-[11px] uppercase tracking-wider">
+                    <span>💡 Intuitive Analogy: Coin Tossing &amp; Market Memory</span>
+                  </div>
+                  <p class="leading-relaxed text-[11px] text-amber-100/80">
+                    The Hurst exponent (\(H\)) describes the intrinsic memory of market dynamics. When \(H = 0.50\), the market behaves like an uncoordinated sequence of independent coin tosses (a Brownian random walk). When \(H > 0.50\), the market possesses persistent memory&mdash;trends continue, momentum is stable, and compounding is viable. Conversely, when \(H < 0.50\), the market becomes anti-persistent and chaotic, characterized by violent mean-reversion, structural breakdowns, and panic.
+                  </p>
+                </div>
+
+                <!-- Regime Matrix Table -->
+                <div class="overflow-x-auto rounded-xl border border-[#282828]">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-[#181818] text-snow-textMuted uppercase text-[10px] font-extrabold border-b border-[#282828]">
+                      <tr>
+                        <th class="p-2.5">Hurst Value (\(H\))</th>
+                        <th class="p-2.5">Market Regime</th>
+                        <th class="p-2.5">Applied Mathematical Engine</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[#282828] text-[11px]">
+                      <tr class="hover:bg-[#1a1a1a]">
+                        <td class="p-2.5 font-mono text-emerald-400 font-bold">\(H \ge 0.50\)</td>
+                        <td class="p-2.5 text-white font-medium">Peace / Persistent Trend</td>
+                        <td class="p-2.5 text-snow-textMuted">Positive memory active; smooth trend continuity. Economy stays on stationary 3D Gröbner variety (\(Y^*(E, G)\)).</td>
+                      </tr>
+                      <tr class="hover:bg-[#1a1a1a]">
+                        <td class="p-2.5 font-mono text-rose-400 font-bold">\(H < 0.50\)</td>
+                        <td class="p-2.5 text-rose-300 font-medium">Crisis / Anti-Persistent Shock</td>
+                        <td class="p-2.5 text-snow-textMuted">Structural rupture; chaotic, mean-reverting panic. Activates Morlet wavelet decomposition and MaxEnt dampening.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Volatility Jump Index (VJI):</div>
+                  <p>
+                    Operating as a secondary early-warning circuit breaker is the Volatility Jump Index: \(	ext{VJI} = \sigma_5 / \sigma_{20}\).
+                    If short-term realized volatility spikes beyond historical baseline levels (\(\Delta \sigma > \sigma_{	ext{thresh}}\)), the system overrides the Hurst calculation and immediately triggers the defensive crisis regime.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-[#282828] flex items-center justify-between text-[11px] text-snow-textSubtle">
+                <span>Multi-Scale Fractal Radar</span>
+                <span class="text-amber-400 font-semibold">t-1 Lagged · Zero Lookahead</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Pillar IV – Quantitative Portfolio -->
+            <div id="treatise-sec5" class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="treatise" data-keywords="pillar 4 quantitative portfolio dynamic regime allocation heaviside weights spy xle bil flowchart">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-emerald-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Section 5 · Pillar IV</span>
+                  <span class="rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">Dynamic Allocation</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">5. Pillar IV: The Quantitative Portfolio (Dynamic Regime Allocation)</h4>
+                
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  The direct real-world application of this theoretical framework is institutional dynamic portfolio allocation.
+                </p>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed">
+                  <div class="font-bold text-white text-xs">Indicator (Heaviside) State Switches:</div>
+                  <p>Regime state transitions are orchestrated by binary Heaviside indicator functions:</p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\mathbf{1}_{	ext{Trend}} = egin{cases} 1 & 	ext{if } H \ge 0.50 \ 0 & 	ext{if } H < 0.50 \end{cases}, \qquad \mathbf{1}_{	ext{Shock}} = egin{cases} 1 & 	ext{if } H < 0.50 \ 0 & 	ext{if } H \ge 0.50 \end{cases}\)
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Weight Vector &amp; Tactical Allocation Strategy:</div>
+                  <p>The portfolio allocation weight vector \(\mathbf{w}_t\) is dynamically computed at each trading boundary:</p>
+                </div>
+
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \(\mathbf{w}_t = \mathbf{1}_{	ext{Trend}} \cdot egin{bmatrix} 1.0_{	ext{SPY}} \ 0.0_{	ext{XLE}} \ 0.0_{	ext{BIL}} \end{bmatrix} + \mathbf{1}_{	ext{Shock}} \cdot egin{bmatrix} 0.0_{	ext{SPY}} \ 0.5_{	ext{XLE}} \ 0.5_{	ext{BIL}} \end{bmatrix}\)
+                </div>
+
+                <!-- ASCII Flowchart -->
+                <div class="rounded-xl bg-[#141414] p-3 border border-[#282828] font-mono text-[11px] text-snow-textMuted overflow-x-auto leading-tight">
+                  <pre class="text-emerald-300">
+                       ┌──────────────────────────────┐
+                       │   Hurst Exponent (H) & VJI   │
+                       └──────────────┬───────────────┘
+                                      │
+                      ┌───────────────┴───────────────┐
+                      ▼                               ▼
+             H ≥ 0.50 (Peace / Trend)         H < 0.50 (Crisis / Shock)
+          ┌───────────────────────────┐   ┌───────────────────────────┐
+          │   100% Equities (SPY)     │   │   50% Energy Sector (XLE) │
+          │   - Gröbner Equilibrium   │   │   50% T-Bills (BIL)       │
+          └───────────────────────────┘   └───────────────────────────┘</pre>
+                </div>
+
+                <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed pt-1">
+                  <div>
+                    <strong class="text-emerald-400">Peace Regime (Trend):</strong> 100% of capital is deployed into broad market equities (e.g., \(SPY\)), capturing steady compounding along the stationary Gröbner variety.
+                  </div>
+                  <div>
+                    <strong class="text-rose-400">Crisis Regime (Shock):</strong> Capital rotates instantly into an asymmetric defensive structure (50% Energy Sector / \(XLE\) and 50% Short-term Treasury Bills / \(BIL\)), insulating the portfolio against catastrophic drawdowns while monetizing inflationary energy volatility.
+                  </div>
+                </div>
+              </div>
+
+              <a href="/" target="_blank" class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs py-2.5 transition-all text-center block shadow-md">
+                Launch Main I-Engine Live Strategy ↗
+              </a>
+            </div>
+
+            <!-- Card 6: Future Research Directions & Sensitivity Analysis -->
+            <div id="treatise-sec6" class="bento-card p-6 flex flex-col justify-between space-y-4 academy-card" data-track="treatise" data-keywords="pillar 6 future research sensitivity analysis lambda scaling super logarithmic entropy heaviside inertia deadband contracts">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="rounded bg-[#181818] text-purple-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase">Section 6 · Advanced Research</span>
+                  <span class="rounded-full bg-purple-400/10 text-purple-400 border border-purple-400/20 px-2 py-0.5 text-[10px] font-bold">Sensitivity Analysis</span>
+                </div>
+                <h4 class="text-base font-extrabold text-white">6. Future Research Directions (Sensitivity Extensions)</h4>
+                
+                <p class="text-xs text-snow-textMuted leading-relaxed">
+                  To enhance tracking fidelity during ultra-extreme macroeconomic shocks (such as the 2022 European energy disruption), the entropic dampening mechanism can be extended across three advanced frontiers:
+                </p>
+
+                <div class="space-y-3 pt-1">
+                  <!-- Extension 1 -->
+                  <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1.5">
+                    <div class="font-bold text-white text-xs">1. Dynamic Acceleration of the Lambda (\(\lambda\)) Parameter</div>
+                    <p class="text-xs text-snow-textMuted leading-relaxed">
+                      Making the adaptation coefficient dynamic with respect to the speed (first time derivative) of the shock:
+                    </p>
+                    <div class="text-xs font-mono text-purple-300">
+                      \(\lambda(t) = \lambda_0 \cdot \left(1 + lpha \cdot \left|rac{dE}{dt}ight|ight)\)
+                    </div>
+                  </div>
+
+                  <!-- Extension 2 -->
+                  <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1.5">
+                    <div class="font-bold text-white text-xs">2. Super-Logarithmic Entropy</div>
+                    <p class="text-xs text-snow-textMuted leading-relaxed">
+                      Extending logarithmic dampening with an exponential power parameter (\(\gamma > 1\)) to deliver accelerated defensive shielding during severe price spikes:
+                    </p>
+                    <div class="text-xs font-mono text-purple-300">
+                      \(b_{	ext{eff}}(t) = rac{b_{	ext{base}}}{1 + \lambda \cdot \left(\ln\left(\max\left(1, rac{E(t)}{E_0}ight)ight)ight)^\gamma}\)
+                    </div>
+                  </div>
+
+                  <!-- Extension 3 -->
+                  <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1.5">
+                    <div class="font-bold text-white text-xs">3. Heaviside Inertia Threshold (Structural Deadband)</div>
+                    <p class="text-xs text-snow-textMuted leading-relaxed">
+                      Embedding a deadband filter reflecting corporate multi-year procurement contracts. Minor short-term price fluctuations are absorbed without systemic impact; dampening activates only once spot energy crosses a defined multiplicity threshold (e.g., \(E(t) / E_0 > 1.5\)).
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-[#282828] flex items-center justify-between text-[11px] text-snow-textSubtle">
+                <span>Advanced Mathematical Frontiers</span>
+                <span class="text-purple-400 font-semibold">Non-Linear Dynamics</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
 
         <!-- ============================================================ TRACK I: ALGEBRA & GRÖBNER -->
         <div id="section-track1" class="academy-track-section space-y-4">
@@ -695,7 +1126,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="loadPresetFromSidebar('cubic_roots_1d')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Solve 1D Cubic Roots Live &rarr;
+                Solve 1D Cubic Roots &rarr;
               </button>
             </div>
 
@@ -747,7 +1178,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Test Monomial Bases Live &rarr;
+                Test Monomial Bases &rarr;
               </button>
             </div>
 
@@ -799,7 +1230,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Test Ideal Generators Live &rarr;
+                Test Ideal Generators &rarr;
               </button>
             </div>
 
@@ -906,7 +1337,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="goToModuleAction('grobner')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
-                Step Through Buchberger Live &rarr;
+                Step Through Buchberger &rarr;
               </button>
             </div>
 
@@ -1048,7 +1479,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Solve Harmonic Potentials Live &rarr;
+                Solve Harmonic Potentials &rarr;
               </button>
             </div>
 
@@ -1178,7 +1609,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Explore L² Complete Space Live &rarr;
+                Explore L² Complete Space &rarr;
               </button>
             </div>
 
@@ -1230,7 +1661,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 </div>
               </div>
               <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
-                Test Heisenberg Uncertainty Live &rarr;
+                Test Heisenberg Uncertainty &rarr;
               </button>
             </div>
 
@@ -1636,7 +2067,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
                 <div>
                   <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Spatial &amp; Momentum Space Distributions</h3>
-                  <div class="text-sm font-extrabold text-white mt-0.5">Live Wavepacket Evolution &amp; Heisenberg Gauge</div>
+                  <div class="text-sm font-extrabold text-white mt-0.5">Wavepacket Evolution &amp; Heisenberg Gauge</div>
                 </div>
                 <div class="flex items-center gap-2">
                   <button id="wave-play-btn" onclick="toggleWaveAnimation()" class="rounded-lg bg-white text-black hover:bg-slate-200 font-bold px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-sm">
@@ -1763,11 +2194,62 @@ HTML_CONTENT = r'''<!DOCTYPE html>
     const WORKSTATION_NAMES = {
       'autograph': 'Default',
       'academy': 'Gröbner Academy',
-      'grobner': 'Projects / Gröbner 3D',
-      'hilbert': 'Online Courses / L² Hilbert',
+      'grobner': 'Gröbner 3D Varieties',
+      'hilbert': 'Hilbert Space L²',
       'spectral': 'Quantum Spectra',
       'bridge': 'Algebraic Bridge'
     };
+
+    function updateMlThemeUI(isLight) {
+      const icon = document.getElementById("ml-theme-icon");
+      const label = document.getElementById("ml-theme-label");
+      if (icon) {
+        if (isLight) {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        } else {
+          icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+        }
+      }
+      if (label) {
+        label.textContent = isLight ? "Dark Mode" : "Light Mode";
+      }
+    }
+
+    window.toggleTheme = function() {
+      const isLight = document.body.classList.toggle("light-mode");
+      try {
+        localStorage.setItem("iengine_theme", isLight ? "light" : "dark");
+      } catch (e) {}
+      updateMlThemeUI(isLight);
+
+      const bgPlot = isLight ? "#F8FAFC" : "#181818";
+      const gridCol = isLight ? "#E2E8F0" : "#262626";
+      const textCol = isLight ? "#334155" : "#8a8a8a";
+      ["plot-autograph-main", "plot-mini-location", "plot-approx-curve", "plot-wave-x", "plot-wave-p", "plot-gram-schmidt", "plot-eigenfunctions"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.data && window.Plotly) {
+          try {
+            Plotly.relayout(el, {
+              plot_bgcolor: bgPlot,
+              "xaxis.color": textCol,
+              "xaxis.gridcolor": gridCol,
+              "yaxis.color": textCol,
+              "yaxis.gridcolor": gridCol
+            });
+          } catch (e) {}
+        }
+      });
+    };
+
+    (function initMlTheme() {
+      try {
+        const saved = localStorage.getItem("iengine_theme");
+        if (saved === "light") {
+          document.body.classList.add("light-mode");
+          window.addEventListener("DOMContentLoaded", () => updateMlThemeUI(true));
+        }
+      } catch (e) {}
+    })();
 
     
     // ================================================================ CLIENT-SIDE ANALYTICAL EDGE SIMULATION ENGINE
@@ -2377,7 +2859,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
     
     // Academy Filter & Search Functions
     function filterAcademy(track) {
-      ["all", "track1", "track2", "track3"].forEach(t => {
+      ["all", "treatise", "track1", "track2", "track3"].forEach(t => {
         const btn = document.getElementById("academy-filter-" + t);
         if (btn) {
           if (t === track) {
@@ -2388,23 +2870,33 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         }
       });
 
+      const secTreatise = document.getElementById("section-treatise");
       const sec1 = document.getElementById("section-track1");
       const sec2 = document.getElementById("section-track2");
       const sec3 = document.getElementById("section-track3");
 
       if (track === "all") {
+        if (secTreatise) secTreatise.classList.remove("hidden");
         if (sec1) sec1.classList.remove("hidden");
         if (sec2) sec2.classList.remove("hidden");
         if (sec3) sec3.classList.remove("hidden");
+      } else if (track === "treatise") {
+        if (secTreatise) secTreatise.classList.remove("hidden");
+        if (sec1) sec1.classList.add("hidden");
+        if (sec2) sec2.classList.add("hidden");
+        if (sec3) sec3.classList.add("hidden");
       } else if (track === "track1") {
+        if (secTreatise) secTreatise.classList.add("hidden");
         if (sec1) sec1.classList.remove("hidden");
         if (sec2) sec2.classList.add("hidden");
         if (sec3) sec3.classList.add("hidden");
       } else if (track === "track2") {
+        if (secTreatise) secTreatise.classList.add("hidden");
         if (sec1) sec1.classList.add("hidden");
         if (sec2) sec2.classList.remove("hidden");
         if (sec3) sec3.classList.add("hidden");
       } else if (track === "track3") {
+        if (secTreatise) secTreatise.classList.add("hidden");
         if (sec1) sec1.classList.add("hidden");
         if (sec2) sec2.classList.add("hidden");
         if (sec3) sec3.classList.remove("hidden");
@@ -2439,7 +2931,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
     }
 
     function addActivity(text, detail) {
-      // Notification sidebar removed per design preference
+      // Activity hook
     }
 
     function switchWorkstation(tabName) {
@@ -2595,7 +3087,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
       }
     }
 
-    // Render Projections vs Actuals Stacked Bar Chart (Matches ByeWind image)
+    // Render Projections vs Actuals Stacked Bar Chart (Matches I-Engine image)
     function renderProjectionsBarChart(data) {
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
       const actuals = [16, 21, 14, 27, 20, 18];
@@ -2746,7 +3238,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
         `;
       }
 
-      // 2D RENDERING (Matches dual smooth curves in ByeWind screenshot)
+      // 2D RENDERING (Matches dual smooth curves in I-Engine screenshot)
       else if (data.mode === "2D_CURVE" || data.mode === "2D_INTERSECTION") {
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
