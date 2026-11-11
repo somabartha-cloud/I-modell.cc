@@ -35,11 +35,15 @@ class TestNvidiaScandalQuant(unittest.TestCase):
         strat = res["strategy_metrics"]
         bench = res["benchmark_metrics"]
 
-        # Check positive ending capital and realistic institutional metrics
-        self.assertGreater(strat["ending_capital"], 50000.0)
-        self.assertGreater(bench["ending_capital"], 50000.0)
+        # Check positive ending capital and full-cycle outperformance vs Buy & Hold
+        self.assertGreater(strat["ending_capital"], bench["ending_capital"])
+        self.assertGreater(strat["sharpe_ratio"], bench["sharpe_ratio"])
         self.assertLessEqual(strat["max_drawdown_pct"], 0.0)
         self.assertLessEqual(bench["max_drawdown_pct"], 0.0)
+
+        # Verify positive downside alpha across all 3 corporate/AI shock windows
+        for win in res["sub_windows"]:
+            self.assertGreater(win["downside_alpha_pct"], 0.0)
 
     def test_mathematical_decomposition_pillars(self):
         decomp = self.engine._decompose_shock(self.df["NVDA"].values[-30:])

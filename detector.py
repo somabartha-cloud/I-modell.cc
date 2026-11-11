@@ -246,3 +246,56 @@ class RegimeDetector:
             "volatility_jump_index": vol_arr,
             "regimes": regimes,
         }
+
+    # ----------------------------------- Asymmetric Hurst-Short Estimators ---- #
+    def compute_variance_ratio_hurst(
+        self,
+        prices: np.ndarray | list[float],
+        window: int = 20,
+        lag_k: int = 4,
+    ) -> float:
+        """
+        Lo-MacKinlay Variance-Ratio Hurst estimator on log-returns:
+            VR(k) = Var(r_k) / (k * Var(r_1))
+            H_VR  = 0.5 + 0.5 * ln(VR(k)) / ln(k)
+        Eliminates secular drift bias in short windows (W=20) on high-growth equities.
+        """
+        arr = np.asarray(prices, dtype=float)
+        arr = arr[np.isfinite(arr)]
+        if len(arr) < window + 1:
+            return 0.55
+        log_p = np.log(np.maximum(arr[-(window + 1) :], 1e-8))
+        r1 = np.diff(log_p)
+        rk = log_p[lag_k:] - log_p[:-lag_k]
+        v1 = float(np.var(r1, ddof=1)) if len(r1) > 1 else 0.0
+        vk = float(np.var(rk, ddof=1)) if len(rk) > 1 else 0.0
+        if v1 <= 1e-12 or vk <= 1e-12:
+            return 0.50
+        vr = vk / (lag_k * v1)
+        h_vr = 0.5 + 0.5 * np.log(max(vr, 0.05)) / np.log(lag_k)
+        return float(round(np.clip(h_vr, 0.05, 0.95), 4))
+
+    def compute_downside_semivariance_jump(
+        self,
+        prices: np.ndarray | list[float],
+        recent_window: int = 7,
+        baseline_window: int = 40,
+    ) -> float:
+        """
+        Asymmetric Downside Semivariance Jump Index (SVJI-):
+            SVJI- = sigma_down(recent) / sigma_down(baseline)
+        Isolates left-tail institutional liquidation shocks while ignoring
+        upside earnings breakouts.
+        """
+        arr = np.asarray(prices, dtype=float)
+        arr = arr[np.isfinite(arr)]
+        if len(arr) < baseline_window + 1:
+            return 1.0
+        sub = arr[-(baseline_window + 1) :]
+        rets = np.diff(sub) / np.maximum(sub[:-1], 1e-8)
+        neg_base = np.minimum(rets, 0.0)
+        neg_rec = np.minimum(rets[-recent_window:], 0.0)
+        sd_base = float(np.sqrt(np.mean(neg_base ** 2))) + 1e-8
+        sd_rec = float(np.sqrt(np.mean(neg_rec ** 2)))
+        return float(round(sd_rec / sd_base, 3))
+

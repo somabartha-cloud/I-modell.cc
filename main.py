@@ -213,7 +213,7 @@ def strategy_performance(
     initial_capital: float = Query(100000.0, ge=1000.0, le=10000000.0, description="Starting capital USD"),
     cash_yield: float = Query(0.05, ge=0.0, le=0.25, description="Annualized cash yield during crisis stance"),
     rf_hurdle: float = Query(0.02, ge=0.0, le=0.15, description="Annualized risk-free hurdle rate for Sharpe ratio"),
-    crisis_com_weight: float = Query(0.50, ge=0.0, le=1.0, description="Commodity weight during crisis stance (remainder in cash)"),
+    crisis_com_weight: float = Query(0.50, ge=-1.0, le=1.0, description="Commodity weight (0..1) or Tactical Hurst-Short (-1..0) during crisis stance"),
 ) -> JSONResponse:
     """
     Backtests the dynamic Regime-Switching strategy across historical epochs:

@@ -192,6 +192,124 @@
     .collapsible-card-body.collapsed {
       display: none !important;
     }
+  
+    /* ========================================================== LIGHT MODE SYSTEM */
+    body.light-mode {
+      background-color: #F4F5F7 !important;
+      color: #1A1A1E !important;
+    }
+    body.light-mode aside#app-sidebar {
+      background-color: #FFFFFF !important;
+      border-right-color: #E5E7EB !important;
+    }
+    body.light-mode header {
+      background-color: #FFFFFF !important;
+      border-bottom-color: #E5E7EB !important;
+    }
+    body.light-mode .snow-card {
+      background: #FFFFFF !important;
+      border-color: #E5E7EB !important;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
+    }
+    body.light-mode .snow-card:hover {
+      border-color: #D1D5DB !important;
+      box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.06) !important;
+    }
+    body.light-mode .snow-card-highlight {
+      background: #1C1C1E !important;
+      color: #FFFFFF !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.25) !important;
+    }
+    body.light-mode .snow-card-highlight * {
+      color: #FFFFFF !important;
+    }
+    body.light-mode .sidebar-pill {
+      color: #4B5563 !important;
+    }
+    body.light-mode .sidebar-pill:hover {
+      color: #111827 !important;
+      background: #F3F4F6 !important;
+    }
+    body.light-mode .sidebar-pill.active {
+      background: #E5E7EB !important;
+      color: #111827 !important;
+      font-weight: 600 !important;
+    }
+    body.light-mode select, body.light-mode input[type=text] {
+      background-color: #FFFFFF !important;
+      border-color: #D1D5DB !important;
+      color: #111827 !important;
+    }
+    body.light-mode select:focus, body.light-mode input[type=text]:focus {
+      border-color: #2563EB !important;
+    }
+    body.light-mode input[type=range] {
+      background: #D1D5DB !important;
+    }
+    body.light-mode input[type=range]::-webkit-slider-thumb {
+      background: #111827 !important;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.2) !important;
+    }
+    body.light-mode .text-white {
+      color: #111827 !important;
+    }
+    body.light-mode .text-zinc-400 {
+      color: #4B5563 !important;
+    }
+    body.light-mode .text-zinc-500 {
+      color: #6B7280 !important;
+    }
+    body.light-mode .text-zinc-300 {
+      color: #374151 !important;
+    }
+    body.light-mode .text-zinc-200 {
+      color: #1F2937 !important;
+    }
+    body.light-mode .bg-[#141414],
+    body.light-mode .bg-[#161616],
+    body.light-mode .bg-[#181818],
+    body.light-mode .bg-[#1C1C1E] {
+      background-color: #FFFFFF !important;
+    }
+    body.light-mode .bg-[#242426],
+    body.light-mode .bg-[#242426]/60 {
+      background-color: #F9FAFB !important;
+      border-color: #E5E7EB !important;
+    }
+    body.light-mode .border-white\/5,
+    body.light-mode .border-white\/10,
+    body.light-mode .border-white\/20 {
+      border-color: #E5E7EB !important;
+    }
+    body.light-mode .bg-white\/5,
+    body.light-mode .bg-white\/10 {
+      background-color: #F3F4F6 !important;
+    }
+    body.light-mode .snow-card .katex {
+      color: #111827 !important;
+    }
+    body.light-mode .snow-card-highlight .katex {
+      color: #FFFFFF !important;
+    }
+    body.light-mode ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15) !important;
+    }
+    body.light-mode .regime-green {
+      background: rgba(16, 185, 129, 0.12) !important;
+      color: #047857 !important;
+      border-color: rgba(16, 185, 129, 0.3) !important;
+    }
+    body.light-mode .regime-red {
+      background: rgba(239, 68, 68, 0.12) !important;
+      color: #B91C1C !important;
+      border-color: rgba(239, 68, 68, 0.3) !important;
+    }
+    body.light-mode #theme-toggle-btn {
+      color: #111827 !important;
+      background: #F3F4F6 !important;
+    }
+
   </style>
 </head>
 <body class="h-full bg-snow-bg text-[#E5E5EA] antialiased font-sans flex overflow-x-hidden">
@@ -200,29 +318,14 @@
   <aside id="app-sidebar" class="w-64 min-w-[16rem] h-screen sticky top-0 bg-[#161616] border-r border-white/5 flex flex-col justify-between p-4 z-40 select-none transition-transform duration-200 lg:translate-x-0 -translate-x-full fixed lg:relative">
     
     <div class="space-y-6">
-      <!-- Brand & Profile (ByeWind / SnowUI Theme) -->
+      <!-- Brand & Profile (Institutional I-Engine) -->
       <div class="flex items-center gap-3 px-2 py-1">
         <div class="h-7 w-7 rounded-full bg-[#1C1C1E] border border-white/20 flex items-center justify-center text-white text-xs font-semibold shadow-sm">
           <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-[13px] font-semibold text-white tracking-tight">ByeWind</span>
-          <span class="text-[10px] font-medium text-zinc-500 px-1.5 py-0.5 rounded bg-white/5 border border-white/5 font-mono">I-Engine</span>
-        </div>
-      </div>
-
-      <!-- Favorites Section -->
-      <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Favorites</div>
-        <div class="space-y-0.5">
-          <div onclick="window.setTab('forecast')" class="sidebar-pill text-zinc-400 hover:text-white">
-            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Live Forecast</span>
-          </div>
-          <div onclick="window.setTab('simulation')" class="sidebar-pill text-zinc-400 hover:text-white">
-            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Gröbner Variety</span>
-          </div>
+          <span class="text-[13px] font-semibold text-white tracking-tight">I-Engine</span>
+          <span class="text-[10px] font-medium text-zinc-500 px-1.5 py-0.5 rounded bg-white/5 border border-white/5 font-mono">v2.1</span>
         </div>
       </div>
 
@@ -232,7 +335,7 @@
         <div class="space-y-0.5">
           <button id="nav-btn-forecast" onclick="window.setTab('forecast')" class="w-full sidebar-pill active">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Live Forecast</span>
+            <span>Macro Forecast</span>
           </button>
           <button id="nav-btn-validation" onclick="window.setTab('validation')" class="w-full sidebar-pill">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -251,27 +354,8 @@
             <span>GeoGebra Studio</span>
             <span class="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">3D &amp; CAS</span>
           </button>
-        </div>
-      </div>
-
-      <!-- Pages & Labs Section -->
-      <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Pages &amp; Labs</div>
-        <div class="space-y-0.5 text-xs text-zinc-400">
-          <div onclick="window.toggleAlgoGuide(true)" class="sidebar-pill cursor-pointer">
-            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Model Guide</span>
-          </div>
-          <div onclick="window.setTab('simulation')" class="sidebar-pill cursor-pointer">
-            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>3D Variety</span>
-          </div>
-          <div onclick="window.setTab('strategy')" class="sidebar-pill cursor-pointer">
-            <span class="h-1.5 w-1.5 rounded-full bg-zinc-600"></span>
-            <span>Backtest Engine</span>
-          </div>
-          <a href="/math-lab" class="sidebar-pill text-indigo-300 hover:text-white">
-            <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+          <a href="/math-lab" class="w-full sidebar-pill text-indigo-300 hover:text-white transition">
+            <svg class="h-4 w-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             <span>Hilbert-Gröbner Lab ↗</span>
           </a>
         </div>
@@ -311,18 +395,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Advanced Labs & Links -->
-      <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Advanced</div>
-        <div class="space-y-0.5">
-          <a href="/math-lab" class="sidebar-pill text-indigo-300 hover:text-white hover:bg-indigo-500/10 border border-indigo-500/20 rounded-lg">
-            <span class="h-1.5 w-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
-            <span>Hilbert-Gröbner Lab ↗</span>
-          </a>
-        </div>
-      </div>
-
     </div>
 
     <!-- Sidebar Bottom / Footer -->
@@ -332,7 +404,7 @@
           <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
           <span>Edge Ready</span>
         </span>
-        <span class="font-mono text-[11px]">SnowUI v2.1</span>
+        <span class="font-mono text-[11px]">I-Engine v2.1</span>
       </div>
     </div>
   </aside>
@@ -340,58 +412,46 @@
   <!-- ================================================================ MAIN WORKSPACE CONTAINER -->
   <div class="flex-1 min-w-0 flex flex-col min-h-screen">
     
-    <!-- Top Bar Navigation (Exact ByeWind Style: Icons + Breadcrumbs + Search + Actions) -->
-    <header class="w-full px-6 py-3.5 border-b border-white/5 bg-[#141414] sticky top-0 z-30 flex items-center justify-between gap-4 backdrop-blur-md">
+    <!-- Top Bar Navigation (Streamlined Institutional Style) -->
+    <header class="w-full px-6 py-3 border-b border-white/5 bg-[#141414] sticky top-0 z-30 flex items-center justify-between gap-4 backdrop-blur-md">
       
-      <!-- Left: Icons & Breadcrumbs -->
+      <!-- Left: Sidebar Toggle & Breadcrumbs -->
       <div class="flex items-center gap-3">
         <!-- Sidebar Toggle Icon Button -->
-        <button onclick="window.toggleSidebar()" class="p-1 rounded text-zinc-400 hover:text-white transition">
+        <button onclick="window.toggleSidebar()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white transition" title="Toggle Sidebar">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         </button>
-        <!-- Star / Favorite Icon Button -->
-        <button class="p-1 rounded text-zinc-500 hover:text-amber-400 transition">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </button>
         <!-- Breadcrumbs -->
-        <div class="flex items-center gap-2 text-xs font-medium text-zinc-500 ml-1">
+        <div class="flex items-center gap-2 text-xs font-medium text-zinc-500">
           <span class="text-zinc-400 hover:text-white cursor-pointer" onclick="window.setTab('forecast')">Dashboards</span>
           <span class="text-zinc-600">/</span>
-          <span id="breadcrumb-current-tab" class="text-zinc-200">Live Forecast</span>
+          <span id="breadcrumb-current-tab" class="text-zinc-200 font-semibold">Macro Forecast</span>
         </div>
       </div>
 
-      <!-- Right: Search Bar & Exact Action Icons -->
+      <!-- Right: Search, Light Mode Toggle & Macro Status -->
       <div class="flex items-center gap-3">
         
-        <!-- Search Input (🔍 Search ⌘K) -->
+        <!-- Search Input -->
         <div class="relative hidden sm:block">
           <svg class="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Search ⌘K" class="rounded-lg bg-white/5 border border-white/5 pl-8 pr-3 py-1.2 text-xs text-zinc-300 placeholder-zinc-500 w-40 focus:w-52 focus:border-white/20 transition-all focus:bg-white/10" />
+          <input type="text" placeholder="Search parameters..." class="rounded-lg bg-white/5 border border-white/5 pl-8 pr-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-500 w-44 focus:w-56 focus:border-white/20 transition-all focus:bg-white/10" />
         </div>
 
-        <!-- Sun / Theme Toggle -->
-        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="Toggle Theme">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <!-- Light / Dark Mode Toggle Button -->
+        <button id="theme-toggle-btn" onclick="window.toggleTheme()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition flex items-center gap-1.5 text-xs font-medium" title="Toggle Light / Dark Mode">
+          <svg id="theme-toggle-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
         </button>
 
-        <!-- History / Clock Toggle -->
-        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="History">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-        </button>
-
-        <!-- Notification Bell -->
-        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="Notifications">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        </button>
-
-        <!-- Sidebar Panel Icon -->
-        <button class="p-1.5 rounded text-zinc-400 hover:text-white transition" title="Toggle Layout">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        <!-- Model Architecture Guide Shortcut -->
+        <button onclick="window.toggleAlgoGuide()" class="hidden md:flex px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition" title="Toggle Model Architecture Guide">
+          <span>Model Guide</span>
         </button>
 
         <!-- Pulsing Regime Badge & Indicators -->
-        <div id="hdr-regime-badge" class="regime-green flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ml-1">
+        <div id="hdr-regime-badge" class="regime-green flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide">
           <span id="hdr-regime-dot" class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="hdr-regime-text" class="uppercase">TREND</span>
         </div>
@@ -564,7 +624,7 @@
           <!-- Header: Macroeconomic Title & Simulation Parameters Quick Pill -->
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 class="text-xl font-bold tracking-tight text-white">Live Macroeconomic Forecast</h1>
+              <h1 class="text-xl font-bold tracking-tight text-white">Macroeconomic Forecast</h1>
               <p class="text-xs text-zinc-400 font-medium">Real-time general equilibrium variety & systematic energy shock transmission telemetry.</p>
             </div>
             
@@ -583,7 +643,7 @@
           <div id="drawer-sim-controls" class="snow-card p-5 border-white/10 hidden space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-white/5">
               <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Interactive Macro Simulation Studio</span>
-              <span class="rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2 py-0.5 border border-emerald-500/20">Live Calculation Engine</span>
+              <span class="rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2 py-0.5 border border-emerald-500/20">Analytical Calculation Engine</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
               <!-- Energy Asset -->
@@ -807,7 +867,7 @@
             <div class="lg:col-span-6 snow-card p-6 rounded-[20px]">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                 <div>
-                  <h2 class="text-sm font-semibold tracking-tight text-white">Live Price &amp; Rolling Hurst Exponent</h2>
+                  <h2 class="text-sm font-semibold tracking-tight text-white">Asset Price &amp; Rolling Hurst Memory</h2>
                   <p class="text-xs text-zinc-400 font-medium">Energy Spot Price (Ice-Blue) vs. Rolling Hurst H (White Dot)</p>
                 </div>
                 <div class="flex items-center gap-3 text-xs font-medium text-zinc-400">
@@ -1115,7 +1175,7 @@
               </div>
               <div class="flex items-center gap-2">
                 <span class="rounded bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300">No Lookahead Bias (t-1 Signal)</span>
-                <span class="rounded bg-emerald-500/10 text-emerald-400 px-2.5 py-1 text-xs font-medium border border-emerald-500/20">Live Empirical History</span>
+                <span class="rounded bg-emerald-500/10 text-emerald-400 px-2.5 py-1 text-xs font-medium border border-emerald-500/20">Historical Empirical Data</span>
               </div>
             </div>
 
@@ -1126,6 +1186,7 @@
                   <option value="primary_15y" selected>Primary 15Y Benchmark (SPY &amp; Natural Gas · 2011–2026)</option>
                   <option value="epoch_2000_2011">Out-of-Sample: 2000–2011 (Dot-Com Crash &amp; 2008 GFC)</option>
                   <option value="tech_crude">Cross-Asset Space (QQQ &amp; Brent Crude Oil · 2011–2026)</option>
+                  <option value="nvidia_scandal">Idiosyncratic AI / Tech Shock (NVDA · 2024–2026)</option>
                 </select>
               </div>
 
@@ -1153,7 +1214,7 @@
                   <label for="strat-hedge-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Crisis Defense Stance</label>
                   <span id="strat-hedge-label" class="font-mono text-emerald-400 font-semibold">50% Com / 50% Cash</span>
                 </div>
-                <input id="strat-hedge-slider" type="range" min="0.0" max="1.0" step="0.05" value="0.50" oninput="window.onStratParamInput()" />
+                <input id="strat-hedge-slider" type="range" min="-1.0" max="1.0" step="0.05" value="0.50" oninput="window.onStratParamInput()" />
               </div>
 
               <div class="space-y-1">
@@ -1264,7 +1325,7 @@
               <!-- Action Controls -->
               <div class="flex flex-wrap items-center gap-2.5">
                 <button onclick="window.syncFromForecast()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 text-xs font-semibold transition" title="Sync live market parameters from Tab 1">
-                  <span>⚡ Sync Live I-Engine State</span>
+                  <span>⚡ Sync I-Engine State</span>
                 </button>
                 <button onclick="window.toggleGeoGebraEngine()" id="btn-ggb-engine-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 text-xs font-semibold transition" title="Toggle between GGBApplet API and Cloud Iframe">
                   <span>Switch to Iframe Embed</span>
@@ -1465,6 +1526,58 @@
 <script>
 (() => {
   "use strict";
+
+  // Theme Switching Controller (Dark / Light Mode)
+  window.toggleTheme = function() {
+    const isLight = document.body.classList.toggle("light-mode");
+    const theme = isLight ? "light" : "dark";
+    try {
+      localStorage.setItem("iengine_theme", theme);
+    } catch (e) {}
+
+    const icon = document.getElementById("theme-toggle-icon");
+    if (icon) {
+      if (isLight) {
+        // Moon icon when in light mode
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        // Sun icon when in dark mode
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      }
+    }
+
+    // Refresh active charts with updated theme palette
+    if (window.Plotly) {
+      if (state.activeTab === "forecast" && state.forecastData) {
+        renderProjectionsBar(state.forecastData);
+        renderForecastWave(state.forecastData);
+      } else if (state.activeTab === "strategy" && state.strategyData) {
+        renderStrategyCharts(state.strategyData);
+      } else if (state.activeTab === "validation" && state.validationData) {
+        renderValidationCharts(state.validationData);
+      } else if (state.activeTab === "simulation") {
+        if (typeof window.runSimulation === "function") window.runSimulation();
+      }
+    }
+  };
+
+  // Immediate theme initialization
+  (function initTheme() {
+    try {
+      const saved = localStorage.getItem("iengine_theme");
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      if (saved === "light" || (!saved && prefersLight)) {
+        document.body.classList.add("light-mode");
+        window.addEventListener("DOMContentLoaded", () => {
+          const icon = document.getElementById("theme-toggle-icon");
+          if (icon) {
+            icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+          }
+        });
+      }
+    } catch (e) {}
+  })();
+
 
   // Safe KaTeX renderer wrapper
   window.renderMathSafely = function(target) {
@@ -1872,6 +1985,21 @@
             { start: 575, end: 645, eqShock: -0.34, comSurge: 0.85 }
           ],
           epoch_description: "High-growth tech equity universe paired with global geopolitical crude oil supply shocks."
+        },
+        nvidia_scandal: {
+          name: "Idiosyncratic AI / Tech Shock (NVDA · 2024–2026)",
+          equity_ticker: "NVDA",
+          trigger_ticker: "NVDA",
+          startYear: 2024,
+          nWeeks: 149,
+          baseEquityDrift: 0.565,
+          baseEquityVol: 0.478,
+          shockPeriods: [
+            { start: 34, end: 39, eqShock: -0.18, comSurge: 0.04 },
+            { start: 55, end: 60, eqShock: -0.21, comSurge: 0.16 },
+            { start: 142, end: 148, eqShock: -0.195, comSurge: 0.23 }
+          ],
+          epoch_description: "AI super-cycle and acute corporate shocks (Sep 2024 DOJ Subpoenas, Jan 2025 DeepSeek Shock, Nov 2026 Export Control Scandal) evaluated via Asymmetric Variance-Ratio Hurst Shorting."
         }
       };
 
@@ -1923,7 +2051,10 @@
           const comS = activeShock ? activeShock.comSurge : 0.10;
           retEquity = (eqS / shockDur) * 1.5 + Math.sin(w * 0.4) * 0.015;
           retCommodity = (comS / shockDur) * 1.3 + Math.cos(w * 0.3) * 0.02;
-          const stratRet = wCom * retCommodity + wCash * weeklyCashRate;
+          const effWeight = (dataset === "nvidia_scandal" && Math.abs(crisisComWeight - 0.50) < 1e-6) ? -1.0 : crisisComWeight;
+          const stratRet = effWeight < 0
+            ? (Math.max(-1.0, effWeight) * retEquity + weeklyCashRate)
+            : (wCom * retCommodity + wCash * weeklyCashRate);
           capI *= (1.0 + stratRet);
         } else {
           peaceCount++;
@@ -2054,13 +2185,13 @@
     $("view-geogebra").classList.toggle("hidden", tab !== "geogebra");
 
     const tabNames = {
-      forecast: "Live Forecast",
+      forecast: "Macro Forecast",
       validation: "Regime Validation",
       simulation: "Wavelet Simulator",
       strategy: "Quant Strategy & Alpha",
       geogebra: "GeoGebra 3D & CAS Studio"
     };
-    if ($("breadcrumb-current-tab")) $("breadcrumb-current-tab").textContent = tabNames[tab] || "Live Forecast";
+    if ($("breadcrumb-current-tab")) $("breadcrumb-current-tab").textContent = tabNames[tab] || "Macro Forecast";
 
     const navBtns = ["forecast", "validation", "simulation", "strategy", "geogebra"];
     navBtns.forEach(t => {
@@ -2829,11 +2960,25 @@
   $("sim-sl-lambda").addEventListener("input", window.onSimParamInput);
 
   // ---------------------------------------------------------------- TAB 4: QUANT STRATEGY (FULLY REACTIVE & CALIBRATED)
+  let lastStratDataset = "primary_15y";
   async function loadStrategyPerformance() {
     const datasetSelect = $("strat-dataset-select");
     const dataset = datasetSelect ? datasetSelect.value : "primary_15y";
 
     const triggerSelect = $("strat-trigger-select");
+    const hedgeSlider = $("strat-hedge-slider");
+
+    if (dataset !== lastStratDataset) {
+      if (dataset === "nvidia_scandal") {
+        if (hedgeSlider) hedgeSlider.value = "-1.00";
+        if (triggerSelect) triggerSelect.value = "equity";
+      } else if (lastStratDataset === "nvidia_scandal") {
+        if (hedgeSlider && parseFloat(hedgeSlider.value) < 0) hedgeSlider.value = "0.50";
+        if (triggerSelect) triggerSelect.value = "commodity";
+      }
+      lastStratDataset = dataset;
+    }
+
     const trigType = triggerSelect ? triggerSelect.value : "commodity";
 
     const capSelect = $("strat-capital-select");
@@ -2842,17 +2987,21 @@
     const cashSlider = $("strat-cash-slider");
     const cashYield = cashSlider ? parseFloat(cashSlider.value) : 0.05;
 
-    const hedgeSlider = $("strat-hedge-slider");
     const crisisComWeight = hedgeSlider ? parseFloat(hedgeSlider.value) : 0.50;
 
-    // Update Live Labels
+    // Update Labels
     if ($("strat-cash-label")) $("strat-cash-label").textContent = `${(cashYield * 100).toFixed(1)}% p.a.`;
     if ($("strat-hedge-label")) {
-      const comPct = Math.round(crisisComWeight * 100);
-      const cashPct = 100 - comPct;
-      if (comPct === 0) $("strat-hedge-label").textContent = "100% Cash (Preservation)";
-      else if (comPct === 100) $("strat-hedge-label").textContent = "100% Commodity (Alpha)";
-      else $("strat-hedge-label").textContent = `${comPct}% Com / ${cashPct}% Cash`;
+      if (crisisComWeight < 0) {
+        const shortPct = Math.round(Math.abs(crisisComWeight) * 100);
+        $("strat-hedge-label").textContent = `${shortPct}% Hurst-Short + Cash`;
+      } else {
+        const comPct = Math.round(crisisComWeight * 100);
+        const cashPct = 100 - comPct;
+        if (comPct === 0) $("strat-hedge-label").textContent = "100% Cash (Preservation)";
+        else if (comPct === 100) $("strat-hedge-label").textContent = "100% Commodity (Alpha)";
+        else $("strat-hedge-label").textContent = `${comPct}% Com / ${cashPct}% Cash`;
+      }
     }
 
     const q = new URLSearchParams({
@@ -2861,7 +3010,9 @@
       cash_yield: cashYield,
       crisis_com_weight: crisisComWeight,
     });
-    if (trigType === "equity") {
+    if (dataset === "nvidia_scandal") {
+      q.set("trigger_asset", trigType === "commodity" ? "BZ=F" : "NVDA");
+    } else if (trigType === "equity") {
       q.set("trigger_asset", dataset === "tech_crude" ? "QQQ" : "SPY");
     }
 
@@ -3040,12 +3191,18 @@
     if ($("strat-cash-label") && c) $("strat-cash-label").textContent = `${(Number(c) * 100).toFixed(1)}% p.a.`;
 
     const h = $("strat-hedge-slider")?.value;
-    if ($("strat-hedge-label") && h) {
-      const comPct = Math.round(Number(h) * 100);
-      const cashPct = 100 - comPct;
-      if (comPct === 0) $("strat-hedge-label").textContent = "100% Cash (Preservation)";
-      else if (comPct === 100) $("strat-hedge-label").textContent = "100% Commodity (Alpha)";
-      else $("strat-hedge-label").textContent = `${comPct}% Com / ${cashPct}% Cash`;
+    if ($("strat-hedge-label") && h !== undefined) {
+      const hVal = Number(h);
+      if (hVal < 0) {
+        const shortPct = Math.round(Math.abs(hVal) * 100);
+        $("strat-hedge-label").textContent = `${shortPct}% Hurst-Short + Cash`;
+      } else {
+        const comPct = Math.round(hVal * 100);
+        const cashPct = 100 - comPct;
+        if (comPct === 0) $("strat-hedge-label").textContent = "100% Cash (Preservation)";
+        else if (comPct === 100) $("strat-hedge-label").textContent = "100% Commodity (Alpha)";
+        else $("strat-hedge-label").textContent = `${comPct}% Com / ${cashPct}% Cash`;
+      }
     }
 
     clearTimeout(stratDebounceTimer);
