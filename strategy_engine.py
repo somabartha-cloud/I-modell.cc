@@ -95,6 +95,18 @@ DATASET_CONFIGS: Dict[str, BacktestDatasetConfig] = {
         period=None,
         epoch_description="AI super-cycle and acute corporate shocks (Sep 2024 DOJ Subpoenas, Jan 2025 DeepSeek Shock, Nov 2026 Export Control Scandal) evaluated via Asymmetric Variance-Ratio Hurst Shorting.",
     ),
+    "sp500_leaders": BacktestDatasetConfig(
+        id="sp500_leaders",
+        name="S&P 500 & Leading Stocks Basket (SPY + Top-8 Leaders · 2024–2026)",
+        equity_ticker="SP500_LEADERS",
+        commodity_ticker="BZ=F",
+        equity_name="S&P 500 Top-8 Leaders Basket (AAPL, MSFT, NVDA, AMZN, META, GOOGL, AVGO, TSLA)",
+        commodity_name="Cross-Sectional Hurst-Short / Brent Hedge (BZ=F)",
+        start_date="2024-01-02",
+        end_date="2026-11-10",
+        period=None,
+        epoch_description="S&P 500 Index (SPY) and its 8 largest leading stocks (AAPL, MSFT, NVDA, AMZN, META, GOOGL, AVGO, TSLA) evaluated via Volatility- & Kurtosis-Calibrated Asymmetric Variance-Ratio Hurst Shorting & Cross-Sectional Dispersion.",
+    ),
 }
 
 
@@ -112,6 +124,12 @@ class StrategyEngine:
         """Fetch and cache daily close prices for the specified dataset."""
         if dataset_id in self._price_cache:
             return self._price_cache[dataset_id]
+
+        if dataset_id == "sp500_leaders":
+            from sp500_leaders_quant import SP500LeadersQuantEngine
+            df_sp = SP500LeadersQuantEngine().fetch_price_data()
+            self._price_cache[dataset_id] = df_sp
+            return df_sp
 
         cfg = DATASET_CONFIGS.get(dataset_id, DATASET_CONFIGS["primary_15y"])
         tickers = [cfg.equity_ticker, cfg.commodity_ticker]
@@ -221,16 +239,36 @@ class StrategyEngine:
 
         eq_col = cfg.equity_ticker
         com_col = cfg.commodity_ticker
-        is_idiosyncratic_equity = cfg.id == "nvidia_scandal"
+        is_idiosyncratic_equity = cfg.id in ("nvidia_scandal", "sp500_leaders")
+        constituent_leaderboard: Optional[List[Dict[str, Any]]] = None
 
-        if is_idiosyncratic_equity:
+        if cfg.id == "sp500_leaders":
+            from sp500_leaders_quant import SP500_LEADER_TICKERS, LEADER_NAMES, SP500LeadersQuantEngine
+            eff_stance_sp = -1.0 if abs(raw_stance - 0.50) < 1e-6 else raw_stance
+            sp_engine = SP500LeadersQuantEngine(cash_yield_annual=cash_yield_annual, rf_hurdle_annual=rf_hurdle_annual)
+            sp_report = sp_engine.run_basket_dispersion_backtest(
+                df=df, initial_capital=initial_capital, crisis_com_weight=eff_stance_sp
+            )
+            constituent_leaderboard = sp_report["constituent_leaderboard"]
+            req_sym = (trigger_asset or "").upper()
+            if req_sym in ["SPY"] + SP500_LEADER_TICKERS:
+                eq_col = req_sym
+                trig_col = req_sym
+            elif req_sym == "SP500_LEADERS_INDEX":
+                eq_col = "SP500_LEADERS"
+                trig_col = "SP500_LEADERS"
+            else:
+                # Default: Cross-Sectional Constituent Dispersion Basket across all 8 S&P 500 Leaders
+                eq_col = "SP500_LEADERS"
+                trig_col = "DISPERSION_BASKET"
+        elif is_idiosyncratic_equity:
             trig_col = trigger_asset if (trigger_asset and trigger_asset in df.columns) else eq_col
         else:
             trig_col = trigger_asset if (trigger_asset and trigger_asset in df.columns) else com_col
 
         eq_prices = df[eq_col].values.astype(float)
         com_prices = df[com_col].values.astype(float)
-        trig_prices = df[trig_col].values.astype(float)
+        trig_prices = df[trig_col].values.astype(float) if trig_col in df.columns else eq_prices
         dates = df.index
         n_days = len(df)
 
@@ -242,39 +280,25 @@ class StrategyEngine:
         hurst_series = np.full(n_days, 0.52)
         vji_series = np.full(n_days, 1.00)
 
-        if is_idiosyncratic_equity:
+        if cfg.id == "sp500_leaders" and trig_col == "DISPERSION_BASKET":
+            # Use the Cross-Sectional Constituent Dispersion Basket trajectories directly
+            disp = sp_report["dispersion_basket"]
+            strat_val = np.array(disp["strategy_val"], dtype=float)
+            bench_val = np.array(disp["benchmark_val"], dtype=float)
+            strat_ret = pd.Series(strat_val).pct_change().fillna(0.0).values
+            bench_ret = pd.Series(bench_val).pct_change().fillna(0.0).values
+            regimes = list(disp["regimes"])
+            switches_count = int(disp["strategy_metrics"]["regime_switches"])
+            switch_events = []
+            effective_stance = -1.0 if abs(raw_stance - 0.50) < 1e-6 else raw_stance
+            eval_start = 0
+        elif is_idiosyncratic_equity:
             # Asymmetric Variance-Ratio Hurst & Semivariance Detector (Strictly lagged at t-1)
-            eff_warmup = 45
             for t in range(1, n_days):
-                if t > eff_warmup:
-                    hist = eq_prices[:t]
-                    h_vr = self.detector.compute_variance_ratio_hurst(hist, window=20, lag_k=4)
-                    svji_val = self.detector.compute_downside_semivariance_jump(hist, recent_window=7, baseline_window=40)
-                    hurst_series[t] = h_vr
-                    vji_series[t] = svji_val
-
-                    sma5 = float(np.mean(hist[-5:]))
-                    sma10 = float(np.mean(hist[-10:]))
-                    sma20 = float(np.mean(hist[-20:]))
-                    sma50 = float(np.mean(hist[-45:]))
-                    peak20 = float(np.max(hist[-20:]))
-                    dd20 = (peak20 - eq_prices[t - 1]) / peak20
-                    r5 = (eq_prices[t - 1] - eq_prices[t - 6]) / eq_prices[t - 6]
-
-                    cond_trend_broken = (eq_prices[t - 1] < sma10) and (sma5 < sma20)
-                    cond_dd_zone = 0.095 <= dd20 < 0.198
-                    cond_hurst_short = (h_vr < 0.30) and (svji_val >= 1.15) and (sma10 < sma20)
-                    cond_acute_semivar = (svji_val >= 1.30) and (r5 < -0.10)
-                    cond_death_cross = (sma20 < sma50) and (h_vr < 0.45) and (svji_val >= 1.22)
-
-                    if cond_trend_broken and cond_dd_zone and (cond_hurst_short or cond_acute_semivar or cond_death_cross):
-                        regimes[t] = "STRUCTURAL_SHOCK"
-                    else:
-                        regimes[t] = "TREND_TRACKING"
-                else:
-                    regimes[t] = "TREND_TRACKING"
-                    hurst_series[t] = 0.55
-                    vji_series[t] = 1.00
+                reg_t, h_vr, svji_val = self.detector.classify_asymmetric_equity_step(eq_prices[:t], eq_col)
+                regimes[t] = reg_t
+                hurst_series[t] = h_vr
+                vji_series[t] = svji_val
             eval_start = 0
         else:
             # Standard Macro Regime Detector (100% unchanged for macro datasets)
@@ -285,63 +309,63 @@ class StrategyEngine:
                 vji_series[t] = res["volatility_jump_index"]
             eval_start = warmup_days
 
-        # Capital Allocation Simulation
-        strat_val = np.zeros(n_days)
-        bench_val = np.zeros(n_days)
-        strat_ret = np.zeros(n_days)
-        bench_ret = np.zeros(n_days)
+        if not (cfg.id == "sp500_leaders" and trig_col == "DISPERSION_BASKET"):
+            # Capital Allocation Simulation
+            strat_val = np.zeros(n_days)
+            bench_val = np.zeros(n_days)
+            strat_ret = np.zeros(n_days)
+            bench_ret = np.zeros(n_days)
 
-        start_cap_idx = 0 if is_idiosyncratic_equity else (warmup_days - 1)
-        strat_val[start_cap_idx] = initial_capital
-        bench_val[start_cap_idx] = initial_capital
+            start_cap_idx = 0 if is_idiosyncratic_equity else (warmup_days - 1)
+            strat_val[start_cap_idx] = initial_capital
+            bench_val[start_cap_idx] = initial_capital
 
-        switches_count = 0
-        switch_events: List[Dict[str, Any]] = []
+            switches_count = 0
+            switch_events = []
 
-        # Default stance for nvidia_scandal is Asymmetric Hurst-Short (-1.0) unless user explicitly picks another stance != 0.50
-        if is_idiosyncratic_equity and abs(raw_stance - 0.50) < 1e-6:
-            effective_stance = -1.0
-        else:
-            effective_stance = raw_stance
-
-        loop_start = 1 if is_idiosyncratic_equity else warmup_days
-        for t in range(loop_start, n_days):
-            cur_regime = regimes[t]
-            prev_regime = regimes[t - 1]
-
-            if cur_regime != prev_regime:
-                switches_count += 1
-                switch_events.append({
-                    "date": dates[t].strftime("%Y-%m-%d"),
-                    "from_regime": prev_regime,
-                    "to_regime": cur_regime,
-                    "hurst": round(float(hurst_series[t]), 3),
-                    "vji": round(float(vji_series[t]), 2),
-                    "equity_price": round(float(eq_prices[t - 1]), 2),
-                    "commodity_price": round(float(com_prices[t - 1]), 2),
-                    "portfolio_value": round(float(strat_val[t - 1]), 2),
-                })
-
-            if cur_regime == "TREND_TRACKING":
-                # 100% Equity Exposure
-                r_strat = eq_returns[t]
+            if is_idiosyncratic_equity and abs(raw_stance - 0.50) < 1e-6:
+                effective_stance = -1.0
             else:
-                if effective_stance < 0.0:
-                    # Asymmetric Tactical Short + T-Bill Cash Collateral
-                    short_lev = max(-1.0, effective_stance)
-                    r_strat = short_lev * eq_returns[t] + r_cash_daily
+                effective_stance = raw_stance
+
+            loop_start = 1 if is_idiosyncratic_equity else warmup_days
+            for t in range(loop_start, n_days):
+                cur_regime = regimes[t]
+                prev_regime = regimes[t - 1]
+
+                if cur_regime != prev_regime:
+                    switches_count += 1
+                    switch_events.append({
+                        "date": dates[t].strftime("%Y-%m-%d"),
+                        "from_regime": prev_regime,
+                        "to_regime": cur_regime,
+                        "hurst": round(float(hurst_series[t]), 3),
+                        "vji": round(float(vji_series[t]), 2),
+                        "equity_price": round(float(eq_prices[t - 1]), 2),
+                        "commodity_price": round(float(com_prices[t - 1]), 2),
+                        "portfolio_value": round(float(strat_val[t - 1]), 2),
+                    })
+
+                if cur_regime == "TREND_TRACKING":
+                    # 100% Equity Exposure
+                    r_strat = eq_returns[t]
                 else:
-                    # Dynamic Macro Crisis Stance: w_com Commodity + w_cash Cash (T-Bills)
-                    w_com = max(0.0, min(1.0, effective_stance))
-                    w_cash = 1.0 - w_com
-                    r_strat = w_com * com_returns[t] + w_cash * r_cash_daily
+                    if effective_stance < 0.0:
+                        # Asymmetric Tactical Short + T-Bill Cash Collateral
+                        short_lev = max(-1.0, effective_stance)
+                        r_strat = short_lev * eq_returns[t] + r_cash_daily
+                    else:
+                        # Dynamic Macro Crisis Stance: w_com Commodity + w_cash Cash (T-Bills)
+                        w_com = max(0.0, min(1.0, effective_stance))
+                        w_cash = 1.0 - w_com
+                        r_strat = w_com * com_returns[t] + w_cash * r_cash_daily
 
-            r_bench = eq_returns[t]
+                r_bench = eq_returns[t]
 
-            strat_val[t] = strat_val[t - 1] * (1.0 + r_strat)
-            bench_val[t] = bench_val[t - 1] * (1.0 + r_bench)
-            strat_ret[t] = r_strat
-            bench_ret[t] = r_bench
+                strat_val[t] = strat_val[t - 1] * (1.0 + r_strat)
+                bench_val[t] = bench_val[t - 1] * (1.0 + r_bench)
+                strat_ret[t] = r_strat
+                bench_ret[t] = r_bench
 
         # Slice evaluated window
         eval_dates = dates[eval_start:]
@@ -432,9 +456,15 @@ class StrategyEngine:
             is_hurst_short=(effective_stance < 0.0 or is_idiosyncratic_equity),
         )
 
+        ds_dict = asdict(cfg)
+        if cfg.id == "sp500_leaders" and eq_col != cfg.equity_ticker:
+            ds_dict["equity_ticker"] = eq_col
+            ds_dict["equity_name"] = f"S&P 500 Constituent ({eq_col})"
+
         res = {
-            "dataset": asdict(cfg),
+            "dataset": ds_dict,
             "trigger_asset": trig_col,
+            "constituent_leaderboard": constituent_leaderboard,
             "horizon": {
                 "start": eval_dates[0].strftime("%Y-%m-%d"),
                 "end": eval_dates[-1].strftime("%Y-%m-%d"),

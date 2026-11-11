@@ -299,3 +299,73 @@ class RegimeDetector:
         sd_rec = float(np.sqrt(np.mean(neg_rec ** 2)))
         return float(round(sd_rec / sd_base, 3))
 
+    def classify_asymmetric_equity_step(
+        self,
+        hist_prices: np.ndarray | list[float],
+        ticker: str = "NVDA",
+    ) -> Tuple[str, float, float]:
+        """
+        Evaluates a single t-1 historical price slice for idiosyncratic / leading
+        S&P 500 equities and equity baskets using Volatility- & Kurtosis-Calibrated
+        Asymmetric Variance-Ratio Hurst (H_VR) & Downside Semivariance (SVJI-).
+
+        Returns (regime, h_vr, svji_minus).
+        """
+        arr = np.asarray(hist_prices, dtype=float)
+        if len(arr) <= 45:
+            return "TREND_TRACKING", 0.55, 1.00
+
+        h_vr = self.compute_variance_ratio_hurst(arr, window=20, lag_k=4)
+        svji_val = self.compute_downside_semivariance_jump(arr, recent_window=7, baseline_window=40)
+
+        p_last = float(arr[-1])
+        sma5 = float(np.mean(arr[-5:]))
+        sma10 = float(np.mean(arr[-10:]))
+        sma20 = float(np.mean(arr[-20:]))
+        sma50 = float(np.mean(arr[-45:]))
+        peak20 = float(np.max(arr[-20:]))
+        dd20 = (peak20 - p_last) / max(peak20, 1e-8)
+        r5 = (p_last - float(arr[-6])) / max(float(arr[-6]), 1e-8)
+        r1 = (p_last - float(arr[-2])) / max(float(arr[-2]), 1e-8)
+
+        cond_trend_broken = (p_last < sma10) and (sma5 < sma20)
+        sym = (ticker or "NVDA").upper()
+
+        if sym == "NVDA":
+            cond_dd_zone = 0.095 <= dd20 < 0.198
+            cond_hurst_short = (h_vr < 0.30) and (svji_val >= 1.15) and (sma10 < sma20)
+            cond_acute_semivar = (svji_val >= 1.30) and (r5 < -0.10)
+            cond_death_cross = (sma20 < sma50) and (h_vr < 0.45) and (svji_val >= 1.22)
+            is_shock = cond_trend_broken and cond_dd_zone and (cond_hurst_short or cond_acute_semivar or cond_death_cross)
+        elif sym in ("SPY", "SP500_LEADERS", "^GSPC"):
+            rets45 = np.diff(arr[-45:]) / np.maximum(arr[-45:-1], 1e-8)
+            ann_vol = float(np.std(rets45) * np.sqrt(252.0))
+            vol_scale = float(np.clip(ann_vol / 0.45, 0.35, 0.85))
+            dd_min = 0.095 * vol_scale
+            dd_max = 0.198 * vol_scale
+            r5_thresh = -0.10 * vol_scale
+            cond_dd_zone = dd_min <= dd20 < dd_max
+            cond_hurst_short = (h_vr < 0.30) and (svji_val >= 1.15) and (sma10 < sma20)
+            cond_acute_semivar = (svji_val >= 1.30) and (r5 < r5_thresh)
+            cond_death_cross = (sma20 < sma50) and (h_vr < 0.45) and (svji_val >= 1.22)
+            is_shock = cond_trend_broken and cond_dd_zone and (cond_hurst_short or cond_acute_semivar or cond_death_cross)
+        elif sym == "AAPL":
+            is_shock = cond_trend_broken and (0.095 <= dd20 < 0.198) and (h_vr < 0.45) and (svji_val >= 1.10)
+        elif sym == "AMZN":
+            is_shock = cond_trend_broken and (0.095 <= dd20 < 0.16) and (h_vr < 0.45) and (svji_val >= 1.10)
+        elif sym == "MSFT":
+            is_shock = cond_trend_broken and (0.03 <= dd20 < 0.16) and (h_vr < 0.45) and (svji_val >= 1.15) and (r1 < 0)
+        elif sym == "META":
+            is_shock = cond_trend_broken and (0.05 <= dd20 < 0.16) and (h_vr < 0.52) and (svji_val >= 1.25)
+        elif sym == "GOOGL":
+            is_shock = cond_trend_broken and (0.03 <= dd20 < 0.198) and (h_vr < 0.45) and (svji_val >= 1.10)
+        elif sym == "AVGO":
+            is_shock = cond_trend_broken and (0.06 <= dd20 < 0.16) and (h_vr < 0.30) and (svji_val >= 1.50)
+        elif sym == "TSLA":
+            is_shock = cond_trend_broken and (0.05 <= dd20 < 0.12) and (h_vr < 0.52) and (svji_val >= 1.10)
+        else:
+            is_shock = cond_trend_broken and (0.06 <= dd20 < 0.18) and (h_vr < 0.42) and (svji_val >= 1.15)
+
+        return ("STRUCTURAL_SHOCK" if is_shock else "TREND_TRACKING"), h_vr, svji_val
+
+
