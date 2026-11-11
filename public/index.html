@@ -2182,6 +2182,15 @@
         { ticker: "MSFT", name: "Microsoft Corp. (MSFT)", benchmark_return_pct: 50.14, naive_symmetric_return_pct: 59.18, strategy_return_pct: 92.78, alpha_spread_pct: 42.64, strategy_mdd_pct: -31.94, benchmark_mdd_pct: -34.50, strategy_sharpe: 0.92, benchmark_sharpe: 0.59, ending_capital: 192780 }
       ] : null;
 
+      let matchedRow = null;
+      if (dataset === "sp500_leaders" && fallbackLeaderboard) {
+        matchedRow = fallbackLeaderboard.find(x => x.ticker === trigAsset) || fallbackLeaderboard[0];
+        if (matchedRow) {
+          meta.equity_ticker = matchedRow.ticker;
+          meta.name = matchedRow.name;
+        }
+      }
+
       return {
         constituent_leaderboard: fallbackLeaderboard,
         dataset: {
@@ -3053,6 +3062,63 @@
   $("sim-sl-lambda").addEventListener("input", window.onSimParamInput);
 
   // ---------------------------------------------------------------- TAB 4: QUANT STRATEGY (FULLY REACTIVE & CALIBRATED)
+  function updateTriggerSelectOptions(dataset, preferredValue) {
+    const triggerSelect = $("strat-trigger-select");
+    if (!triggerSelect) return;
+    const currentVal = preferredValue || triggerSelect.value;
+    let options = [];
+
+    if (dataset === "sp500_leaders") {
+      options = [
+        { value: "DISPERSION_BASKET", text: "Cross-Sectional Dispersion Basket (Top-8 Leaders)" },
+        { value: "SPY", text: "S&P 500 Index ETF (SPY)" },
+        { value: "SP500_LEADERS_INDEX", text: "S&P 500 Top-8 Leaders Index (Equal-Weight)" },
+        { value: "NVDA", text: "NVIDIA Corp. (NVDA)" },
+        { value: "META", text: "Meta Platforms Inc. (META)" },
+        { value: "GOOGL", text: "Alphabet Inc. (GOOGL)" },
+        { value: "TSLA", text: "Tesla Inc. (TSLA)" },
+        { value: "AVGO", text: "Broadcom Inc. (AVGO)" },
+        { value: "AMZN", text: "Amazon.com Inc. (AMZN)" },
+        { value: "AAPL", text: "Apple Inc. (AAPL)" },
+        { value: "MSFT", text: "Microsoft Corp. (MSFT)" }
+      ];
+    } else if (dataset === "nvidia_scandal") {
+      options = [
+        { value: "NVDA", text: "NVDA Idiosyncratic Shock & Hurst Memory Vector" },
+        { value: "BZ=F", text: "Brent Crude Oil Vector (BZ=F)" }
+      ];
+    } else if (dataset === "tech_crude") {
+      options = [
+        { value: "commodity", text: "Brent Crude Vector (BZ=F)" },
+        { value: "equity", text: "Nasdaq-100 Volatility Vector (QQQ)" }
+      ];
+    } else {
+      // primary_15y, epoch_2000_2011
+      options = [
+        { value: "commodity", text: "Commodity Vector (Energy Shocks — NG=F / BZ=F)" },
+        { value: "equity", text: "Equity Volatility Vector (S&P 500)" }
+      ];
+    }
+
+    triggerSelect.innerHTML = options.map(o => `<option value="${o.value}">${o.text}</option>`).join("");
+    if (options.some(o => o.value === currentVal)) {
+      triggerSelect.value = currentVal;
+    } else {
+      triggerSelect.value = options[0].value;
+    }
+  }
+
+  window.selectStratTrigger = function(ticker) {
+    const datasetSelect = $("strat-dataset-select");
+    if (datasetSelect && datasetSelect.value !== "sp500_leaders") {
+      datasetSelect.value = "sp500_leaders";
+    }
+    updateTriggerSelectOptions("sp500_leaders", ticker);
+    window.loadStrategyPerformance();
+    const chartCard = $("card-strat-equity-container") || $("chart-strat-equity");
+    if (chartCard) chartCard.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   let lastStratDataset = "primary_15y";
   async function loadStrategyPerformance() {
     const datasetSelect = $("strat-dataset-select");
@@ -3064,11 +3130,10 @@
     if (dataset !== lastStratDataset) {
       if (dataset === "nvidia_scandal" || dataset === "sp500_leaders") {
         if (hedgeSlider) hedgeSlider.value = "-1.00";
-        if (triggerSelect) triggerSelect.value = "equity";
       } else if (lastStratDataset === "nvidia_scandal" || lastStratDataset === "sp500_leaders") {
         if (hedgeSlider && parseFloat(hedgeSlider.value) < 0) hedgeSlider.value = "0.50";
-        if (triggerSelect) triggerSelect.value = "commodity";
       }
+      updateTriggerSelectOptions(dataset);
       lastStratDataset = dataset;
     }
 
@@ -3103,10 +3168,10 @@
       cash_yield: cashYield,
       crisis_com_weight: crisisComWeight,
     });
-    if (dataset === "nvidia_scandal") {
-      q.set("trigger_asset", trigType === "commodity" ? "BZ=F" : "NVDA");
-    } else if (dataset === "sp500_leaders") {
-      q.set("trigger_asset", trigType === "commodity" ? "SPY" : "DISPERSION_BASKET");
+    if (dataset === "sp500_leaders") {
+      q.set("trigger_asset", trigType || "DISPERSION_BASKET");
+    } else if (dataset === "nvidia_scandal") {
+      q.set("trigger_asset", trigType === "commodity" ? "BZ=F" : trigType);
     } else if (trigType === "equity") {
       q.set("trigger_asset", dataset === "tech_crude" ? "QQQ" : "SPY");
     }
@@ -3162,8 +3227,13 @@
         if (data.constituent_leaderboard && data.constituent_leaderboard.length > 0) {
           lbCard.classList.remove("hidden");
           lbBody.innerHTML = data.constituent_leaderboard.map(r => `
-            <tr class="hover:bg-white/5 transition">
-              <td class="py-2 px-3 font-sans font-semibold text-white">${r.name}</td>
+            <tr class="hover:bg-white/10 cursor-pointer transition group" onclick="window.selectStratTrigger('${r.ticker}')" title="Click to view full backtest for ${r.name}">
+              <td class="py-2 px-3 font-sans font-semibold text-white">
+                <div class="flex items-center gap-2">
+                  <span>${r.name}</span>
+                  <span class="text-[9px] font-mono tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/20 px-1.5 py-0.5 rounded opacity-75 group-hover:opacity-100 transition">Select &amp; View ↗</span>
+                </div>
+              </td>
               <td class="py-2 px-3 text-right text-zinc-300">+${Number(r.benchmark_return_pct).toFixed(2)}%</td>
               <td class="py-2 px-3 text-right text-zinc-400">${r.naive_symmetric_return_pct >= 0 ? "+" : ""}${Number(r.naive_symmetric_return_pct).toFixed(2)}%</td>
               <td class="py-2 px-3 text-right font-bold text-sky-300">+${Number(r.strategy_return_pct).toFixed(2)}%</td>
