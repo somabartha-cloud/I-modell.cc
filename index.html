@@ -45,7 +45,7 @@
     };
   </script>
   <style>
-    /* SnowUI / ByeWind Dark Aesthetic Core */
+    /* Institutional Dark Aesthetic Core */
     body {
       font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1, "tnum" 1;
       background-color: #141414;
@@ -100,7 +100,7 @@
       font-weight: 600;
     }
 
-    /* Sliders matching SnowUI dark styling */
+    /* Sliders matching Institutional dark styling */
     input[type=range] {
       -webkit-appearance: none;
       appearance: none;
@@ -266,16 +266,34 @@
     body.light-mode .text-zinc-200 {
       color: #1F2937 !important;
     }
-    body.light-mode .bg-[#141414],
-    body.light-mode .bg-[#161616],
-    body.light-mode .bg-[#181818],
-    body.light-mode .bg-[#1C1C1E] {
+    body.light-mode .bg-\[\#141414\],
+    body.light-mode .bg-\[\#161616\],
+    body.light-mode .bg-\[\#181818\],
+    body.light-mode .bg-\[\#1C1C1E\],
+    body.light-mode .bg-\[\#1E1E22\] {
       background-color: #FFFFFF !important;
-    }
-    body.light-mode .bg-[#242426],
-    body.light-mode .bg-[#242426]/60 {
-      background-color: #F9FAFB !important;
       border-color: #E5E7EB !important;
+    }
+    body.light-mode .bg-\[\#242426\],
+    body.light-mode .bg-\[\#242426\]\/60,
+    body.light-mode .bg-\[\#242426\]\/40,
+    body.light-mode .bg-\[\#242426\]\/80 {
+      background-color: #F8FAFC !important;
+      border-color: #E2E8F0 !important;
+    }
+    body.light-mode select,
+    body.light-mode input[type="number"],
+    body.light-mode input[type="text"] {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    body.light-mode table thead {
+      background-color: #F1F5F9 !important;
+      color: #334155 !important;
+    }
+    body.light-mode table tbody tr {
+      border-color: #E2E8F0 !important;
     }
     body.light-mode .border-white\/5,
     body.light-mode .border-white\/10,
@@ -314,7 +332,7 @@
 </head>
 <body class="h-full bg-snow-bg text-[#E5E5EA] antialiased font-sans flex overflow-x-hidden">
 
-  <!-- ================================================================ LEFT SIDEBAR (SnowUI Aesthetic) -->
+  <!-- ================================================================ LEFT SIDEBAR (Institutional Aesthetic) -->
   <aside id="app-sidebar" class="w-64 min-w-[16rem] h-screen sticky top-0 bg-[#161616] border-r border-white/5 flex flex-col justify-between p-4 z-40 select-none transition-transform duration-200 lg:translate-x-0 -translate-x-full fixed lg:relative">
     
     <div class="space-y-6">
@@ -398,13 +416,10 @@
     </div>
 
     <!-- Sidebar Bottom / Footer -->
-    <div class="pt-4 border-t border-white/5 space-y-2">
+    <div class="pt-4 border-t border-white/5">
       <div class="flex items-center justify-between px-2 text-xs text-zinc-500">
-        <span class="flex items-center gap-1.5 font-medium">
-          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-          <span>Edge Ready</span>
-        </span>
-        <span class="font-mono text-[11px]">I-Engine v2.1</span>
+        <span class="font-medium">Macroeconomic Geometry</span>
+        <span class="font-mono text-[11px]">v2.1</span>
       </div>
     </div>
   </aside>
@@ -429,38 +444,20 @@
         </div>
       </div>
 
-      <!-- Right: Search, Light Mode Toggle & Macro Status -->
-      <div class="flex items-center gap-3">
-        
-        <!-- Search Input -->
-        <div class="relative hidden sm:block">
-          <svg class="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="Search parameters..." class="rounded-lg bg-white/5 border border-white/5 pl-8 pr-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-500 w-44 focus:w-56 focus:border-white/20 transition-all focus:bg-white/10" />
-        </div>
-
-        <!-- Light / Dark Mode Toggle Button -->
-        <button id="theme-toggle-btn" onclick="window.toggleTheme()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition flex items-center gap-1.5 text-xs font-medium" title="Toggle Light / Dark Mode">
-          <svg id="theme-toggle-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
+      <!-- Right: Model Guide & Light Mode Toggle -->
+      <div class="flex items-center gap-2.5">
         <!-- Model Architecture Guide Shortcut -->
-        <button onclick="window.toggleAlgoGuide()" class="hidden md:flex px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition" title="Toggle Model Architecture Guide">
+        <button onclick="window.toggleAlgoGuide()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition" title="Toggle Model Architecture Guide">
           <span>Model Guide</span>
         </button>
 
-        <!-- Pulsing Regime Badge & Indicators -->
-        <div id="hdr-regime-badge" class="regime-green flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-wide">
-          <span id="hdr-regime-dot" class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="hdr-regime-text" class="uppercase">TREND</span>
-        </div>
-
-        <!-- Telemetry Indicators -->
-        <div class="hidden xl:flex items-center gap-2 text-xs font-mono text-zinc-500 pl-1">
-          <span>H: <b id="hdr-hurst-val" class="text-zinc-300 font-normal">0.84</b></span>
-          <span>VJI: <b id="hdr-vji-val" class="text-zinc-300 font-normal">1.02x</b></span>
-        </div>
+        <!-- Light / Dark Mode Toggle Button -->
+        <button id="theme-toggle-btn" onclick="window.toggleTheme()" class="px-2.5 py-1.5 rounded-lg text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-1.5 text-xs font-medium cursor-pointer" title="Switch between Dark and Light Mode">
+          <svg id="theme-toggle-icon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span id="theme-toggle-label">Light Mode</span>
+        </button>
       </div>
     </header>
 
@@ -618,7 +615,7 @@
         </section>
 
 
-        <!-- ============================================================ TAB 1: DEFAULT BENTO DASHBOARD (ByeWind / SnowUI Style) -->
+        <!-- ============================================================ TAB 1: DEFAULT BENTO DASHBOARD (Institutional Style) -->
         <div id="view-forecast" class="space-y-6">
 
           <!-- Header: Macroeconomic Title & Simulation Parameters Quick Pill -->
@@ -871,7 +868,7 @@
                   <p class="text-xs text-zinc-400 font-medium">Energy Spot Price (Ice-Blue) vs. Rolling Hurst H (White Dot)</p>
                 </div>
                 <div class="flex items-center gap-3 text-xs font-medium text-zinc-400">
-                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Live Price</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Spot Price</span>
                   <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Hurst (H)</span>
                 </div>
               </div>
@@ -1107,7 +1104,7 @@
             </div>
           </div>
 
-          <!-- Strategy Metric Cards Row (Two-Tone SnowUI Style) -->
+          <!-- Strategy Metric Cards Row (Two-Tone Institutional Style) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Card 1: Light Highlight Card -->
             <div class="snow-card-highlight p-5 flex flex-col justify-between">
@@ -1324,7 +1321,7 @@
 
               <!-- Action Controls -->
               <div class="flex flex-wrap items-center gap-2.5">
-                <button onclick="window.syncFromForecast()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 text-xs font-semibold transition" title="Sync live market parameters from Tab 1">
+                <button onclick="window.syncFromForecast()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 text-xs font-semibold transition" title="Sync market parameters from Tab 1">
                   <span>⚡ Sync I-Engine State</span>
                 </button>
                 <button onclick="window.toggleGeoGebraEngine()" id="btn-ggb-engine-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/10 text-xs font-semibold transition" title="Toggle between GGBApplet API and Cloud Iframe">
@@ -1371,7 +1368,7 @@
             </div>
           </div>
 
-          <!-- Dynamic Parameter Cards (SnowUI Two-Tone Cadence) -->
+          <!-- Dynamic Parameter Cards (Institutional Two-Tone Cadence) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Card 1: Light Highlight Card (Output Y*) -->
             <div class="snow-card-highlight p-5 flex flex-col justify-between">
@@ -1527,6 +1524,43 @@
 (() => {
   "use strict";
 
+  function syncPlotPalette(isLight) {
+    if (typeof C === "undefined") return;
+    if (isLight) {
+      C.white = "#0F172A";
+      C.whiteSoft = "rgba(15, 23, 42, 0.06)";
+      C.grid = "rgba(15, 23, 42, 0.08)";
+      C.axis = "rgba(15, 23, 42, 0.16)";
+      C.text = "#475569";
+      C.textHi = "#0F172A";
+    } else {
+      C.white = "#FFFFFF";
+      C.whiteSoft = "rgba(255, 255, 255, 0.06)";
+      C.grid = "rgba(255, 255, 255, 0.05)";
+      C.axis = "rgba(255, 255, 255, 0.10)";
+      C.text = "#8E8E93";
+      C.textHi = "#FFFFFF";
+    }
+    if (typeof FONT !== "undefined") {
+      FONT.color = C.text;
+    }
+  }
+
+  function updateThemeButtonUI(isLight) {
+    const icon = document.getElementById("theme-toggle-icon");
+    const label = document.getElementById("theme-toggle-label");
+    if (icon) {
+      if (isLight) {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      }
+    }
+    if (label) {
+      label.textContent = isLight ? "Dark Mode" : "Light Mode";
+    }
+  }
+
   // Theme Switching Controller (Dark / Light Mode)
   window.toggleTheme = function() {
     const isLight = document.body.classList.toggle("light-mode");
@@ -1535,28 +1569,26 @@
       localStorage.setItem("iengine_theme", theme);
     } catch (e) {}
 
-    const icon = document.getElementById("theme-toggle-icon");
-    if (icon) {
-      if (isLight) {
-        // Moon icon when in light mode
-        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-      } else {
-        // Sun icon when in dark mode
-        icon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
-      }
-    }
+    updateThemeButtonUI(isLight);
+    syncPlotPalette(isLight);
 
     // Refresh active charts with updated theme palette
     if (window.Plotly) {
-      if (state.activeTab === "forecast" && state.forecastData) {
-        renderProjectionsBar(state.forecastData);
-        renderForecastWave(state.forecastData);
-      } else if (state.activeTab === "strategy" && state.strategyData) {
-        renderStrategyCharts(state.strategyData);
-      } else if (state.activeTab === "validation" && state.validationData) {
-        renderValidationCharts(state.validationData);
-      } else if (state.activeTab === "simulation") {
-        if (typeof window.runSimulation === "function") window.runSimulation();
+      if (state.forecastData) {
+        try { renderProjectionsBar(state.forecastData); } catch (e) {}
+        try { renderTrajectoryWave(state.forecastData); } catch (e) {}
+        try { renderForecast2D(state.forecastData); } catch (e) {}
+        try { renderForecast3D(state.forecastData); } catch (e) {}
+      }
+      if (state.strategyData) {
+        try { renderStrategyEquityChart(state.strategyData); } catch (e) {}
+        try { renderStrategyDrawdownChart(state.strategyData); } catch (e) {}
+      }
+      if (state.validationData) {
+        try { renderValidationChart(state.validationData); } catch (e) {}
+      }
+      if (state.activeTab === "simulation" && typeof window.runSimulation === "function") {
+        try { window.runSimulation(); } catch (e) {}
       }
     }
   };
@@ -1565,14 +1597,11 @@
   (function initTheme() {
     try {
       const saved = localStorage.getItem("iengine_theme");
-      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-      if (saved === "light" || (!saved && prefersLight)) {
+      if (saved === "light") {
         document.body.classList.add("light-mode");
         window.addEventListener("DOMContentLoaded", () => {
-          const icon = document.getElementById("theme-toggle-icon");
-          if (icon) {
-            icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
-          }
+          updateThemeButtonUI(true);
+          syncPlotPalette(true);
         });
       }
     } catch (e) {}
@@ -1599,7 +1628,7 @@
     }
   };
 
-  // SnowUI / ByeWind Dark Theme Plotly Palette
+  // Institutional Dark Theme Plotly Palette
   const C = {
     iceBlue: "#A8C5DA",
     mint: "#A1E3CB",
@@ -1616,6 +1645,9 @@
   };
   const PLOT_CFG = { responsive: true, displaylogo: false, modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"] };
   const FONT = { family: "Plus Jakarta Sans, Inter, sans-serif", size: 11, color: C.text };
+  if (document.body.classList.contains("light-mode")) {
+    syncPlotPalette(true);
+  }
 
   const $ = (id) => document.getElementById(id);
   const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v)) ? "—" : Number(v).toFixed(d);
@@ -2509,7 +2541,7 @@
     const gdpI = (fc && fc.timeline && fc.timeline.gdp_index_i_engine) ? fc.timeline.gdp_index_i_engine.slice(0, 6) : [100, 98, 97, 98, 99, 100];
     const gdpR = (fc && fc.timeline && fc.timeline.gdp_index_rigid) ? fc.timeline.gdp_index_rigid.slice(0, 6) : [100, 95, 92, 90, 89, 90];
 
-    // Scale curves to 0-30M index space matching the reference ByeWind wave aesthetic
+    // Scale curves to 0-30M index space matching the reference wave aesthetic
     const avgI = gdpI.reduce((a, b) => a + b, 0) / gdpI.length;
     const current = gdpI.map((v, i) => Number((16.0 + (v - avgI) * 1.8 + Math.sin(i * 0.8) * 3.5).toFixed(1)));
     const previous = gdpR.map((v, i) => Number((14.0 + (v - avgI) * 1.5 + Math.cos(i * 0.8) * 3.0).toFixed(1)));
@@ -3056,7 +3088,7 @@
 
       if ($("strat-epoch-desc")) $("strat-epoch-desc").textContent = data.dataset.epoch_description;
 
-      // Render Charts with live reactivity and autorange
+      // Render Charts with dynamic reactivity and autorange
       renderStrategyEquityChart(data);
       renderStrategyDrawdownChart(data);
 

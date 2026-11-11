@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hilbert-Gröbner Lab · SnowUI Dark Bento Math Platform</title>
+  <title>Hilbert-Gröbner Lab · Algebraic Geometry & Hilbert Space Platform</title>
 
   <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -80,7 +80,7 @@
       border-color: #383838;
     }
 
-    /* High-contrast SnowUI Light Bento Metric Card */
+    /* High-contrast Light Bento Metric Card */
     .bento-light-card {
       background-color: #eaf4fe;
       color: #111827;
@@ -189,18 +189,32 @@
     body.light-mode .text-white {
       color: #0F172A !important;
     }
+    body.light-mode .snow-nav-item {
+      color: #475569 !important;
+    }
+    body.light-mode .snow-nav-item:hover,
+    body.light-mode .snow-nav-item.active {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+    }
     body.light-mode .snow-input,
     body.light-mode .bg-\[\#202020\],
-    body.light-mode .bg-\[\#181818\] {
+    body.light-mode .bg-\[\#181818\],
+    body.light-mode .bg-\[\#1c1c1c\],
+    body.light-mode .bg-\[\#252525\] {
       background-color: #F1F5F9 !important;
       border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    body.light-mode select option {
+      background-color: #FFFFFF !important;
       color: #0F172A !important;
     }
   </style>
 </head>
 <body class="h-full flex overflow-hidden bg-[#141414] text-[#f3f4f6]">
 
-  <!-- ================================================================ 1. LEFT SIDEBAR (BYEWIND STYLE) -->
+  <!-- ================================================================ 1. LEFT SIDEBAR  -->
   <aside id="left-sidebar" class="w-64 h-full bg-[#181818] border-r border-[#242424] flex flex-col justify-between shrink-0 p-4 select-none transition-all duration-200">
     
     <div class="space-y-6 overflow-y-auto">
@@ -253,34 +267,16 @@
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v6a2 2 0 0 0 2 2h4"/><path d="M17 13V7a2 2 0 0 0-2-2h-4"/></svg>
           <span>Algebraic Bridge</span>
         </button>
-      </div>
 
-      <!-- Category: Pages -->
-      <div class="space-y-1">
-        <div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-snow-textSubtle mb-1.5">
-          Pages
-        </div>
-        <button onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>Polynomial Rings</span>
-        </button>
-        <button onclick="loadPresetFromSidebar('circle_hyperbola_2d')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
-          <span>Overview</span>
-        </button>
-        <button onclick="loadPresetFromSidebar('macro_islm_4d')" class="snow-nav-item w-full text-left text-xs py-1.5">
-          <svg class="h-3.5 w-3.5 text-snow-textSubtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
-          <span>Projects</span>
-        </button>
-        <a href="/" target="_blank" class="snow-nav-item w-full text-left text-xs py-1.5 text-white">
-          <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>Macro I-Engine</span>
+        <a href="/" class="snow-nav-item w-full text-left text-emerald-400 hover:text-white mt-2">
+          <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Macro I-Engine ↗</span>
         </a>
       </div>
 
     </div>
 
-    <!-- Sidebar Bottom: SnowUI Logo -->
+    <!-- Sidebar Bottom: Logo -->
     <div class="pt-4 border-t border-[#242424] space-y-2">
       <div class="flex items-center gap-2 px-2 text-xs font-bold text-snow-textMuted">
         <svg class="h-4 w-4 text-snow-blueAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
@@ -311,16 +307,8 @@
         <span id="breadcrumb-current" class="text-white font-bold">Default</span>
       </div>
 
-      <!-- Right: Search, Tools & Right Rail Toggle -->
-      <div class="flex items-center gap-3">
-        
-        <!-- Search Pill (I-Engine Style: "Search ⌘K") -->
-        <div class="hidden sm:flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-3 py-1.5 text-xs text-snow-textMuted w-44">
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" placeholder="Search..." class="bg-transparent text-white outline-none w-full text-xs placeholder:text-snow-textSubtle" />
-          <span class="text-[10px] text-snow-textSubtle font-mono border border-[#333] rounded px-1">⌘K</span>
-        </div>
-
+      <!-- Right: Preset Selector & Theme Tools -->
+      <div class="flex items-center gap-2.5">
         <!-- Preset Selector Dropdown -->
         <div class="flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2.5 py-1.5 text-xs">
           <span class="text-snow-textMuted font-medium">Preset:</span>
@@ -336,8 +324,9 @@
         </div>
 
         <!-- Tools: Theme, Recompute, I-Engine -->
-        <button id="ml-theme-toggle" onclick="window.toggleTheme()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Toggle Light / Dark Mode">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <button id="ml-theme-toggle" onclick="window.toggleTheme()" class="h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] flex items-center gap-1.5 text-xs font-medium text-snow-textMuted hover:text-white transition-colors cursor-pointer" title="Toggle Light / Dark Mode">
+          <svg id="ml-theme-icon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="ml-theme-label">Light Mode</span>
         </button>
 
         <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recompute">
@@ -359,7 +348,7 @@
     <!-- Scrollable Main Content -->
     <main class="flex-1 overflow-y-auto p-6 space-y-6">
 
-      <!-- ============================================================ WORKSTATION: DEFAULT (BYEWIND BENTO) -->
+      <!-- ============================================================ WORKSTATION: DEFAULT  -->
       <div id="pane-autograph" class="workstation-pane space-y-6">
         
         <!-- Page Title inside dashboard: Autograph Workspace -->
@@ -652,7 +641,7 @@
             From Foundational Principles to Hilbert Spaces, Gröbner Bases &amp; Quant Finance
           </h2>
           <p class="text-xs text-snow-textMuted font-medium max-w-4xl leading-relaxed">
-            A comprehensive, rigorous curriculum bridging pure algebra, infinite-dimensional functional analysis, and stochastic calculus. Each module integrates theoretical definitions, crisp mathematical formulations, curated free textbooks from MIT, Harvard, and Springer, and live interactive simulators.
+            A comprehensive, rigorous curriculum bridging pure algebra, infinite-dimensional functional analysis, and stochastic calculus. Each module integrates theoretical definitions, crisp mathematical formulations, curated free textbooks from MIT, Harvard, and Springer, and interactive simulators.
           </p>
 
           <!-- Interactive Track Filter Tabs & Search -->
@@ -703,7 +692,7 @@
                 </div>
               </div>
               <button onclick="loadPresetFromSidebar('cubic_roots_1d')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Solve 1D Cubic Roots Live &rarr;
+                Solve 1D Cubic Roots &rarr;
               </button>
             </div>
 
@@ -1056,7 +1045,7 @@
                 </div>
               </div>
               <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Solve Harmonic Potentials Live &rarr;
+                Solve Harmonic Potentials &rarr;
               </button>
             </div>
 
@@ -1186,7 +1175,7 @@
                 </div>
               </div>
               <button onclick="goToModuleAction('hilbert')" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
-                Explore L² Complete Space Live &rarr;
+                Explore L² Complete Space &rarr;
               </button>
             </div>
 
@@ -1238,7 +1227,7 @@
                 </div>
               </div>
               <button onclick="goToModuleAction('spectral')" class="w-full rounded-xl bg-white text-black font-extrabold text-xs py-2.5 transition-all text-center shadow-md">
-                Test Heisenberg Uncertainty Live &rarr;
+                Test Heisenberg Uncertainty &rarr;
               </button>
             </div>
 
@@ -1644,7 +1633,7 @@
               <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
                 <div>
                   <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Spatial &amp; Momentum Space Distributions</h3>
-                  <div class="text-sm font-extrabold text-white mt-0.5">Live Wavepacket Evolution &amp; Heisenberg Gauge</div>
+                  <div class="text-sm font-extrabold text-white mt-0.5">Wavepacket Evolution &amp; Heisenberg Gauge</div>
                 </div>
                 <div class="flex items-center gap-2">
                   <button id="wave-play-btn" onclick="toggleWaveAnimation()" class="rounded-lg bg-white text-black hover:bg-slate-200 font-bold px-3 py-1.5 text-xs flex items-center gap-1.5 shadow-sm">
@@ -1771,11 +1760,62 @@
     const WORKSTATION_NAMES = {
       'autograph': 'Default',
       'academy': 'Gröbner Academy',
-      'grobner': 'Projects / Gröbner 3D',
-      'hilbert': 'Online Courses / L² Hilbert',
+      'grobner': 'Gröbner 3D Varieties',
+      'hilbert': 'Hilbert Space L²',
       'spectral': 'Quantum Spectra',
       'bridge': 'Algebraic Bridge'
     };
+
+    function updateMlThemeUI(isLight) {
+      const icon = document.getElementById("ml-theme-icon");
+      const label = document.getElementById("ml-theme-label");
+      if (icon) {
+        if (isLight) {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        } else {
+          icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+        }
+      }
+      if (label) {
+        label.textContent = isLight ? "Dark Mode" : "Light Mode";
+      }
+    }
+
+    window.toggleTheme = function() {
+      const isLight = document.body.classList.toggle("light-mode");
+      try {
+        localStorage.setItem("iengine_theme", isLight ? "light" : "dark");
+      } catch (e) {}
+      updateMlThemeUI(isLight);
+
+      const bgPlot = isLight ? "#F8FAFC" : "#181818";
+      const gridCol = isLight ? "#E2E8F0" : "#262626";
+      const textCol = isLight ? "#334155" : "#8a8a8a";
+      ["plot-autograph-main", "plot-mini-location", "plot-approx-curve", "plot-wave-x", "plot-wave-p", "plot-gram-schmidt", "plot-eigenfunctions"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.data && window.Plotly) {
+          try {
+            Plotly.relayout(el, {
+              plot_bgcolor: bgPlot,
+              "xaxis.color": textCol,
+              "xaxis.gridcolor": gridCol,
+              "yaxis.color": textCol,
+              "yaxis.gridcolor": gridCol
+            });
+          } catch (e) {}
+        }
+      });
+    };
+
+    (function initMlTheme() {
+      try {
+        const saved = localStorage.getItem("iengine_theme");
+        if (saved === "light") {
+          document.body.classList.add("light-mode");
+          window.addEventListener("DOMContentLoaded", () => updateMlThemeUI(true));
+        }
+      } catch (e) {}
+    })();
 
     
     // ================================================================ CLIENT-SIDE ANALYTICAL EDGE SIMULATION ENGINE
@@ -2447,7 +2487,7 @@
     }
 
     function addActivity(text, detail) {
-      // Notification sidebar removed per design preference
+      // Activity hook
     }
 
     function switchWorkstation(tabName) {
