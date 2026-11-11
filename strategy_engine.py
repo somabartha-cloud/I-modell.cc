@@ -241,6 +241,7 @@ class StrategyEngine:
         com_col = cfg.commodity_ticker
         is_idiosyncratic_equity = cfg.id in ("nvidia_scandal", "sp500_leaders")
         constituent_leaderboard: Optional[List[Dict[str, Any]]] = None
+        sub_windows_data: Optional[List[Dict[str, Any]]] = None
 
         if cfg.id == "sp500_leaders":
             from sp500_leaders_quant import SP500_LEADER_TICKERS, LEADER_NAMES, SP500LeadersQuantEngine
@@ -250,6 +251,7 @@ class StrategyEngine:
                 df=df, initial_capital=initial_capital, crisis_com_weight=eff_stance_sp
             )
             constituent_leaderboard = sp_report["constituent_leaderboard"]
+            sub_windows_data = sp_report["dispersion_basket"].get("sub_windows")
             req_sym = (trigger_asset or "").upper()
             if req_sym in ["SPY"] + SP500_LEADER_TICKERS:
                 eq_col = req_sym
@@ -465,6 +467,7 @@ class StrategyEngine:
             "dataset": ds_dict,
             "trigger_asset": trig_col,
             "constituent_leaderboard": constituent_leaderboard,
+            "sub_windows": sub_windows_data,
             "horizon": {
                 "start": eval_dates[0].strftime("%Y-%m-%d"),
                 "end": eval_dates[-1].strftime("%Y-%m-%d"),
