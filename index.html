@@ -534,10 +534,10 @@
                 </div>
                 <h3 class="text-xs font-bold text-white">3D Gröbner Equilibrium Variety</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
-                  Elimination ideal solved in $\mathbb{Q}[r, Y, E, G]$ under lex ordering $\mathrm{lex}(r > Y > E > G)$.
+                  Elimination ideal solved in \(\mathbb{Q}[r, Y, E, G]\) under lex ordering \(\operatorname{lex}(r \succ Y \succ E \succ G)\).
                 </p>
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
-                  $$Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1 - c) + a \cdot k}$$
+                  \[ Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1 - c) + a \cdot k} \]
                 </div>
               </div>
 
@@ -568,7 +568,7 @@
                   Continuous Morlet wavelet decomposes jumps; Maximum Entropy Principle models adaptive substitution.
                 </p>
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
-                  $$b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)}$$
+                  \[ b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)} \]
                 </div>
               </div>
 
@@ -576,7 +576,7 @@
               <div class="rounded-lg bg-emerald-950/30 p-3 border border-emerald-500/20 text-xs space-y-1.5 mt-2">
                 <div class="font-bold text-emerald-300 text-[11px]">💡 Really Simple Breakdown</div>
                 <p class="text-[11px] text-emerald-200/90 leading-relaxed">
-                  <b>How it works:</b> Entropy ($\lambda$) acts as the economy's <i>shock absorber</i>. When energy doubles, firms adapt and substitute fuels, dampening the GDP crash.
+                  <b>How it works:</b> Entropy (\(\lambda\)) acts as the economy's <i>shock absorber</i>. When energy doubles, firms adapt and substitute fuels, dampening the GDP crash.
                 </p>
                 <p class="text-[11px] text-emerald-200/90 leading-relaxed">
                   <b>Why it is needed:</b> Rigid models assume no adaptation and predict false catastrophic depressions. MaxEnt captures real-world recovery.
@@ -596,10 +596,10 @@
                 </div>
                 <h3 class="text-xs font-bold text-white">Hurst Exponent &amp; Volatility Jump</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
-                  Detects structural breaks. $H \ge 0.50$ implies persistent memory (peace); $H < 0.50$ triggers defensive hedge.
+                  Detects structural breaks. \(H \ge 0.50\) implies persistent memory (peace); \(H < 0.50\) triggers defensive hedge.
                 </p>
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
-                  $$\mathbb{E}\left[\frac{R(n)}{S(n)}\right] \propto c \cdot n^H \quad \Big| \quad \text{VJI} = \frac{\sigma_{14}}{\sigma_{60}}$$
+                  \[ \mathbb{E}\left[\frac{R(n)}{S(n)}\right] = C \cdot n^H \quad \Big| \quad \text{VJI} = \frac{\sigma_{14}}{\sigma_{60}} \]
                 </div>
               </div>
 
@@ -630,7 +630,7 @@
                   100% SPY during Peace vs 50% Energy + 50% T-Bills during Shock Regimes.
                 </p>
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
-                  $$\mathbf{w}_t = \mathbf{1}_{\{\text{Trend}\}} \begin{bmatrix} 1 \\ 0 \\ 0 \end{bmatrix} + \mathbf{1}_{\{\text{Shock}\}} \begin{bmatrix} 0 \\ 0.50 \\ 0.50 \end{bmatrix}$$
+                  \[ \mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix} \]
                 </div>
               </div>
 
@@ -638,10 +638,10 @@
               <div class="rounded-lg bg-rose-950/30 p-3 border border-rose-500/20 text-xs space-y-1.5 mt-2">
                 <div class="font-bold text-rose-300 text-[11px]">💡 Really Simple Breakdown</div>
                 <p class="text-[11px] text-rose-200/90 leading-relaxed">
-                  <b>How it works:</b> Autopilot investing: 100% Equities when smooth ($H \ge 0.50$), rotating to 50% Energy + 50% T-Bills upon supply shock.
+                  <b>How it works:</b> Autopilot investing: 100% Equities when smooth (\(H \ge 0.50\)), rotating to 50% Energy + 50% T-Bills upon supply shock.
                 </p>
                 <p class="text-[11px] text-rose-200/90 leading-relaxed">
-                  <b>Why it is needed:</b> Prevents devastating drawdowns (like -55% in 2008) while earning positive safe yield. Delivers <b>+\$179,881 excess alpha</b>.
+                  <b>Why it is needed:</b> Prevents devastating drawdowns (like -55% in 2008) while earning positive safe yield. Delivers <b>+$179,881 excess alpha</b>.
                 </p>
               </div>
               <button onclick="window.navigatePillar('quant')" class="w-full mt-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs py-2 transition flex items-center justify-center gap-1.5 border border-rose-500/30">
@@ -917,7 +917,7 @@
               <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
                 <div>
                   <h2 class="text-sm font-semibold tracking-tight text-white">3D Gröbner Equilibrium Surface</h2>
-                  <p class="text-xs text-zinc-400 font-medium">Equilibrium variety $V(I) \subset \mathbb{R}^3 (E, G, Y)$ with forward trajectory</p>
+                  <p class="text-xs text-zinc-400 font-medium">Equilibrium variety \(\mathcal{V}(I) \subset \mathbb{R}^3 (E, G, Y)\) with forward trajectory</p>
                 </div>
                 <div>
                   <button onclick="window.setTab('geogebra')" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold transition">
@@ -1083,7 +1083,7 @@
               <div class="snow-card p-6">
                 <div class="flex items-center justify-between mb-3">
                   <h2 class="text-sm font-bold text-white">Impulse Wavelet &amp; Macro Reaction</h2>
-                  <span class="text-xs text-zinc-500">Hilbert-space L² envelope</span>
+                  <span class="text-xs text-zinc-500">Hilbert-space \(L^2\) envelope</span>
                 </div>
                 <div id="sim-chart-2d" class="h-[380px] w-full"></div>
               </div>
@@ -1096,7 +1096,7 @@
                       <svg class="h-3.5 w-3.5 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
                       <span>Analyze in GeoGebra CAS ↗</span>
                     </button>
-                    <span class="text-xs text-zinc-500">Manifold V(I) ⊂ ℝ³</span>
+                    <span class="text-xs text-zinc-500">Manifold \(\mathcal{V}(I) \subset \mathbb{R}^3\)</span>
                   </div>
                 </div>
                 <div id="sim-chart-3d" class="h-[440px] w-full"></div>
@@ -1121,10 +1121,10 @@
                   <span>⚙️ Dual-Stance Autopilot</span>
                 </h3>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Peace Regime ($H \ge 0.50$):</b> When markets exhibit smooth momentum, allocates <b>100% into Equities (SPY)</b> for compounding.
+                  <b>Peace Regime (\(H \ge 0.50\)):</b> When markets exhibit smooth momentum, allocates <b>100% into Equities (SPY)</b> for compounding.
                 </p>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Shock Regime ($H < 0.50$ or Vol Spike):</b> Rotates immediately to <b>50% Energy Commodities + 50% T-Bills Cash</b>.
+                  <b>Shock Regime (\(H < 0.50\) or Vol Spike):</b> Rotates immediately to <b>50% Energy Commodities + 50% T-Bills Cash</b>.
                 </p>
               </div>
               <div class="space-y-2 bg-white/5 rounded-xl p-4 border border-white/5">
@@ -1135,7 +1135,7 @@
                   <b>Drawdown Elimination:</b> Dodging deep -50% market crashes prevents compounded wealth destruction.
                 </p>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Zero Lag:</b> Hurst memory detects regime breakdown instantly—generating <b>+\$179,881 (+179.88%) excess profit</b>.
+                  <b>Zero Lag:</b> Hurst memory detects regime breakdown instantly—generating <b>+$179,881 (+179.88%) excess profit</b>.
                 </p>
               </div>
             </div>
@@ -1458,7 +1458,7 @@
             <!-- Card 1: Light Highlight Card (Output Y*) -->
             <div class="snow-card-highlight p-5 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Equilibrium Output Y*(E, G)</div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Equilibrium Output \(Y^*(E, G)\)</div>
                 <div class="flex items-baseline justify-between mt-2">
                   <span id="ggb-kpi-y" class="text-3xl font-extrabold tracking-tight text-slate-950">99.4 pts</span>
                 </div>
@@ -1487,7 +1487,7 @@
                 <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Marginal Energy Drag (∂Y/∂E)</div>
                 <div class="flex items-baseline justify-between mt-2">
                   <span id="ggb-kpi-drag" class="text-3xl font-extrabold tracking-tight text-white">-1.846 pts</span>
-                  <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-rose-400">-b_eff / 0.65</span>
+                  <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-rose-400">\(-b_{\text{eff}} / 0.65\)</span>
                 </div>
               </div>
               <div class="mt-4 text-xs text-zinc-500 font-medium">Adaptive substitution dampened</div>
@@ -3077,9 +3077,9 @@
       const cleanG = g.replace(/·/g, " \\cdot ");
       return `<div class="p-2.5 rounded-lg ${isElim ? 'bg-emerald-500/10 border border-emerald-500/20' : 'bg-white/5 border border-white/5'}">
         <div class="flex items-center justify-between text-[11px] mb-1">
-          <span class="font-bold ${isElim ? 'text-emerald-400' : 'text-zinc-400'}">Generator $g_{${i+1}}$${isElim ? ' (Elimination Ideal Generator)' : ''}:</span>
+          <span class="font-bold ${isElim ? 'text-emerald-400' : 'text-zinc-400'}">Generator \(g_{${i+1}}\)${isElim ? ' (Elimination Ideal Generator)' : ''}:</span>
         </div>
-        <div class="font-mono text-xs ${isElim ? 'text-emerald-300 font-semibold' : 'text-zinc-200'}">$${cleanG}$</div>
+        <div class="font-mono text-xs ${isElim ? 'text-emerald-300 font-semibold' : 'text-zinc-200'}">\(${cleanG}\)</div>
       </div>`;
     }).join("");
     $("sim-gb-list").innerHTML = `
@@ -3406,6 +3406,7 @@
             <p class="text-[11px] text-zinc-400 font-medium leading-relaxed">${p.details}</p>
           </div>
         `).join("");
+        window.renderMathSafely($("strat-pillars-container"));
       }
 
       // Actionable recommendations
@@ -3416,6 +3417,7 @@
             <div class="text-xs text-zinc-300 font-medium leading-normal">${r.action}</div>
           </div>
         `).join("");
+        window.renderMathSafely($("strat-recommendations-container"));
       }
 
     } catch (err) {

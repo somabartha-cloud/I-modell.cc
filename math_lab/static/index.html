@@ -784,7 +784,7 @@
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
                   <div class="font-bold text-white text-xs">Variable Elimination via Buchberger&rsquo;s Algorithm:</div>
                   <p>
-                    We eliminate the intermediary, endogenously fluctuating interest rate \(r\) using a Lexicographical monomial ordering: \(	ext{lex}(r > Y > E > G)\).
+                    We eliminate the intermediary, endogenously fluctuating interest rate \(r\) using a Lexicographical monomial ordering: \(\text{lex}(r > Y > E > G)\).
                     The Elimination Theorem guarantees that the elimination ideal \(I_1 = \langle f_1, f_2 
 angle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
                   </p>
@@ -801,7 +801,7 @@ angle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
                 </div>
 
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(Y^*(E, G) = rac{a \cdot M + h \cdot G - h \cdot b \cdot E}{h(1 - c) + a \cdot k} \quad (h \equiv d)\)
+                  \(Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b \cdot E}{h(1 - c) + a \cdot k} \quad (h \equiv d)\)
                 </div>
                 <p class="text-[11px] text-snow-textSubtle leading-relaxed">
                   This 3D algebraic variety defines the exact geometric equilibrium of the economy as an explicit function of structural energy shocks and fiscal policy.
@@ -883,14 +883,12 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                 </div>
 
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(b_{	ext{eff}}(t) = rac{b_{	ext{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, rac{E(t)}{E_0}
-ight)
-ight)}\)
+                  \(b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)}\)
                 </div>
                 <div class="text-[11px] text-snow-textSubtle leading-relaxed space-y-1">
-                  <div>\(rac{E(t)}{E_0}\): Relative magnitude of the energy price shock.</div>
+                  <div>\(\frac{E(t)}{E_0}\): Relative magnitude of the energy price shock.</div>
                   <div>\(\lambda\): Structural adaptation / economic elasticity coefficient.</div>
-                  <div><strong class="text-white">Mechanics:</strong> As prices surge (\(E(t) > E_0\)), the logarithmic denominator expands monotonically, continuously reducing effective sensitivity \(b_{	ext{eff}}(t)\) and shielding the macroeconomy from linear collapse.</div>
+                  <div><strong class="text-white">Mechanics:</strong> As prices surge (\(E(t) > E_0\)), the logarithmic denominator expands monotonically, continuously reducing effective sensitivity \(b_{\text{eff}}(t)\) and shielding the macroeconomy from linear collapse.</div>
                 </div>
               </div>
 
@@ -920,8 +918,7 @@ ight)}\)
                 </div>
 
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbb{E}\left[rac{R(n)}{S(n)}
-ight] = C \cdot n^H\)
+                  \(\mathbb{E}\left[\frac{R(n)}{S(n)}\right] = C \cdot n^H\)
                 </div>
 
                 <!-- Intuitive Analogy 6 -->
@@ -962,8 +959,8 @@ ight] = C \cdot n^H\)
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
                   <div class="font-bold text-white text-xs">Volatility Jump Index (VJI):</div>
                   <p>
-                    Operating as a secondary early-warning circuit breaker is the Volatility Jump Index: \(	ext{VJI} = \sigma_5 / \sigma_{20}\).
-                    If short-term realized volatility spikes beyond historical baseline levels (\(\Delta \sigma > \sigma_{	ext{thresh}}\)), the system overrides the Hurst calculation and immediately triggers the defensive crisis regime.
+                    Operating as a secondary early-warning circuit breaker is the Volatility Jump Index: \(\text{VJI} = \sigma_5 / \sigma_{20}\).
+                    If short-term realized volatility spikes beyond historical baseline levels (\(\Delta \sigma > \sigma_{\text{thresh}}\)), the system overrides the Hurst calculation and immediately triggers the defensive crisis regime.
                   </p>
                 </div>
               </div>
@@ -993,7 +990,7 @@ ight] = C \cdot n^H\)
                 </div>
 
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbf{1}_{	ext{Trend}} = egin{cases} 1 & 	ext{if } H \ge 0.50 \ 0 & 	ext{if } H < 0.50 \end{cases}, \qquad \mathbf{1}_{	ext{Shock}} = egin{cases} 1 & 	ext{if } H < 0.50 \ 0 & 	ext{if } H \ge 0.50 \end{cases}\)
+                  \(\mathbf{1}_{\text{Trend}} = \begin{cases} 1 & \text{if } H \ge 0.50 \\ 0 & \text{if } H < 0.50 \end{cases}, \qquad \mathbf{1}_{\text{Shock}} = \begin{cases} 1 & \text{if } H < 0.50 \\ 0 & \text{if } H \ge 0.50 \end{cases}\)
                 </div>
 
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
@@ -1002,7 +999,7 @@ ight] = C \cdot n^H\)
                 </div>
 
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbf{w}_t = \mathbf{1}_{	ext{Trend}} \cdot egin{bmatrix} 1.0_{	ext{SPY}} \ 0.0_{	ext{XLE}} \ 0.0_{	ext{BIL}} \end{bmatrix} + \mathbf{1}_{	ext{Shock}} \cdot egin{bmatrix} 0.0_{	ext{SPY}} \ 0.5_{	ext{XLE}} \ 0.5_{	ext{BIL}} \end{bmatrix}\)
+                  \(\mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix}\)
                 </div>
 
                 <!-- ASCII Flowchart -->
@@ -1057,9 +1054,7 @@ ight] = C \cdot n^H\)
                       Making the adaptation coefficient dynamic with respect to the speed (first time derivative) of the shock:
                     </p>
                     <div class="text-xs font-mono text-purple-300">
-                      \(\lambda(t) = \lambda_0 \cdot \left(1 + lpha \cdot \left|rac{dE}{dt}
-ight|
-ight)\)
+                      \(\lambda(t) = \lambda_0 \cdot \left(1 + \alpha \cdot \left|\frac{dE}{dt}\right|\right)\)
                     </div>
                   </div>
 
@@ -1070,10 +1065,7 @@ ight)\)
                       Extending logarithmic dampening with an exponential power parameter (\(\gamma > 1\)) to deliver accelerated defensive shielding during severe price spikes:
                     </p>
                     <div class="text-xs font-mono text-purple-300">
-                      \(b_{	ext{eff}}(t) = rac{b_{	ext{base}}}{1 + \lambda \cdot \left(\ln\left(\max\left(1, rac{E(t)}{E_0}
-ight)
-ight)
-ight)^\gamma}\)
+                      \(b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \left(\ln\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)\right)^\gamma}\)
                     </div>
                   </div>
 
@@ -1329,8 +1321,8 @@ ight)^\gamma}\)
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Formation of S-polynomials to cancel leading monomials. Buchberger's criterion: \(G\) is a Gröbner basis iff all S-polynomial remainders vanish. Exact non-linear elimination theory.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \[ S(f_i, f_j) = \frac{\mathrm{lcm}}{\mathrm{LT}_i} f_i - \frac{\mathrm{lcm}}{\mathrm{LT}_j} f_j, \quad \overline{S}^G = 0 \]
+                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ S(f_i, f_j) = \frac{\mathrm{lcm}(\mathrm{LM}(f_i), \mathrm{LM}(f_j))}{\mathrm{LT}(f_i)} f_i - \frac{\mathrm{lcm}(\mathrm{LM}(f_i), \mathrm{LM}(f_j))}{\mathrm{LT}(f_j)} f_j, \quad \overline{S(f_i, f_j)}^G = 0 \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Original Paper:</div>
@@ -1689,7 +1681,7 @@ ight)^\gamma}\)
                 </div>
                 <h4 class="text-base font-extrabold text-white">1. Calculus: The Greeks &amp; Rates of Change</h4>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
-                  Quant finance is about how things change: Greeks are partial derivatives (\(\Delta = \partial V/\partial S, \Gamma = \partial^2 V/\partial S^2, \Theta = \partial V/\partial t\)), risk is Taylor expanded, and expectations are integrals.
+                  Quant finance is about how things change: Greeks are partial derivatives \(\left( \Delta = \frac{\partial V}{\partial S}, \; \Gamma = \frac{\partial^2 V}{\partial S^2}, \; \Theta = \frac{\partial V}{\partial t} \right)\), risk is Taylor expanded, and expectations are integrals.
                 </p>
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
                   \(\Delta V \approx \Delta \cdot \Delta S + \frac{1}{2}\Gamma \cdot (\Delta S)^2 + \Theta \cdot \Delta t\)
@@ -1806,7 +1798,7 @@ ight)^\gamma}\)
                   Where algebra meets stochastic finance: No-arbitrage pricing, Black-Scholes PDE, and I-Engine's Gröbner elimination: eliminating rate shocks \(r\) from the IS-LM equilibrium and hedging regimes.
                 </p>
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(Y^*(E, G) = \frac{aM + hG - hb_{\text{eff}}E}{h(1-c) + ak}, \quad \text{IS-LM Gröbner Elimination}\)
+                  \(Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1-c) + a \cdot k}, \quad \text{IS-LM Gröbner Elimination}\)
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
@@ -3826,9 +3818,24 @@ ight)^\gamma}\)
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
-      if (window.renderMathInElement) {
-        renderMathInElement(document.body, { delimiters: [{ left: "\\(", right: "\\)", display: false }, { left: "\\[", right: "\\]", display: true }] });
-      }
+      window.renderMathSafely = function(target) {
+        if (window.renderMathInElement) {
+          try {
+            renderMathInElement(target || document.body, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "\\[", right: "\\]", display: true },
+                { left: "\\(", right: "\\)", display: false }
+              ],
+              ignoredClasses: ["katex-ignore"],
+              errorCallback: (msg, err) => console.warn("KaTeX Math Lab error:", err)
+            });
+          } catch (err) {
+            console.warn("KaTeX render error:", err);
+          }
+        }
+      };
+      window.renderMathSafely();
       onVarsInputChanged();
       await onAutoPresetChanged();
       await runBuchbergerNow();

@@ -423,7 +423,7 @@ class NvidiaScandalQuantEngine:
             "pillar_3_hurst_memory": {
                 "pre_shock_hurst": 0.665,
                 "post_shock_hurst": 0.171,
-                "regime_diagnosis": "Variance-Ratio Hurst H_VR collapsed from 0.665 (secular persistence) to 0.171 (< 0.30 breakdown threshold) alongside Downside Semivariance SVJI- = 1.94x",
+                "regime_diagnosis": "Variance-Ratio Hurst \\(H_{\\text{VR}}\\) collapsed from 0.665 to 0.171 (below the \\(H_{\\text{VR}} < 0.30\\) breakdown threshold) alongside Downside Semivariance \\(\\text{SVJI}^- = 1.94x\\)",
                 "volatility_jump_peak": 1.94,
             },
             "pillar_4_execution": {

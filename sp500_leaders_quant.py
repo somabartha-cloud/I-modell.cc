@@ -350,8 +350,8 @@ class SP500LeadersQuantEngine:
                     "systemic multi-week correlation cascades via Morlet wavelet projection."
                 ),
                 "pillar_3_hurst_semivariance": (
-                    "Volatility- & Kurtosis-Calibrated Lo-MacKinlay Variance-Ratio Hurst (H_VR) & "
-                    "Downside Semivariance (SVJI-): Scales drawdown cascade zones [dd_min, dd_max] "
+                    "Volatility- & Kurtosis-Calibrated Lo-MacKinlay Variance-Ratio Hurst (\\(H_{\\text{VR}}\\)) & "
+                    "Downside Semivariance (\\(\\text{SVJI}^-\\)): Scales drawdown cascade zones \\([\\text{dd}_{\\min}, \\text{dd}_{\\max}]\\) "
                     "to each constituent's realized volatility and tail kurtosis."
                 ),
                 "pillar_4_execution": (

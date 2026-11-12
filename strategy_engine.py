@@ -569,7 +569,7 @@ class StrategyEngine:
                     "summary": "Ignores upside volatility spikes to capture 100% of earnings breakouts.",
                     "details": (
                         f"By replacing symmetric volatility triggers with Downside Semivariance (SVJI-) and structural "
-                        f"trend gating (P < SMA10 and SMA5 < SMA20), the strategy stays 100% long {cfg.equity_ticker} "
+                        f"trend gating (\(P < \text{{SMA}}_{{10}}\) and \(\text{{SMA}}_5 < \text{{SMA}}_{{20}}\)), the strategy stays 100% long {cfg.equity_ticker} "
                         f"for {peace_pct:.1f}% of trading days—never exiting on positive AI earnings gaps."
                     ),
                     "badge": f"Long {peace_pct:.1f}% of Days",
@@ -580,8 +580,8 @@ class StrategyEngine:
                     "summary": "Detects short-horizon serial distribution before crash cascades.",
                     "details": (
                         "Classical Rescaled Range (R/S) Hurst is upward-biased on hyper-growth stocks. Using the "
-                        "Lo-MacKinlay Variance-Ratio Hurst estimator on log-returns (H_VR = 0.5 + ln(VR_4)/(2 ln 4)), "
-                        "the model detects when H_VR collapses below 0.30 alongside SVJI- >= 1.15, rotating into a "
+                        "Lo-MacKinlay Variance-Ratio Hurst estimator on log-returns (\(H_{\text{VR}} = 0.5 + \frac{\ln \text{VR}_4}{2 \ln 4}\)), "
+                        "the model detects when \(H_{\text{VR}}\) collapses below 0.30 alongside \(\text{SVJI}^- \ge 1.15\), rotating into a "
                         "-100% tactical short + 5% T-Bill cash collateral position."
                     ),
                     "badge": "H_VR < 0.30 Short Trigger",
@@ -589,11 +589,11 @@ class StrategyEngine:
                 },
                 {
                     "title": "Pillar 3: Capitulation Auto-Cover (V-Bottom Squeeze Shield)",
-                    "summary": "Automatically covers shorts at DD20 >= 19.8% to capture institutional snapbacks.",
+                    "summary": "Automatically covers shorts at \(\text{DD}_{20} \ge 19.8\%\) to capture institutional snapbacks.",
                     "details": (
                         "Secular bull leaders experience violent V-shaped squeezes once 20-day drawdowns reach ~20% "
                         "(e.g., +8.93% after DeepSeek, +18.72% in Apr 2025, +2.78% in Nov 2026). Limiting short exposure "
-                        "strictly to the active cascade zone (9.5% <= DD20 < 19.8%) locks in short profits and re-enters long at the trough."
+                        "strictly to the active cascade zone (\(9.5\% \le \text{DD}_{20} < 19.8\%\)) locks in short profits and re-enters long at the trough."
                     ),
                     "badge": "Anti-Squeeze Shield",
                     "accent": "indigo",
@@ -613,15 +613,15 @@ class StrategyEngine:
             actionable_recommendations = [
                 {
                     "step": "1. Asymmetric Trend Filter",
-                    "action": f"Maintain 100% {cfg.equity_ticker} long exposure whenever P(t-1) >= SMA10 or SMA5 >= SMA20, ignoring upside earnings volatility.",
+                    "action": f"Maintain 100% {cfg.equity_ticker} long exposure whenever \(P_{{t-1}} \ge \text{{SMA}}_{{10}}\) or \(\text{{SMA}}_5 \ge \text{{SMA}}_{{20}}\), ignoring upside earnings volatility.",
                 },
                 {
                     "step": "2. Variance-Ratio Hurst & Semivariance Gate",
-                    "action": "Deploy -100% tactical short + T-Bill collateral when P < SMA10, 9.5% <= DD20 < 19.8%, and (H_VR < 0.30 with SVJI- >= 1.15) or acute shock (SVJI- >= 1.30 with r_5d < -10%).",
+                    "action": "Deploy -100% tactical short + T-Bill collateral when \(P < \text{SMA}_{10}\), \(9.5\% \le \text{DD}_{20} < 19.8\%\), and (\(H_{\text{VR}} < 0.30\) with \(\text{SVJI}^- \ge 1.15\)) or acute shock (\(\text{SVJI}^- \ge 1.30\) with \(r_{5\text{d}} < -10\%\)).",
                 },
                 {
                     "step": "3. Capitulation Profit-Take (DD20 >= 19.8%)",
-                    "action": "Automatically cover short positions back to 100% long when 20-day drawdown reaches 19.8% to harvest V-bottom institutional mean-reversion rallies.",
+                    "action": "Automatically cover short positions back to 100% long when 20-day drawdown reaches 19.8% (\(\text{DD}_{20} \ge 19.8\%\)) to harvest V-bottom institutional mean-reversion rallies.",
                 },
                 {
                     "step": "4. Dual-Architecture Separation",
@@ -634,7 +634,7 @@ class StrategyEngine:
                     "title": "Pillar 1: Trend-Tracking Expansion (Peace Stance)",
                     "summary": "Full equity exposure during stationary, persistent market regimes.",
                     "details": (
-                        f"When the Hurst Exponent H >= 0.50 and Volatility Jump Index VJI <= 1.75, "
+                        f"When the Hurst Exponent \(H \ge 0.50\) and Volatility Jump Index \(\text{{VJI}} \le 1.75\), "
                         f"the economy moves deterministically along the Groebner equilibrium manifold. "
                         f"The strategy maintained 100% {cfg.equity_ticker} exposure for {peace_pct:.1f}% of trading days, "
                         f"capturing the full equity risk premium and avoiding cash drag."
