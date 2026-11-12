@@ -776,16 +776,28 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] space-y-1">
-                  <div>\(r\): Real Interest Rate &nbsp;|&nbsp; \(Y\): Real GDP / Aggregate Output</div>
-                  <div>\(E\): Energy Price Index &nbsp;|&nbsp; \(G\): Government Expenditure</div>
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs border border-[#282828] grid grid-cols-1 sm:grid-cols-2 gap-2 text-snow-textMuted">
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(r\):</span> <span>Real Interest Rate</span></div>
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(Y\):</span> <span>Real GDP / Aggregate Output</span></div>
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(E\):</span> <span>Energy Price Index</span></div>
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(G\):</span> <span>Government Expenditure</span></div>
                 </div>
 
-                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
+                <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed pt-1">
                   <div class="font-bold text-white text-xs">Algebraic Formulation of the IS-LM Equilibrium:</div>
-                  <p>Goods Market (IS): \(f_1 = Y - (c \cdot Y + I_0 - d \cdot r + G - b \cdot E) = 0\)</p>
-                  <p>Money Market (LM): \(f_2 = M - (k \cdot Y - a \cdot r) = 0\)</p>
-                  <span class="text-[11px] text-snow-textSubtle">(where \(c\) = MPC, \(b\) = energy sensitivity, \(d\) = interest elasticity of investment, \(M\) = money supply, \(k, a\) = liquidity sensitivities).</span>
+                  <div class="rounded-xl bg-[#181818] p-3.5 border border-[#282828] space-y-2.5 overflow-x-auto text-snow-blueAccent">
+                    <div class="space-y-0.5">
+                      <div class="text-[11px] font-semibold text-snow-textMuted">Goods Market (IS):</div>
+                      \[ f_1 = Y - (c \cdot Y + I_0 - d \cdot r + G - b \cdot E) = 0 \]
+                    </div>
+                    <div class="space-y-0.5 pt-1 border-t border-[#252525]">
+                      <div class="text-[11px] font-semibold text-snow-textMuted">Money Market (LM):</div>
+                      \[ f_2 = M - (k \cdot Y - a \cdot r) = 0 \]
+                    </div>
+                  </div>
+                  <p class="text-[11px] text-snow-textSubtle">
+                    (where \(c\) = MPC, \(b\) = energy sensitivity, \(d\) = interest elasticity of investment, \(M\) = money supply, \(k, a\) = liquidity sensitivities).
+                  </p>
                 </div>
 
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
@@ -806,8 +818,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b \cdot E}{h(1 - c) + a \cdot k} \quad (h \equiv d)\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b \cdot E}{h(1 - c) + a \cdot k} \qquad (h \equiv d) \]
                 </div>
                 <p class="text-[11px] text-snow-textSubtle leading-relaxed">
                   This 3D algebraic variety defines the exact geometric equilibrium of the economy as an explicit function of structural energy shocks and fiscal policy.
@@ -845,8 +857,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-sky-400 border border-[#282828] overflow-x-auto">
-                  \(f(t_0) = \int_{-\infty}^{\infty} f(t) \cdot \delta(t - t_0) \, dt\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-sky-400 border border-[#282828] overflow-x-auto">
+                  \[ f(t_0) = \int_{-\infty}^{\infty} f(t) \cdot \delta(t - t_0) \, dt \]
                 </div>
 
                 <!-- Intuitive Analogy 4 -->
@@ -866,8 +878,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-sky-400 border border-[#282828] overflow-x-auto">
-                  \(\psi(t) = \pi^{-1/4} \cdot e^{i \omega_0 t} \cdot e^{-t^2 / 2}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-sky-400 border border-[#282828] overflow-x-auto">
+                  \[ \psi(t) = \pi^{-1/4} \cdot e^{i \omega_0 t} \cdot e^{-t^2 / 2} \]
                 </div>
 
                 <!-- Intuitive Analogy 5 -->
@@ -887,8 +899,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)} \]
                 </div>
                 <div class="text-[11px] text-snow-textSubtle leading-relaxed space-y-1">
                   <div>\(\frac{E(t)}{E_0}\): Relative magnitude of the energy price shock.</div>
@@ -922,8 +934,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbb{E}\left[\frac{R(n)}{S(n)}\right] = C \cdot n^H\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ \mathbb{E}\left[\frac{R(n)}{S(n)}\right] = C \cdot n^H \]
                 </div>
 
                 <!-- Intuitive Analogy 6 -->
@@ -948,12 +960,12 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                     </thead>
                     <tbody class="divide-y divide-[#282828] text-[11px]">
                       <tr class="hover:bg-[#1a1a1a]">
-                        <td class="p-2.5 font-mono text-emerald-400 font-bold">\(H \ge 0.50\)</td>
+                        <td class="p-2.5 text-emerald-400 font-bold">\(H \ge 0.50\)</td>
                         <td class="p-2.5 text-white font-medium">Peace / Persistent Trend</td>
                         <td class="p-2.5 text-snow-textMuted">Positive memory active; smooth trend continuity. Economy stays on stationary 3D Gröbner variety (\(Y^*(E, G)\)).</td>
                       </tr>
                       <tr class="hover:bg-[#1a1a1a]">
-                        <td class="p-2.5 font-mono text-rose-400 font-bold">\(H < 0.50\)</td>
+                        <td class="p-2.5 text-rose-400 font-bold">\(H < 0.50\)</td>
                         <td class="p-2.5 text-rose-300 font-medium">Crisis / Anti-Persistent Shock</td>
                         <td class="p-2.5 text-snow-textMuted">Structural rupture; chaotic, mean-reverting panic. Activates Morlet wavelet decomposition and MaxEnt dampening.</td>
                       </tr>
@@ -961,10 +973,15 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   </table>
                 </div>
 
-                <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
-                  <div class="font-bold text-white text-xs">Volatility Jump Index (VJI):</div>
+                <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed pt-1">
+                  <div class="font-bold text-white text-xs">Volatility Jump Index (\(\text{VJI}\)):</div>
                   <p>
-                    Operating as a secondary early-warning circuit breaker is the Volatility Jump Index: \(\text{VJI} = \sigma_5 / \sigma_{20}\).
+                    Operating as a secondary early-warning circuit breaker is the Volatility Jump Index:
+                  </p>
+                  <div class="rounded-xl bg-[#181818] p-3 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                    \[ \mathrm{VJI} = \frac{\sigma_5}{\sigma_{20}} \]
+                  </div>
+                  <p>
                     If short-term realized volatility spikes beyond historical baseline levels (\(\Delta \sigma > \sigma_{\text{thresh}}\)), the system overrides the Hurst calculation and immediately triggers the defensive crisis regime.
                   </p>
                 </div>
@@ -994,8 +1011,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   <p>Regime state transitions are orchestrated by binary Heaviside indicator functions:</p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbf{1}_{\text{Trend}} = \begin{cases} 1 & \text{if } H \ge 0.50 \\ 0 & \text{if } H < 0.50 \end{cases}, \qquad \mathbf{1}_{\text{Shock}} = \begin{cases} 1 & \text{if } H < 0.50 \\ 0 & \text{if } H \ge 0.50 \end{cases}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \mathbf{1}_{\text{Trend}} = \begin{cases} 1 & \text{if } H \ge 0.50 \\ 0 & \text{if } H < 0.50 \end{cases}, \qquad \mathbf{1}_{\text{Shock}} = \begin{cases} 1 & \text{if } H < 0.50 \\ 0 & \text{if } H \ge 0.50 \end{cases} \]
                 </div>
 
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
@@ -1003,24 +1020,42 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   <p>The portfolio allocation weight vector \(\mathbf{w}_t\) is dynamically computed at each trading boundary:</p>
                 </div>
 
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix} \]
                 </div>
 
-                <!-- ASCII Flowchart -->
-                <div class="rounded-xl bg-[#141414] p-3 border border-[#282828] font-mono text-[11px] text-snow-textMuted overflow-x-auto leading-tight">
-                  <pre class="text-emerald-300">
-                       ┌──────────────────────────────┐
-                       │   Hurst Exponent (H) & VJI   │
-                       └──────────────┬───────────────┘
-                                      │
-                      ┌───────────────┴───────────────┐
-                      ▼                               ▼
-             H ≥ 0.50 (Peace / Trend)         H < 0.50 (Crisis / Shock)
-          ┌───────────────────────────┐   ┌───────────────────────────┐
-          │   100% Equities (SPY)     │   │   50% Energy Sector (XLE) │
-          │   - Gröbner Equilibrium   │   │   50% T-Bills (BIL)       │
-          └───────────────────────────┘   └───────────────────────────┘</pre>
+                <!-- Tactical Regime Allocation Flowchart -->
+                <div class="rounded-xl bg-[#141414] p-4 border border-[#282828] space-y-3">
+                  <div class="text-center">
+                    <div class="inline-block rounded-lg bg-[#1f1f1f] border border-emerald-400/30 px-3.5 py-1.5 text-xs text-white shadow-sm">
+                      <span class="font-bold text-emerald-400">Regime Radar:</span> \(H \text{ (Hurst Exponent)} \;\&\; \mathrm{VJI}\)
+                    </div>
+                  </div>
+                  <div class="flex justify-center text-snow-textSubtle text-xs">
+                    <span>&darr;</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="rounded-xl bg-[#18201a] border border-emerald-500/30 p-3.5 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-emerald-400 font-bold text-sm">\(H \ge 0.50\)</span>
+                        <span class="text-[10px] uppercase font-bold text-emerald-400/90 bg-emerald-500/10 px-2 py-0.5 rounded">Peace / Trend</span>
+                      </div>
+                      <div class="text-white font-bold">100% Equities (\(\text{SPY}\))</div>
+                      <p class="text-[11px] text-emerald-200/70 leading-relaxed">
+                        Compounding on stationary Gröbner equilibrium variety \(Y^*(E, G)\).
+                      </p>
+                    </div>
+                    <div class="rounded-xl bg-[#241818] border border-rose-500/30 p-3.5 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span class="text-rose-400 font-bold text-sm">\(H < 0.50\)</span>
+                        <span class="text-[10px] uppercase font-bold text-rose-400/90 bg-rose-500/10 px-2 py-0.5 rounded">Crisis / Shock</span>
+                      </div>
+                      <div class="text-white font-bold">50% Energy (\(\text{XLE}\)) + 50% T-Bills (\(\text{BIL}\))</div>
+                      <p class="text-[11px] text-rose-200/70 leading-relaxed">
+                        Defensive capital preservation &amp; energy volatility monetization via MaxEnt dampener.
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed pt-1">
@@ -1058,8 +1093,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                     <p class="text-xs text-snow-textMuted leading-relaxed">
                       Making the adaptation coefficient dynamic with respect to the speed (first time derivative) of the shock:
                     </p>
-                    <div class="text-xs font-mono text-purple-300">
-                      \(\lambda(t) = \lambda_0 \cdot \left(1 + \alpha \cdot \left|\frac{dE}{dt}\right|\right)\)
+                    <div class="rounded-xl bg-[#181818] p-3 text-xs border border-[#282828] overflow-x-auto text-purple-300">
+                      \[ \lambda(t) = \lambda_0 \cdot \left(1 + \alpha \cdot \left|\frac{dE}{dt}\right|\right) \]
                     </div>
                   </div>
 
@@ -1069,8 +1104,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                     <p class="text-xs text-snow-textMuted leading-relaxed">
                       Extending logarithmic dampening with an exponential power parameter (\(\gamma > 1\)) to deliver accelerated defensive shielding during severe price spikes:
                     </p>
-                    <div class="text-xs font-mono text-purple-300">
-                      \(b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \left(\ln\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)\right)^\gamma}\)
+                    <div class="rounded-xl bg-[#181818] p-3 text-xs border border-[#282828] overflow-x-auto text-purple-300">
+                      \[ b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \left(\ln\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)\right)^\gamma} \]
                     </div>
                   </div>
 
@@ -1078,8 +1113,11 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                   <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1.5">
                     <div class="font-bold text-white text-xs">3. Heaviside Inertia Threshold (Structural Deadband)</div>
                     <p class="text-xs text-snow-textMuted leading-relaxed">
-                      Embedding a deadband filter reflecting corporate multi-year procurement contracts. Minor short-term price fluctuations are absorbed without systemic impact; dampening activates only once spot energy crosses a defined multiplicity threshold (e.g., \(\frac{E(t)}{E_0} > 1.5\)).
+                      Embedding a deadband filter reflecting corporate multi-year procurement contracts. Minor short-term price fluctuations are absorbed without systemic impact; dampening activates only once spot energy crosses a defined multiplicity threshold (e.g., \(\frac{E(t)}{E_0} > 1.5\)):
                     </p>
+                    <div class="rounded-xl bg-[#181818] p-3 text-xs border border-[#282828] overflow-x-auto text-purple-300">
+                      \[ b_{\text{eff}}(t) = \begin{cases} b_{\text{base}} & \text{if } \frac{E(t)}{E_0} \le 1.5 \\ \frac{b_{\text{base}}}{1 + \lambda \cdot \ln(E(t) / E_0)} & \text{if } \frac{E(t)}{E_0} > 1.5 \end{cases} \]
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1115,8 +1153,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Algebraic foundations: multinomial expressions, canonical factorization, Euclidean division in one variable, Vieta's formulas relating coefficients to roots, and the Factor Theorem \(P(r)=0 \iff (x-r) \mid P(x)\).
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(P(x) = a_n x^n + \dots + a_0 = a_n \prod_{i=1}^n (x - r_i)\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ P(x) = a_n \cdot x^n + \dots + a_0 = a_n \prod_{i=1}^n (x - r_i) \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free Resource:</div>
@@ -1141,8 +1179,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Moving from single equations to simultaneous linear systems. Gaussian elimination, row echelon forms, matrix multiplication, determinants, and the Rank-Nullity theorem.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(A\mathbf{x} = \mathbf{b} \iff \mathrm{rref}([A \mid \mathbf{b}])\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ A \mathbf{x} = \mathbf{b} \iff \mathrm{rref}([A \mid \mathbf{b}]) \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free MIT Course:</div>
@@ -1167,8 +1205,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Axiomatic vector spaces over fields, linear independence \(\sum c_i v_i = 0 \implies c_i = 0\), spanning sets, coordinate representations, and linear transformations \(T: V \to W\).
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(\mathrm{span}\{v_1, \dots, v_k\} = \left\{ \sum_{i=1}^k c_i v_i \mid c_i \in k \right\}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ \operatorname{span}\{v_1, \dots, v_k\} = \left\{ \sum_{i=1}^k c_i \cdot v_i \;\middle|\; c_i \in k \right\} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Textbook Reference:</div>
@@ -1193,8 +1231,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Fields \(k = \mathbb{R}, \mathbb{C}\) where division is defined. Commutative rings with unity, integral domains, and the multivariate polynomial ring \(k[x_1, \dots, x_n]\).
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(f \in k[x_1, \dots, x_n] \implies f = \sum_{\alpha} c_\alpha x_1^{\alpha_1} \cdots x_n^{\alpha_n}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ f \in k[x_1, \dots, x_n] \implies f = \sum_{\alpha} c_\alpha \cdot x_1^{\alpha_1} \cdots x_n^{\alpha_n} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Harvard Course:</div>
@@ -1219,8 +1257,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   An ideal \(I \subset R\) is closed under addition and absorbs multiplication: \(r \cdot i \in I\). Generated by polynomials \(\langle f_1, \dots, f_s \rangle\). The central Ideal Membership Problem: is \(f \in I\)?
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(I = \langle f_1, \dots, f_s \rangle = \left\{ \sum_{i=1}^s h_i f_i \;\middle|\; h_i \in R \right\}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ I = \langle f_1, \dots, f_s \rangle = \left\{ \sum_{i=1}^s h_i \cdot f_i \;\middle|\; h_i \in R \right\} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Classic Reference:</div>
@@ -1245,8 +1283,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Why 1D division fails in \(\ge 2\) variables. Establishing well-ordered monomial orders: lexicographic (\(\operatorname{lex}\)), graded lex (\(\operatorname{grlex}\)), and graded reverse lex (\(\operatorname{grevlex}\)), computing multivariable remainders.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(\mathrm{LM}(f) = x^\alpha \succ x^\beta \iff \text{first non-zero } \alpha_i - \beta_i > 0\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ \operatorname{LM}(f) = x^\alpha \succ x^\beta \iff \text{first non-zero } (\alpha_i - \beta_i) > 0 \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Theory Guide:</div>
@@ -1271,8 +1309,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   The Ascending Chain Condition (ACC). Proof that if ring \(R\) is Noetherian, then \(R[x_1, \dots, x_n]\) is Noetherian, guaranteeing that <i>every</i> polynomial ideal is finitely generated!
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(I_1 \subseteq I_2 \subseteq \dots \implies \exists N : I_N = I_{N+1} = \dots\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ I_1 \subseteq I_2 \subseteq \dots \implies \exists N : I_N = I_{N+1} = \dots \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Graduate Algebra:</div>
@@ -1297,8 +1335,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   The geometric zero locus \(V(I)\). Hilbert's Nullstellensatz connecting algebra and geometry. Real algebraic varieties in \(\mathbb{R}^3\), such as spheres, tori, and the Clebsch cubic surface.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \(V(I) = \{ p \in \mathbb{R}^n \mid f(p) = 0, \; \forall f \in I \}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ V(I) = \left\{ p \in \mathbb{R}^n \;\middle|\; f(p) = 0, \; \forall f \in I \right\} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Algebraic Geometry:</div>
@@ -1326,8 +1364,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Formation of S-polynomials to cancel leading monomials. Buchberger's criterion: \(G\) is a Gröbner basis iff all S-polynomial remainders vanish. Exact non-linear elimination theory.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
-                  \[ S(f_i, f_j) = \frac{\mathrm{lcm}(\mathrm{LM}(f_i), \mathrm{LM}(f_j))}{\mathrm{LT}(f_i)} f_i - \frac{\mathrm{lcm}(\mathrm{LM}(f_i), \mathrm{LM}(f_j))}{\mathrm{LT}(f_j)} f_j, \quad \overline{S(f_i, f_j)}^G = 0 \]
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
+                  \[ S(f_i, f_j) = \frac{\operatorname{lcm}(\operatorname{LM}(f_i), \operatorname{LM}(f_j))}{\operatorname{LT}(f_i)} f_i - \frac{\operatorname{lcm}(\operatorname{LM}(f_i), \operatorname{LM}(f_j))}{\operatorname{LT}(f_j)} f_j, \qquad \overline{S(f_i, f_j)}^G = 0 \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Original Paper:</div>
@@ -1364,8 +1402,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Rigorous \((\epsilon, \delta)\) definition of limits. Continuous functions, Intermediate Value Theorem, domain boundaries, and asymptotic behavior as \(x \to \infty\).
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\forall \epsilon > 0, \exists \delta > 0 : 0 < |x - c| < \delta \implies |f(x) - L| < \epsilon\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \forall \epsilon > 0, \; \exists \delta > 0 : 0 < |x - c| < \delta \implies |f(x) - L| < \epsilon \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free Course:</div>
@@ -1390,8 +1428,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   The derivative as best linear approximation, chain rule, tangent hyperplanes, and Taylor polynomial expansions approximating arbitrary nonlinear curves.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!}(x - x_0)^k + R_n(x)\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ f(x) = \sum_{k=0}^n \frac{f^{(k)}(x_0)}{k!} (x - x_0)^k + R_n(x) \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free Textbook:</div>
@@ -1416,8 +1454,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Riemann partition sums, the Fundamental Theorem of Calculus relating derivatives and integrals, integration by parts, and integration over multidimensional regions.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\int_a^b f(x) dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i^*) \Delta x = F(b) - F(a)\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \int_a^b f(x) \, dx = \lim_{n \to \infty} \sum_{i=1}^n f(x_i^*) \cdot \Delta x = F(b) - F(a) \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free MIT Course:</div>
@@ -1442,8 +1480,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   The imaginary unit \(i^2 = -1\), Euler's formula \(e^{i\theta} = \cos\theta + i\sin\theta\), polar representations \(z = r e^{i\theta}\), and roots of unity on the unit circle.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(e^{i\theta} = \cos\theta + i\sin\theta, \quad |z|^2 = z \bar{z}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ e^{i\theta} = \cos\theta + i\sin\theta, \qquad |z|^2 = z \cdot \bar{z} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">MIT Complex Analysis:</div>
@@ -1468,8 +1506,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   First and second-order linear differential equations with constant coefficients, characteristic polynomials, harmonic oscillators, and boundary value eigenvalue problems.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi = E\psi\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ -\frac{\hbar^2}{2m} \frac{d^2\psi}{dx^2} + V(x) \cdot \psi = E \cdot \psi \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free Course:</div>
@@ -1494,8 +1532,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Why Riemann integration fails on pointwise limits (e.g. Dirichlet's indicator function). \(\sigma\)-algebras, Lebesgue measure \(\mu(E)\), and the Dominated Convergence Theorem.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\int_E f d\mu = \lim_{n \to \infty} \sum_{k} y_k \cdot \mu(f^{-1}([y_k, y_{k+1})))\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \int_E f \, d\mu = \lim_{n \to \infty} \sum_{k} y_k \cdot \mu\left(f^{-1}([y_k, y_{k+1}))\right) \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Free Tao Monograph:</div>
@@ -1520,8 +1558,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Distance metric \(d(x, y)\) satisfying positivity, symmetry, and triangle inequality. Cauchy sequences: \(\lim d(x_n, x_m) = 0\). Completeness (every Cauchy sequence converges).
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(d(x, z) \le d(x, y) + d(y, z), \quad \lim_{n,m \to \infty} d(x_n, x_m) = 0\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ d(x, z) \le d(x, y) + d(y, z), \qquad \lim_{n,m \to \infty} d(x_n, x_m) = 0 \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Analysis Benchmark:</div>
@@ -1546,8 +1584,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Vector norms \(\|v\|\) quantifying length, inducing metric \(d(u,v) = \|u-v\|\). Complete normed spaces are Banach spaces, including \(L^p(\Omega)\) function spaces.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\|f + g\| \le \|f\| + \|g\|, \quad \|f\|_p = \left( \int_\Omega |f|^p \right)^{1/p}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \|f + g\| \le \|f\| + \|g\|, \qquad \|f\|_p = \left( \int_\Omega |f|^p \, dx \right)^{1/p} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Functional Analysis:</div>
@@ -1572,8 +1610,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Sesquilinear inner product \(\langle f, g \rangle\), Cauchy-Schwarz inequality, orthogonality \(\langle f, g \rangle = 0\), and recursive Gram-Schmidt orthogonalization.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\langle f, g \rangle = \int_a^b f(x) \overline{g(x)} dx, \quad |\langle f, g \rangle|^2 \le \langle f, f \rangle \langle g, g \rangle\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \langle f, g \rangle = \int_a^b f(x) \cdot \overline{g(x)} \, dx, \qquad |\langle f, g \rangle|^2 \le \langle f, f \rangle \cdot \langle g, g \rangle \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">MIT Notes:</div>
@@ -1598,8 +1636,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   A Hilbert space \(\mathcal{H}\) is a complete inner product space. The Parallelogram Law characterizes inner product norms. Riesz Representation: all continuous functionals are \(\langle \cdot, y \rangle\).
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\mathcal{H} = \left\{ f : [a,b] \to \mathbb{C} \;\middle|\; \int_a^b |f(x)|^2 dx < \infty \right\}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \mathcal{H} = \left\{ f : [a,b] \to \mathbb{C} \;\middle|\; \int_a^b |f(x)|^2 \, dx < \infty \right\} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Mathematical Physics:</div>
@@ -1624,8 +1662,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Decomposing infinite-dimensional functions into orthonormal coordinate bases \(\{e_n\}\). Parseval's identity (total energy conservation) and Legendre/Chebyshev polynomials.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(f(x) = \sum_{n=1}^\infty \langle f, e_n \rangle e_n(x), \quad \|f\|^2 = \sum_{n=1}^\infty |\langle f, e_n \rangle|^2\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ f(x) = \sum_{n=1}^\infty \langle f, e_n \rangle \cdot e_n(x), \qquad \|f\|^2 = \sum_{n=1}^\infty |\langle f, e_n \rangle|^2 \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">MIT 18.03 Module:</div>
@@ -1650,8 +1688,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Overcoming Fourier's global time limitation. Morlet wavelets achieve minimal Heisenberg time-frequency uncertainty \(\Delta t \cdot \Delta \omega = 1/2\), damping acute macroeconomic energy shocks.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-emerald-400 border border-[#282828] overflow-x-auto">
-                  \(\psi(t) = \pi^{-1/4} e^{i\omega_0 t} e^{-\frac{t^2}{2\sigma^2}}, \quad W f(a,b) = \int f(t) \overline{\psi_{a,b}(t)} dt\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
+                  \[ \psi(t) = \pi^{-1/4} \cdot e^{i\omega_0 t} \cdot e^{-\frac{t^2}{2\sigma^2}}, \qquad W f(a,b) = \int f(t) \cdot \overline{\psi_{a,b}(t)} \, dt \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Definitive Monograph:</div>
@@ -1688,8 +1726,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Quant finance is about how things change: Greeks are partial derivatives \(\left( \Delta = \frac{\partial V}{\partial S}, \; \Gamma = \frac{\partial^2 V}{\partial S^2}, \; \Theta = \frac{\partial V}{\partial t} \right)\), risk is Taylor expanded, and expectations are integrals.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(\Delta V \approx \Delta \cdot \Delta S + \frac{1}{2}\Gamma \cdot (\Delta S)^2 + \Theta \cdot \Delta t\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ \Delta V \approx \Delta \cdot \Delta S + \frac{1}{2}\Gamma \cdot (\Delta S)^2 + \Theta \cdot \Delta t \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
@@ -1717,8 +1755,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   With multiple assets, everything becomes vectors and matrices: portfolio risk \(\mathbf{w}^T \Sigma \mathbf{w}\), Cholesky decomposition \(L L^T = \Sigma\) for simulating correlated assets, and principal components.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(\sigma_p^2 = \mathbf{w}^T \Sigma \mathbf{w}, \quad \Sigma = L L^T \implies \mathbf{X} = L \mathbf{Z}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ \sigma_p^2 = \mathbf{w}^T \Sigma \mathbf{w}, \qquad \Sigma = L \cdot L^T \implies \mathbf{X} = L \cdot \mathbf{Z} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
@@ -1744,8 +1782,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Every asset price, option payoff, and VaR figure is a random variable. Probability distributions, conditional expectation \(\mathbb{E}[X \mid \mathcal{F}_t]\), and Bayes rule under incomplete market information.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(\mathbb{E}[X] = \int_{-\infty}^\infty x f_X(x) dx, \quad \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ \mathbb{E}[X] = \int_{-\infty}^\infty x \cdot f_X(x) \, dx, \qquad \mathbb{P}(A \mid B) = \frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
@@ -1773,8 +1811,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Prices move continuously and randomly: Brownian motion \(W_t\), Wiener quadratic variation \((dW_t)^2 = dt\), and Itô's Lemma expanding nonlinear option curves under stochastic drift and volatility.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(df(S,t) = \left( \frac{\partial f}{\partial t} + \mu S \frac{\partial f}{\partial S} + \frac{1}{2}\sigma^2 S^2 \frac{\partial^2 f}{\partial S^2} \right)dt + \sigma S \frac{\partial f}{\partial S} dW\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ df(S,t) = \left( \frac{\partial f}{\partial t} + \mu \cdot S \frac{\partial f}{\partial S} + \frac{1}{2}\sigma^2 \cdot S^2 \frac{\partial^2 f}{\partial S^2} \right) dt + \sigma \cdot S \frac{\partial f}{\partial S} \, dW_t \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
@@ -1802,8 +1840,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
                   Where algebra meets stochastic finance: No-arbitrage pricing, Black-Scholes PDE, and I-Engine's Gröbner elimination: eliminating rate shocks \(r\) from the IS-LM equilibrium and hedging regimes.
                 </p>
-                <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-amber-400 border border-[#282828] overflow-x-auto">
-                  \(Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1-c) + a \cdot k}, \quad \text{IS-LM Gröbner Elimination}\)
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
+                  \[ Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1-c) + a \cdot k}, \qquad \text{IS-LM Gröbner Elimination} \]
                 </div>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
