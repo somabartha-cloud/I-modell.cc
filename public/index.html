@@ -439,7 +439,7 @@
               <svg class="h-3.5 w-3.5 text-amber-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span>Hurst &amp; Volatility</span>
             </div>
-            <span class="text-[9px] font-mono text-zinc-500 group-hover:text-amber-400">H</span>
+            <span class="text-[9px] font-mono text-zinc-500 group-hover:text-amber-400">\(H\)</span>
           </div>
           <div class="sidebar-pill hover:text-white hover:bg-white/5 cursor-pointer transition flex items-center justify-between group" onclick="window.focusModelPillar('quant')" title="Pillar IV: Quantitative Regime Allocation & Alpha">
             <div class="flex items-center gap-2">
@@ -545,7 +545,7 @@
               <div class="rounded-lg bg-indigo-950/30 p-3 border border-indigo-500/20 text-xs space-y-1.5 mt-2">
                 <div class="font-bold text-indigo-300 text-[11px]">💡 Really Simple Breakdown</div>
                 <p class="text-[11px] text-indigo-200/90 leading-relaxed">
-                  <b>How it works:</b> GDP ($Y$), energy prices ($E$), and fiscal policy ($G$) influence each other. Gröbner algebra algebraically cancels out intermediate noise into an exact 3D landscape.
+                  <b>How it works:</b> GDP (\(Y\)), energy prices (\(E\)), and fiscal policy (\(G\)) influence each other. Gröbner algebra algebraically cancels out intermediate noise into an exact 3D landscape.
                 </p>
                 <p class="text-[11px] text-indigo-200/90 leading-relaxed">
                   <b>Why it is needed:</b> Replaces slow iterative simulations with zero-lag closed-form equilibrium output.
@@ -627,7 +627,7 @@
                 </div>
                 <h3 class="text-xs font-bold text-white">Dynamic Regime Allocation</h3>
                 <p class="text-[11px] text-zinc-400 leading-relaxed">
-                  100% SPY during Peace vs 50% Energy + 50% T-Bills during Shock Regimes.
+                  100% \(\text{SPY}\) during Peace vs 50% \(\text{XLE}\) + 50% \(\text{BIL}\) during Shock Regimes.
                 </p>
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
                   \[ \mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix} \]
@@ -667,7 +667,7 @@
               <button onclick="window.toggleSimControls()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 transition cursor-pointer select-none">
                 <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 <span>Parameters:</span>
-                <span id="badge-sim-summary" class="font-mono text-white text-[11px]">NG=F · 12M · λ=0.35 · G=17.0</span>
+                <span id="badge-sim-summary" class="font-mono text-white text-[11px]">\(\text{NG=F} \cdot 12\text{M} \cdot \lambda=0.35 \cdot G=17.0\)</span>
                 <svg id="icon-sim-toggle" class="h-3.5 w-3.5 text-zinc-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
               </button>
             </div>
@@ -702,7 +702,7 @@
               <!-- MaxEnt Lambda -->
               <div class="space-y-1.5">
                 <div class="flex items-baseline justify-between text-xs">
-                  <label for="fc-lambda-slider" class="font-medium text-zinc-300 uppercase tracking-wide">MaxEnt (λ)</label>
+                  <label for="fc-lambda-slider" class="font-medium text-zinc-300 uppercase tracking-wide">MaxEnt (\(\lambda\))</label>
                   <span id="fc-lambda-label" class="font-mono text-sky-400 font-semibold">0.35</span>
                 </div>
                 <input id="fc-lambda-slider" type="range" min="0" max="1.5" step="0.02" value="0.35" oninput="window.onFcParamInput()" />
@@ -711,7 +711,7 @@
               <!-- Fiscal Stance G -->
               <div class="space-y-1.5">
                 <div class="flex items-baseline justify-between text-xs">
-                  <label for="fc-g-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Fiscal (G)</label>
+                  <label for="fc-g-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Fiscal (\(G\))</label>
                   <span id="fc-g-label" class="font-mono text-zinc-200 font-semibold">17.0</span>
                 </div>
                 <input id="fc-g-slider" type="range" min="10" max="30" step="0.5" value="17.0" oninput="window.onFcParamInput()" />
@@ -755,7 +755,7 @@
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
                   <span id="fc-card-sub-2" class="text-sky-300 font-semibold text-[12px] flex items-center gap-1">Persistent Memory <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">H &ge; 0.50</span>
+                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">\(H \ge 0.50\)</span>
                 </div>
               </div>
 
@@ -769,16 +769,16 @@
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
                   <span id="fc-card-sub-3" class="text-emerald-400 font-semibold text-[12px] flex items-center gap-1">Multiplier +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">&part;Y/&part;G</span>
+                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">\(\frac{\partial Y}{\partial G}\)</span>
                 </div>
               </div>
 
               <!-- Card 4: Bottom-Right LIGHT CARD (MaxEnt Elasticity Lambda) -->
               <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">MaxEnt Elasticity (&lambda;)</div>
+                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">MaxEnt Elasticity (\(\lambda\))</div>
                   <div class="mt-3">
-                    <span id="fc-card-val-4" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">0.35 &lambda;</span>
+                    <span id="fc-card-val-4" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">0.35 \(\lambda\)</span>
                   </div>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
@@ -810,7 +810,7 @@
             <div class="lg:col-span-8 snow-card p-6 flex flex-col justify-between rounded-[20px]">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-4">
-                  <h2 class="text-sm font-semibold tracking-tight text-white">Macroeconomic Output Trajectory $Y^*(t)$</h2>
+                  <h2 class="text-sm font-semibold tracking-tight text-white">Macroeconomic Output Trajectory \(Y^*(t)\)</h2>
                   <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
                     <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>• Adaptive I-Engine <b class="text-white font-mono font-normal ml-0.5">$102.4B</b></span>
                     <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-500"></span>• Rigid Baseline <b class="text-zinc-300 font-mono font-normal ml-0.5">$96.8B</b></span>
@@ -949,7 +949,7 @@
 
             <div class="w-[240px]">
               <div class="flex items-baseline justify-between text-xs mb-1.5">
-                <label for="val-lambda-slider" class="font-medium text-zinc-400 uppercase tracking-wide">Entropy Elasticity (λ)</label>
+                <label for="val-lambda-slider" class="font-medium text-zinc-400 uppercase tracking-wide">Entropy Elasticity (\(\lambda\))</label>
                 <span id="val-lambda-label" class="font-mono text-sky-400 font-semibold">0.35</span>
               </div>
               <input id="val-lambda-slider" type="range" min="0" max="1.5" step="0.02" value="0.35" oninput="window.onValParamInput()" />
@@ -1026,8 +1026,8 @@
                         <th class="pb-2 text-right text-sky-400 font-bold">Official</th>
                         <th class="pb-2 text-right text-amber-400 font-bold">I-Engine</th>
                         <th class="pb-2 text-right text-rose-400 font-bold">Rigid</th>
-                        <th class="pb-2 text-right text-emerald-400">|ε| I-Eng</th>
-                        <th class="pb-2 text-right text-rose-400">|ε| Rigid</th>
+                        <th class="pb-2 text-right text-emerald-400">\(|\varepsilon|\) I-Eng</th>
+                        <th class="pb-2 text-right text-rose-400">\(|\varepsilon|\) Rigid</th>
                       </tr>
                     </thead>
                     <tbody id="val-table-body" class="divide-y divide-white/5 text-zinc-300">
@@ -1049,18 +1049,18 @@
               <div class="snow-card p-6 space-y-5">
                 <div class="flex items-center justify-between pb-3 border-b border-white/5">
                   <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Wavelet Shock Generator</span>
-                  <span class="text-xs font-mono text-zinc-500">t₀=19 · ω=0.3</span>
+                  <span class="text-xs font-mono text-zinc-500">\(t_0=19 \cdot \omega=0.3\)</span>
                 </div>
                 <div class="space-y-1.5">
-                  <div class="flex justify-between text-xs font-medium text-zinc-300"><span>Amplitude (A)</span><span id="sim-val-A" class="font-mono text-sky-400 font-semibold">30.0</span></div>
+                  <div class="flex justify-between text-xs font-medium text-zinc-300"><span>Amplitude (\(A\))</span><span id="sim-val-A" class="font-mono text-sky-400 font-semibold">30.0</span></div>
                   <input id="sim-sl-A" type="range" min="0" max="300" step="0.5" value="30" oninput="window.onSimParamInput()" />
                 </div>
                 <div class="space-y-1.5">
-                  <div class="flex justify-between text-xs font-medium text-zinc-300"><span>Duration (σ)</span><span id="sim-val-sigma" class="font-mono text-sky-400 font-semibold">4.0</span></div>
+                  <div class="flex justify-between text-xs font-medium text-zinc-300"><span>Duration (\(\sigma\))</span><span id="sim-val-sigma" class="font-mono text-sky-400 font-semibold">4.0</span></div>
                   <input id="sim-sl-sigma" type="range" min="0.5" max="10" step="0.1" value="4" oninput="window.onSimParamInput()" />
                 </div>
                 <div class="space-y-1.5">
-                  <div class="flex justify-between text-xs font-medium text-zinc-300"><span>Entropy (λ)</span><span id="sim-val-lambda" class="font-mono text-indigo-400 font-semibold">0.35</span></div>
+                  <div class="flex justify-between text-xs font-medium text-zinc-300"><span>Entropy (\(\lambda\))</span><span id="sim-val-lambda" class="font-mono text-indigo-400 font-semibold">0.35</span></div>
                   <input id="sim-sl-lambda" type="range" min="0" max="1.5" step="0.01" value="0.35" oninput="window.onSimParamInput()" />
                 </div>
                 <button id="btn-sim-run" class="w-full rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs py-3 transition shadow-md shadow-white/10">
@@ -1121,10 +1121,10 @@
                   <span>⚙️ Dual-Stance Autopilot</span>
                 </h3>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Peace Regime (\(H \ge 0.50\)):</b> When markets exhibit smooth momentum, allocates <b>100% into Equities (SPY)</b> for compounding.
+                  <b>Peace Regime (\(H \ge 0.50\)):</b> When markets exhibit smooth momentum, allocates <b>100% into Equities (\(\text{SPY}\))</b> for compounding.
                 </p>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Shock Regime (\(H < 0.50\) or Vol Spike):</b> Rotates immediately to <b>50% Energy Commodities + 50% T-Bills Cash</b>.
+                  <b>Shock Regime (\(H < 0.50\) or Vol Spike):</b> Rotates immediately to <b>50% Energy Commodities (\(\text{XLE}\)) + 50% T-Bills Cash (\(\text{BIL}\))</b>.
                 </p>
               </div>
               <div class="space-y-2 bg-white/5 rounded-xl p-4 border border-white/5">
@@ -1208,7 +1208,7 @@
                 <h2 class="text-sm font-bold text-white mt-0.5">Quantitative Regime-Switching Calibration</h2>
               </div>
               <div class="flex items-center gap-2">
-                <span class="rounded bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300">No Lookahead Bias (t-1 Signal)</span>
+                <span class="rounded bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300">No Lookahead Bias (\(t-1\) Signal)</span>
                 <span class="rounded bg-emerald-500/10 text-emerald-400 px-2.5 py-1 text-xs font-medium border border-emerald-500/20">Historical Empirical Data</span>
               </div>
             </div>
@@ -1312,7 +1312,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/5">
               <div>
                 <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Cross-Sectional Constituent Decomposition</span>
-                <h2 class="text-sm font-bold text-white mt-0.5">S&amp;P 500 &amp; Leading Stocks Basket Backtest Matrix (2024–2026 · Strict t-1 Signal)</h2>
+                <h2 class="text-sm font-bold text-white mt-0.5">S&amp;P 500 &amp; Leading Stocks Basket Backtest Matrix (2024–2026 · Strict \(t-1\) Signal)</h2>
               </div>
               <span class="rounded bg-emerald-500/10 text-emerald-400 px-2.5 py-1 text-xs font-semibold border border-emerald-500/20">10 / 10 Series Outperform Buy &amp; Hold</span>
             </div>
@@ -1424,11 +1424,11 @@
               <div class="lg:col-span-5 space-y-1.5">
                 <label for="ggb-preset-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide">Curated Mathematical Presets</label>
                 <select id="ggb-preset-select" onchange="window.loadGeoGebraPreset(this.value)" class="w-full rounded-xl px-3 py-2 text-xs font-medium focus:ring-1 focus:ring-indigo-400">
-                  <option value="macro_variety" selected>I-Engine 3D Gröbner Variety Manifold (Dynamic Y*(E, G))</option>
+                  <option value="macro_variety" selected>I-Engine 3D Gröbner Variety Manifold (Dynamic \(Y^*(E, G)\))</option>
                   <option value="wavelet_shock">Morlet Wavelet Impulse &amp; MaxEnt Shock Dampener</option>
                   <option value="is_lm_system">IS-LM Macroeconomic Equilibrium Intersection</option>
                   <option value="clebsch_cubic">Clebsch Diagonal Cubic Surface (27 Real Lines · Clebsch 1871)</option>
-                  <option value="whitney_umbrella">Whitney Umbrella Pinch-Point Singular Manifold (x² - y²z = 0)</option>
+                  <option value="whitney_umbrella">Whitney Umbrella Pinch-Point Singular Manifold (\(x^2 - y^2 z = 0\))</option>
                   <option value="cas_algebra">Symbolic CAS Solver (Gröbner Basis &amp; Differentials)</option>
                 </select>
               </div>
@@ -2571,7 +2571,7 @@
 
       if ($("fc-card-val-2")) $("fc-card-val-2").textContent = fmt(reg.hurst_exponent, 2);
       if ($("fc-card-sub-2")) $("fc-card-sub-2").innerHTML = `${reg.is_persistent ? "Persistent Memory" : "Turbulent Memory"} <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
-      if ($("fc-card-hurst")) $("fc-card-hurst").textContent = reg.is_persistent ? "H ≥ 0.50" : "H < 0.50";
+      if ($("fc-card-hurst")) { $("fc-card-hurst").innerHTML = reg.is_persistent ? "\\(H \\ge 0.50\\)" : "\\(H < 0.50\\)"; if (window.renderMathSafely) window.renderMathSafely($("fc-card-hurst")); }
 
       if ($("fc-card-val-3")) $("fc-card-val-3").textContent = `$${G.toFixed(1)}B`;
       if ($("fc-card-sub-3")) $("fc-card-sub-3").innerHTML = `Multiplier +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;

@@ -646,7 +646,7 @@ class StrategyEngine:
                     "title": "Pillar 2: Tail-Risk Barbell (Structural Shock Stance)",
                     "summary": "Dual protection via supply-shock energy commodity + risk-free treasury yield.",
                     "details": (
-                        f"When market turbulence triggers a regime break (VJI > 1.75 or H < 0.50), "
+                        f"When market turbulence triggers a regime break (\(\text{{VJI}} > 1.75\) or \(H < 0.50\)), "
                         f"equities are immediately exited in favor of a 50/50 barbell: 50% {cfg.commodity_ticker} "
                         f"(which explodes during supply-curtailment inflation crises) and 50% short-term T-Bills. "
                         f"This cushions catastrophic drawdowns while compounding cash yield."
@@ -658,7 +658,7 @@ class StrategyEngine:
                     "title": "Pillar 3: The Regime Inertia Lesson (Whipsaw Filter)",
                     "summary": "Why dual-condition volatility jump gating is superior to trailing price spikes.",
                     "details": (
-                        "Empirical tests show that buying commodities purely on a trailing price spike (>1.5x 30d SMA) "
+                        "Empirical tests show that buying commodities purely on a trailing price spike (\(> 1.5 \times \text{SMA}_{30}\)) "
                         "without volatility confirmation causes severe mean-reversion losses (buying at the parabolic peak). "
                         "The I-Engine solves this by coupling Rescaled Range Hurst memory loss with realized variance jump ratios, "
                         "identifying structural shocks early before exhaustion."
@@ -682,11 +682,11 @@ class StrategyEngine:
             actionable_recommendations = [
                 {
                     "step": "1. Macro Anchor",
-                    "action": f"Set baseline core allocation to 100% {cfg.equity_ticker} as long as the 30-day Hurst Exponent stays above 0.50.",
+                    "action": f"Set baseline core allocation to 100% {cfg.equity_ticker} as long as the 30-day Hurst Exponent stays above 0.50 (\(H \ge 0.50\)).",
                 },
                 {
                     "step": "2. Structural Shock Trigger",
-                    "action": "Set automated alerts on VJI > 1.75x baseline or H < 0.50. Execute instantaneous equity exit upon trigger confirmation.",
+                    "action": "Set automated alerts on \(\text{VJI} > 1.75\) or \(H < 0.50\). Execute instantaneous equity exit upon trigger confirmation.",
                 },
                 {
                     "step": "3. Barbell Deployment",
@@ -694,7 +694,7 @@ class StrategyEngine:
                 },
                 {
                     "step": "4. Re-Entry Protocol",
-                    "action": "Return to 100% equity only after realized volatility normalizes below 1.25x baseline and Hurst memory exhibits persistence for 5 consecutive days.",
+                    "action": "Return to 100% equity only after realized volatility normalizes below 1.25x baseline (\(\text{VJI} < 1.25\)) and Hurst memory exhibits persistence (\(H \ge 0.50\)) for 5 consecutive days.",
                 },
             ]
 

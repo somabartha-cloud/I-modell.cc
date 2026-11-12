@@ -262,7 +262,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
         <button id="nav-btn-hilbert" onclick="switchWorkstation('hilbert')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
-          <span>Hilbert Space L²</span>
+          <span>Hilbert Space \(L^2\)</span>
         </button>
 
         <button id="nav-btn-spectral" onclick="switchWorkstation('spectral')" class="snow-nav-item w-full text-left">
@@ -380,12 +380,12 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div class="bento-light-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-700">Affine Dimension</span>
-                <span class="text-[10px] font-mono text-slate-500 font-bold">N=2</span>
+                <span class="text-[10px] font-mono text-slate-500 font-bold">\(N = 2\)</span>
               </div>
               <div>
-                <div id="metric-dim-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">dim 2</div>
+                <div id="metric-dim-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">\(\dim = 2\)</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>&reals;[x, y] Ring</span>
+                  <span>\(\mathbb{R}[x, y]\) Ring</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
               </div>
@@ -395,12 +395,12 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div class="bento-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-medium text-snow-textMuted">Generating Ideal</span>
-                <span class="text-[10px] font-mono text-snow-textSubtle">Ideal I</span>
+                <span class="text-[10px] font-mono text-snow-textSubtle">Ideal \(I\)</span>
               </div>
               <div>
                 <div id="metric-eq-val" class="text-3xl font-extrabold text-white tracking-tight">2 Eqns</div>
                 <div class="flex items-center gap-1.5 text-xs font-medium text-snow-textMuted mt-1">
-                  <span>Order: lex</span>
+                  <span>Order: \(\operatorname{lex}\)</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
               </div>
@@ -413,7 +413,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <span class="text-[10px] font-mono text-snow-textSubtle">Stickelberger</span>
               </div>
               <div>
-                <div id="metric-quotient-val" class="text-3xl font-extrabold text-white tracking-tight">dim 4</div>
+                <div id="metric-quotient-val" class="text-3xl font-extrabold text-white tracking-tight">\(\dim = 4\)</div>
                 <div class="flex items-center gap-1.5 text-xs font-medium text-emerald-400 mt-1">
                   <span>Finite Spectrum</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
@@ -425,10 +425,10 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div class="bento-light-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-700">Real Zero Locus</span>
-                <span class="text-[10px] font-mono text-slate-500 font-bold">V(I)</span>
+                <span class="text-[10px] font-mono text-slate-500 font-bold">\(V(I)\)</span>
               </div>
               <div>
-                <div id="metric-roots-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">4 Roots</div>
+                <div id="metric-roots-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">\(4\) Roots</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
                   <span>Isolated Witness</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
@@ -465,11 +465,11 @@ HTML_CONTENT = r'''<!DOCTYPE html>
               <div class="flex items-center gap-4 text-xs">
                 <div class="flex items-center gap-1.5 font-medium text-white">
                   <span class="h-2 w-2 rounded-full bg-white"></span>
-                  <span>Generator <b id="legend-current-val">f₁(x) = 0</b></span>
+                  <span>Generator <b id="legend-current-val">\(f_1(x) = 0\)</b></span>
                 </div>
                 <div class="flex items-center gap-1.5 font-medium text-snow-textMuted">
                   <span class="h-2 w-2 rounded-full bg-[#80b3ff]"></span>
-                  <span>Elimination <b id="legend-prev-val">I₁ = ⟨g₁⟩</b></span>
+                  <span>Elimination <b id="legend-prev-val">\(I_1 = \langle g_1 \rangle\)</b></span>
                 </div>
               </div>
             </div>
@@ -493,8 +493,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
               <div id="location-progress-list" class="space-y-2.5 pt-1 text-xs">
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">Witness &alpha;<sub>1</sub> (1.41, 1.00)</span>
-                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>1</sub>&Vert; = 1.73</span>
+                    <span class="text-white">Witness \(\alpha_1\) (1.41, 1.00)</span>
+                    <span class="text-snow-textMuted">\(\|\alpha_1\| = 1.73\)</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                     <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 72%"></div>
@@ -503,8 +503,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">Witness &alpha;<sub>2</sub> (-1.41, 1.00)</span>
-                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>2</sub>&Vert; = 1.73</span>
+                    <span class="text-white">Witness \(\alpha_2\) (-1.41, 1.00)</span>
+                    <span class="text-snow-textMuted">\(\|\alpha_2\| = 1.73\)</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                     <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 58%"></div>
@@ -513,8 +513,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">Witness &alpha;<sub>3</sub> (0.00, -1.00)</span>
-                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>3</sub>&Vert; = 1.00</span>
+                    <span class="text-white">Witness \(\alpha_3\) (0.00, -1.00)</span>
+                    <span class="text-snow-textMuted">\(\|\alpha_3\| = 1.00\)</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                     <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 40%"></div>
@@ -523,8 +523,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
 
                 <div class="space-y-1">
                   <div class="flex justify-between font-medium">
-                    <span class="text-white">Witness &alpha;<sub>4</sub> (1.00, 0.00)</span>
-                    <span class="text-snow-textMuted">&Vert;&alpha;<sub>4</sub>&Vert; = 1.00</span>
+                    <span class="text-white">Witness \(\alpha_4\) (1.00, 0.00)</span>
+                    <span class="text-snow-textMuted">\(\|\alpha_4\| = 1.00\)</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                     <div class="h-full bg-[#a8d0ff] rounded-full" style="width: 40%"></div>
@@ -543,7 +543,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
               <span class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Equation Specification</span>
               <span id="var-count-badge" class="rounded-lg bg-[#181818] border border-[#2b2b2b] px-2.5 py-1 text-xs font-mono font-bold text-white">
-                N = 2 Variables
+                \(N = 2\) Variables
               </span>
             </div>
 
@@ -551,7 +551,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div class="space-y-1.5">
               <label class="text-xs font-medium text-snow-textMuted flex items-center justify-between">
                 <span>Variables:</span>
-                <span class="text-[11px] text-snow-textSubtle">e.g. x, y or x, y, z, w</span>
+                <span class="text-[11px] text-snow-textSubtle">e.g. \(x, y\) or \(x, y, z, w\)</span>
               </label>
               <input id="auto-input-vars" type="text" value="x, y" oninput="onVarsInputChanged()" class="snow-input w-full font-mono font-bold" />
             </div>
@@ -579,7 +579,7 @@ HTML_CONTENT = r'''<!DOCTYPE html>
             <div id="slice-controls-container" class="hidden rounded-xl bg-[#1a1a1a] p-4 border border-[#2b2b2b] space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-white">4D+ Interactive Cross-Section:</span>
-                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Active: (x, y, z)</span>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Active: \((x, y, z)\)</span>
               </div>
               <div id="dynamic-sliders-list" class="space-y-2.5"></div>
             </div>
@@ -791,9 +791,8 @@ HTML_CONTENT = r'''<!DOCTYPE html>
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
                   <div class="font-bold text-white text-xs">Variable Elimination via Buchberger&rsquo;s Algorithm:</div>
                   <p>
-                    We eliminate the intermediary, endogenously fluctuating interest rate \(r\) using a Lexicographical monomial ordering: \(\text{lex}(r > Y > E > G)\).
-                    The Elimination Theorem guarantees that the elimination ideal \(I_1 = \langle f_1, f_2 
-angle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
+                    We eliminate the intermediary, endogenously fluctuating interest rate \(r\) using a Lexicographical monomial ordering: \(\operatorname{lex}(r \succ Y \succ E \succ G)\).
+                    The Elimination Theorem guarantees that the elimination ideal \(I_1 = \langle f_1, f_2 \rangle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
                   </p>
                 </div>
 
@@ -803,7 +802,7 @@ angle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
                     <span>💡 Intuitive Analogy: Flashlight and the 3D Wireframe</span>
                   </div>
                   <p class="leading-relaxed text-[11px] text-sky-100/80">
-                    Envision a 3D wireframe sculpture in a dark room. When illuminated from overhead with a flashlight, it projects a flat 2D shadow onto the floor. In this projection, the vertical height&mdash;representing the interest rate \(r\)&mdash;is completely eliminated, yet the fundamental geometric structure and exact relationships between the remaining variables (GDP, Energy, Spending) are perfectly preserved in the shadow.
+                    Envision a 3D wireframe sculpture in a dark room. When illuminated from overhead with a flashlight, it projects a flat 2D shadow onto the floor. In this projection, the vertical height&mdash;representing the interest rate \(r\)&mdash;is completely eliminated, yet the fundamental geometric structure and exact relationships between the remaining variables (GDP \(Y\), Energy Price \(E\), Fiscal Spending \(G\)) are perfectly preserved in the shadow.
                   </p>
                 </div>
 
@@ -832,8 +831,7 @@ angle \cap \mathbb{Q}[Y, E, G]\) yields a polynomial completely purged of \(r\).
                 <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed">
                   <div class="font-bold text-white text-xs">Hilbert Space (\(L^2\)) &amp; The Dirac Delta Operator</div>
                   <p>
-                    Empirical market data (such as TTF natural gas spot prices) are volatile, continuous-time trajectories. We treat these time series as vectors in the infinite-dimensional Hilbert space \(L^2(\mathbb{R})\), endowed with the inner product: \(\langle f, g 
-angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
+                    Empirical market data (such as TTF natural gas spot prices) are volatile, continuous-time trajectories. We treat these time series as vectors in the infinite-dimensional Hilbert space \(L^2(\mathbb{R})\), endowed with the inner product: \(\langle f, g \rangle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                   </p>
                 </div>
 
@@ -843,7 +841,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                     <span>💡 Intuitive Analogy: The Infinite-Dimensional Warehouse</span>
                   </div>
                   <p class="leading-relaxed text-[11px] text-cyan-100/80">
-                    Rather than describing spatial coordinates with a standard 3D arrow, imagine a vast warehouse with an infinite number of dimensions. An entire continuous time series (such as two years of daily natural gas price history) exists in this space as a single, unique vector possessing infinitely many coordinates.
+                    Rather than describing spatial coordinates with a standard \(\mathbb{R}^3\) vector, imagine a vast warehouse with an infinite number of dimensions. An entire continuous time series (such as two years of daily natural gas price history) exists in this space as a single, unique vector possessing infinitely many coordinates.
                   </p>
                 </div>
 
@@ -1027,10 +1025,10 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
 
                 <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed pt-1">
                   <div>
-                    <strong class="text-emerald-400">Peace Regime (Trend):</strong> 100% of capital is deployed into broad market equities (e.g., \(SPY\)), capturing steady compounding along the stationary Gröbner variety.
+                    <strong class="text-emerald-400">Peace Regime (Trend):</strong> 100% of capital is deployed into broad market equities (e.g., \(\text{SPY}\)), capturing steady compounding along the stationary Gröbner variety.
                   </div>
                   <div>
-                    <strong class="text-rose-400">Crisis Regime (Shock):</strong> Capital rotates instantly into an asymmetric defensive structure (50% Energy Sector / \(XLE\) and 50% Short-term Treasury Bills / \(BIL\)), insulating the portfolio against catastrophic drawdowns while monetizing inflationary energy volatility.
+                    <strong class="text-rose-400">Crisis Regime (Shock):</strong> Capital rotates instantly into an asymmetric defensive structure (50% Energy Sector / \(\text{XLE}\) and 50% Short-term Treasury Bills / \(\text{BIL}\)), insulating the portfolio against catastrophic drawdowns while monetizing inflationary energy volatility.
                   </div>
                 </div>
               </div>
@@ -1080,7 +1078,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                   <div class="rounded-xl bg-[#181818] p-3 border border-[#282828] space-y-1.5">
                     <div class="font-bold text-white text-xs">3. Heaviside Inertia Threshold (Structural Deadband)</div>
                     <p class="text-xs text-snow-textMuted leading-relaxed">
-                      Embedding a deadband filter reflecting corporate multi-year procurement contracts. Minor short-term price fluctuations are absorbed without systemic impact; dampening activates only once spot energy crosses a defined multiplicity threshold (e.g., \(E(t) / E_0 > 1.5\)).
+                      Embedding a deadband filter reflecting corporate multi-year procurement contracts. Minor short-term price fluctuations are absorbed without systemic impact; dampening activates only once spot energy crosses a defined multiplicity threshold (e.g., \(\frac{E(t)}{E_0} > 1.5\)).
                     </p>
                   </div>
                 </div>
@@ -1245,7 +1243,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                 </div>
                 <h4 class="text-base font-extrabold text-white">Multivariate Division &amp; Monomial Orders</h4>
                 <p class="text-xs text-snow-textMuted leading-relaxed">
-                  Why 1D division fails in \(\ge 2\) variables. Establishing well-ordered monomial orders: lexicographic (`lex`), graded lex (`grlex`), and graded reverse lex (`grevlex`), computing multivariable remainders.
+                  Why 1D division fails in \(\ge 2\) variables. Establishing well-ordered monomial orders: lexicographic (\(\operatorname{lex}\)), graded lex (\(\operatorname{grlex}\)), and graded reverse lex (\(\operatorname{grevlex}\)), computing multivariable remainders.
                 </p>
                 <div class="rounded-xl bg-[#181818] p-3 text-xs font-mono text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \(\mathrm{LM}(f) = x^\alpha \succ x^\beta \iff \text{first non-zero } \alpha_i - \beta_i > 0\)
@@ -1874,7 +1872,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
               <div id="step-card-content" class="space-y-2.5 text-xs">
                 <div class="rounded-lg bg-[#181818] p-3 border border-[#282828]">
                   <span class="text-[10px] font-bold text-snow-textSubtle uppercase">Selected Pair:</span>
-                  <div id="step-pair-desc" class="font-mono text-white font-bold mt-0.5">S(f_1, f_2)</div>
+                  <div id="step-pair-desc" class="font-mono text-white font-bold mt-0.5">\(S(f_1, f_2)\)</div>
                 </div>
                 <div class="rounded-lg bg-[#181818] p-3 border border-[#282828]">
                   <span class="text-[10px] font-bold text-snow-textSubtle uppercase">S-Polynomial:</span>
@@ -1932,7 +1930,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
             <div class="bento-card p-5 space-y-3">
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Gram-Schmidt Process</h3>
-                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Monomials → Legendre</span>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Monomials \(\to\) Legendre</span>
               </div>
               <div class="flex items-center gap-2 text-xs">
                 <span class="text-snow-textMuted font-medium">Basis Type:</span>
@@ -2004,16 +2002,16 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
               <!-- Real-Time Metrics & Decomposition Diagnostics -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[#2b2b2b] text-xs">
                 <div class="rounded-lg bg-[#181818] p-2.5 border border-[#262626]">
-                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">L² Residual Error:</span>
-                  <div id="approx-residual-val" class="font-mono text-white font-bold mt-0.5">||f - f_N|| = 0.0182</div>
+                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">\(L^2\) Residual Error:</span>
+                  <div id="approx-residual-val" class="font-mono text-white font-bold mt-0.5">\(\|f - f_N\|_{L^2} = 0.0182\)</div>
                 </div>
                 <div class="rounded-lg bg-[#181818] p-2.5 border border-[#262626]">
-                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">Target Energy ||f||²:</span>
+                  <span class="text-[10px] text-snow-textSubtle uppercase font-bold">Target Energy \(\|f\|^2\):</span>
                   <div id="approx-energy-val" class="font-mono text-white font-bold mt-0.5">0.6667</div>
                 </div>
                 <div class="rounded-lg bg-[#181818] p-2.5 border border-[#262626]">
                   <span class="text-[10px] text-snow-textSubtle uppercase font-bold">Bessel / Parseval Bound:</span>
-                  <div class="font-mono text-emerald-400 font-bold mt-0.5">∑ |c_k|² ≤ ||f||²</div>
+                  <div class="font-mono text-emerald-400 font-bold mt-0.5">\(\sum |c_k|^2 \le \|f\|^2\)</div>
                 </div>
               </div>
 
@@ -2035,7 +2033,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
               </p>
             </div>
             <div id="heisenberg-badge" class="rounded-lg bg-[#181818] border border-emerald-400/30 px-3 py-1.5 text-xs font-mono font-bold text-emerald-400">
-              Δx · Δp = 0.5000 (Exact Minimum Bound)
+              \(\Delta x \cdot \Delta p = 0.5000\) (Exact Minimum Bound)
             </div>
           </div>
         </div>
@@ -2047,7 +2045,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
             <div class="bento-card p-5 space-y-3">
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Hamiltonian Eigenfunctions \(\psi_n(x)\)</h3>
-                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Eigensolver Hψ = Eψ</span>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Eigensolver \(\hat{H}\psi = E\psi\)</span>
               </div>
               <div class="flex items-center gap-2 text-xs">
                 <span class="text-snow-textMuted font-medium">Potential:</span>
@@ -2128,7 +2126,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-xs font-bold text-snow-textMuted">
                     <span>Position Space \(P(x) = |\psi(x, t)|^2\)</span>
-                    <span id="wave-deltax-badge" class="font-mono text-snow-blueAccent text-[11px]">Δx = 0.5657</span>
+                    <span id="wave-deltax-badge" class="font-mono text-snow-blueAccent text-[11px]">\(\Delta x = 0.5657\)</span>
                   </div>
                   <div id="plot-wave-x" class="w-full h-[260px] rounded-xl bg-[#181818]"></div>
                 </div>
@@ -2136,7 +2134,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between text-xs font-bold text-snow-textMuted">
                     <span>Momentum Space \(P(p) = |\psi(p)|^2\)</span>
-                    <span id="wave-deltap-badge" class="font-mono text-emerald-400 text-[11px]">Δp = 0.8839</span>
+                    <span id="wave-deltap-badge" class="font-mono text-emerald-400 text-[11px]">\(\Delta p = 0.8839\)</span>
                   </div>
                   <div id="plot-wave-p" class="w-full h-[260px] rounded-xl bg-[#181818]"></div>
                 </div>
@@ -2146,7 +2144,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
               <div class="rounded-xl bg-[#181818] p-3.5 border border-[#282828] text-xs font-medium space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-white font-bold">Heisenberg-Kennard Uncertainty Product:</span>
-                  <span id="wave-product-text" class="font-mono font-bold text-emerald-400 text-sm">Δx · Δp = 0.5000 ≥ ℏ/2</span>
+                  <span id="wave-product-text" class="font-mono font-bold text-emerald-400 text-sm">\(\Delta x \cdot \Delta p = 0.5000 \ge \frac{\hbar}{2}\)</span>
                 </div>
                 <p id="wave-theorem-text" class="text-snow-textMuted text-[11px] leading-relaxed">
                   At t = 0, the Gaussian wavepacket attains the exact minimum theoretical uncertainty bound (\(\Delta x \cdot \Delta p = \hbar / 2 = 0.5000\)). As time evolves, free space dispersion broadens the spatial packet while momentum distribution remains invariant.
@@ -2951,6 +2949,9 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
       }
 
       addActivity(`Switched to ${WORKSTATION_NAMES[tabName]}`, "Just now");
+      if (window.renderMathSafely && targetPane) {
+        window.renderMathSafely(targetPane);
+      }
 
       setTimeout(() => {
         if (tabName === "autograph") {
@@ -3166,8 +3167,8 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
           return `
             <div class="space-y-1">
               <div class="flex justify-between font-medium">
-                <span class="text-white">Witness &alpha;<sub>${idx+1}</sub> (${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})</span>
-                <span class="text-snow-textMuted">&Vert;&alpha;<sub>${idx+1}</sub>&Vert; = ${norm.toFixed(2)}</span>
+                <span class="text-white">Witness \(\alpha_{${idx+1}}\) (${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})</span>
+                <span class="text-snow-textMuted">\(\|\alpha_{${idx+1}}\| = ${norm.toFixed(2)}\)</span>
               </div>
               <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                 <div class="h-full bg-[#a8d0ff] rounded-full" style="width: ${pct}%"></div>
@@ -3175,6 +3176,7 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
             </div>
           `;
         }).join("");
+        if (window.renderMathSafely) window.renderMathSafely(container);
       }
     }
 
@@ -3192,8 +3194,12 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
       if (data.mode === "1D_ROOTS") {
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
-        rootsMetric.textContent = `${rootCount} Roots`;
-        quotientMetric.textContent = `dim ${Math.max(1, rootCount)}`;
+        rootsMetric.innerHTML = `\(${rootCount}\) Roots`;
+        quotientMetric.innerHTML = `\(\dim = ${Math.max(1, rootCount)}\)`;
+        if (window.renderMathSafely) {
+          window.renderMathSafely(rootsMetric);
+          window.renderMathSafely(quotientMetric);
+        }
 
         const traces = [
           {
@@ -3244,8 +3250,12 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
       else if (data.mode === "2D_CURVE" || data.mode === "2D_INTERSECTION") {
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
-        rootsMetric.textContent = `${rootCount} Roots`;
-        quotientMetric.textContent = `dim ${Math.max(1, rootCount)}`;
+        rootsMetric.innerHTML = `\(${rootCount}\) Roots`;
+        quotientMetric.innerHTML = `\(\dim = ${Math.max(1, rootCount)}\)`;
+        if (window.renderMathSafely) {
+          window.renderMathSafely(rootsMetric);
+          window.renderMathSafely(quotientMetric);
+        }
 
         const traces = [];
         const colors = ['#ffffff', '#a8d0ff', '#80b3ff', '#fbcfe8'];
@@ -3439,10 +3449,16 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
         if (energyBadge) energyBadge.textContent = `Parseval Energy: ${energyPct}%`;
 
         const resVal = document.getElementById("approx-residual-val");
-        if (resVal) resVal.textContent = `||f - f_N|| = ${(data.residual_norm_L2 || 0.0182).toFixed(4)}`;
+        if (resVal) {
+          resVal.innerHTML = `\(\|f - f_N\|_{L^2} = ${(data.residual_norm_L2 || 0.0182).toFixed(4)}\)`;
+          if (window.renderMathSafely) window.renderMathSafely(resVal);
+        }
 
         const engVal = document.getElementById("approx-energy-val");
-        if (engVal) engVal.textContent = (data.target_energy_L2 || 0.6667).toFixed(4);
+        if (engVal) {
+          engVal.innerHTML = `\(\|f\|^2 = ${(data.target_energy_L2 || 0.6667).toFixed(4)}\)`;
+          if (window.renderMathSafely) window.renderMathSafely(engVal);
+        }
 
         const traces = [
           {
@@ -3581,13 +3597,22 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
         }
 
         const dxBadge = document.getElementById("wave-deltax-badge");
-        if (dxBadge) dxBadge.textContent = `Δx = ${(data.delta_x || 0.5657).toFixed(4)}`;
+        if (dxBadge) {
+          dxBadge.innerHTML = `\(\Delta x = ${(data.delta_x || 0.5657).toFixed(4)}\)`;
+          if (window.renderMathSafely) window.renderMathSafely(dxBadge);
+        }
 
         const dpBadge = document.getElementById("wave-deltap-badge");
-        if (dpBadge) dpBadge.textContent = `Δp = ${(data.delta_p || 0.8839).toFixed(4)}`;
+        if (dpBadge) {
+          dpBadge.innerHTML = `\(\Delta p = ${(data.delta_p || 0.8839).toFixed(4)}\)`;
+          if (window.renderMathSafely) window.renderMathSafely(dpBadge);
+        }
 
         const prodTxt = document.getElementById("wave-product-text");
-        if (prodTxt) prodTxt.textContent = `Δx · Δp = ${prod} ≥ ℏ/2 = 0.5000`;
+        if (prodTxt) {
+          prodTxt.innerHTML = `\(\Delta x \cdot \Delta p = ${prod} \ge \frac{\hbar}{2} = 0.5000\)`;
+          if (window.renderMathSafely) window.renderMathSafely(prodTxt);
+        }
 
         const thmTxt = document.getElementById("wave-theorem-text");
         if (thmTxt && data.theorem) thmTxt.textContent = data.theorem;
@@ -3666,7 +3691,8 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
         const data = await res.json();
         const basisBox = document.getElementById("reduced-basis-list");
         if (data.reduced_basis && data.reduced_basis.length > 0) {
-          basisBox.innerHTML = data.reduced_basis.map((g, idx) => `g_${idx + 1} = ${g}`).join("<br>");
+          basisBox.innerHTML = data.reduced_basis.map((g, idx) => `\(g_{${idx + 1}} = ${g.replace(/\*/g, ' \cdot ')}\)`).join("<br>");
+          if (window.renderMathSafely) window.renderMathSafely(basisBox);
         }
       } catch (err) {
         console.error("Buchberger execution error:", err);
@@ -3813,8 +3839,9 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
         tbody.innerHTML = data.operator_eigenvalues.map((ev, i) => {
           const vCoord = data.variety_y_coordinates[i];
           const diff = Math.abs(ev - vCoord).toFixed(6);
-          return `Root ${i + 1}: Eigenvalue = ${ev.toFixed(4)} | Variety Coord = ${vCoord.toFixed(4)} (Diff: ${diff})<br>`;
+          return `Root ${i + 1}: \(\lambda_{${i+1}} = ${ev.toFixed(4)}\) | \(y_{${i+1}} = ${vCoord.toFixed(4)}\) (\(|\Delta| = ${diff}\))<br>`;
         }).join("");
+        if (window.renderMathSafely) window.renderMathSafely(tbody);
       } catch (err) {
         console.error("Bridge calculation error:", err);
       }
@@ -3843,6 +3870,14 @@ angle = \int_{-\infty}^{\infty} f(t) \cdot g(t) \, dt\).
         }
       };
       window.renderMathSafely();
+      const katexTimer = setInterval(() => {
+        if (window.renderMathInElement) {
+          clearInterval(katexTimer);
+          window.renderMathSafely();
+        }
+      }, 100);
+      setTimeout(() => clearInterval(katexTimer), 4000);
+
       onVarsInputChanged();
       await onAutoPresetChanged();
       await runBuchbergerNow();
