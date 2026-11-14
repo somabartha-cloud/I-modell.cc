@@ -29,16 +29,16 @@
           colors: {
             snow: {
               canvas: '#141414',
-              surface: '#181818',
-              card: '#222222',
-              cardHover: '#282828',
-              border: '#2b2b2b',
-              borderSubtle: '#242424',
-              lightCard: '#eaf4fe',
-              lightCardHover: '#dcebfa',
-              textMuted: '#8a8a8a',
-              textSubtle: '#5c5c5c',
-              blueAccent: '#80b3ff',
+              surface: '#161616',
+              card: '#1C1C1E',
+              cardHover: '#242426',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderSubtle: 'rgba(255, 255, 255, 0.05)',
+              lightCard: '#EBF5FA',
+              lightCardHover: '#DFEEF7',
+              textMuted: '#8E8E93',
+              textSubtle: '#6E6E73',
+              blueAccent: '#A8C5DA',
             }
           }
         }
@@ -164,51 +164,407 @@
     .katex-display {
       margin: 0.35rem 0 !important;
       overflow-x: auto;
-      padding: 0.1rem 0;
+      overflow-y: hidden;
+      padding: 0.2rem 0;
     }
 
-    /* Light Mode Theme Overrides */
+    /* ================================================================ UNIFIED SNOWUI / BYEWIND DESIGN SYSTEM */
+    :root {
+      --snow-canvas: #141414;
+      --snow-chrome: #161616;
+      --snow-card: #1C1C1E;
+      --snow-card-hover: #212124;
+      --snow-well: #151517;
+      --snow-well-elevated: #242428;
+      --snow-border: rgba(255, 255, 255, 0.08);
+      --snow-border-subtle: rgba(255, 255, 255, 0.05);
+      --snow-border-strong: rgba(255, 255, 255, 0.15);
+      --snow-text: #F5F5F7;
+      --snow-text-secondary: #D1D1D6;
+      --snow-text-muted: #8E8E93;
+      --snow-text-subtle: #6E6E73;
+      --snow-ice-bg: linear-gradient(135deg, #EBF5FA 0%, #DFEEF7 100%);
+      --snow-ice-border: rgba(168, 197, 218, 0.45);
+      --snow-accent: #A8C5DA;
+      --snow-accent-text: #A8C5DA;
+      --snow-mint: #A1E3CB;
+      --snow-rose: #FF6B6B;
+      --snow-amber: #F59E0B;
+      --snow-btn-primary-bg: #FFFFFF;
+      --snow-btn-primary-text: #0F172A;
+      --snow-btn-primary-hover: #E5E7EB;
+      --snow-nav-active-bg: rgba(255, 255, 255, 0.07);
+      --snow-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.65);
+    }
+
     body.light-mode {
-      background-color: #F8FAFC !important;
-      color: #0F172A !important;
+      --snow-canvas: #F5F7FA;
+      --snow-chrome: #FFFFFF;
+      --snow-card: #FFFFFF;
+      --snow-card-hover: #FAFBFD;
+      --snow-well: #F1F5F9;
+      --snow-well-elevated: #E2E8F0;
+      --snow-border: rgba(15, 23, 42, 0.09);
+      --snow-border-subtle: rgba(15, 23, 42, 0.06);
+      --snow-border-strong: rgba(15, 23, 42, 0.16);
+      --snow-text: #0F172A;
+      --snow-text-secondary: #334155;
+      --snow-text-muted: #64748B;
+      --snow-text-subtle: #64748B;
+      --snow-ice-bg: linear-gradient(135deg, #EBF5FA 0%, #DCECF7 100%);
+      --snow-ice-border: rgba(3, 105, 161, 0.18);
+      --snow-accent: #0284C7;
+      --snow-accent-text: #0369A1;
+      --snow-mint: #059669;
+      --snow-rose: #E11D48;
+      --snow-amber: #D97706;
+      --snow-btn-primary-bg: #0F172A;
+      --snow-btn-primary-text: #FFFFFF;
+      --snow-btn-primary-hover: #1E293B;
+      --snow-nav-active-bg: #F1F5F9;
+      --snow-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+      background-color: var(--snow-canvas) !important;
+      color: var(--snow-text) !important;
     }
-    body.light-mode #left-sidebar,
+
+    body {
+      background-color: var(--snow-canvas);
+      color: var(--snow-text);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Unified Chrome (Sidebar & Translucent Sticky Header) */
+    #left-sidebar {
+      background-color: var(--snow-chrome) !important;
+      border-color: var(--snow-border) !important;
+    }
+    header {
+      background-color: rgba(22, 22, 22, 0.86) !important;
+      border-color: var(--snow-border) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
     body.light-mode header {
-      background-color: #FFFFFF !important;
-      border-color: #E2E8F0 !important;
+      background-color: rgba(255, 255, 255, 0.88) !important;
+      border-color: var(--snow-border) !important;
     }
-    body.light-mode .flex-1.bg-\[\#141414\] {
-      background-color: #F8FAFC !important;
+    main, .flex-1.bg-\[\#141414\] {
+      background-color: var(--snow-canvas) !important;
     }
-    body.light-mode .bento-card {
-      background-color: #FFFFFF !important;
-      border-color: #E2E8F0 !important;
+
+    /* Unified 20px Squircle Bento Cards */
+    .bento-card {
+      background: var(--snow-card) !important;
+      border: 1px solid var(--snow-border) !important;
+      border-radius: 20px !important;
+      box-shadow: var(--snow-shadow-card) !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .bento-card:hover {
+      border-color: var(--snow-border-strong) !important;
+    }
+    .bento-light-card {
+      background: var(--snow-ice-bg) !important;
+      border: 1px solid var(--snow-ice-border) !important;
+      border-radius: 20px !important;
       color: #0F172A !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 20px -14px rgba(14, 116, 144, 0.22) !important;
     }
-    body.light-mode .text-white {
-      color: #0F172A !important;
+    .bento-light-card .text-slate-950,
+    body.light-mode .bento-light-card .text-slate-950 { color: #0F172A !important; }
+    .bento-light-card .text-slate-900,
+    body.light-mode .bento-light-card .text-slate-900 { color: #0F172A !important; }
+    .bento-light-card .text-slate-700,
+    body.light-mode .bento-light-card .text-slate-700 { color: #334155 !important; }
+    .bento-light-card .text-slate-500,
+    body.light-mode .bento-light-card .text-slate-500 { color: #475569 !important; }
+
+    /* Signature Left-Rail Sidebar Indicator Pill */
+    .snow-nav-item {
+      position: relative;
+      border-radius: 10px !important;
+      color: var(--snow-text-muted);
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .snow-nav-item:hover {
+      background: var(--snow-nav-active-bg);
+      color: var(--snow-text);
+    }
+    .snow-nav-item.active {
+      background: var(--snow-nav-active-bg) !important;
+      color: var(--snow-text) !important;
+      font-weight: 600 !important;
+    }
+    .snow-nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--snow-accent);
     }
     body.light-mode .snow-nav-item {
       color: #475569 !important;
     }
-    body.light-mode .snow-nav-item:hover,
-    body.light-mode .snow-nav-item.active {
-      background-color: #F1F5F9 !important;
+    body.light-mode .snow-nav-item:hover {
+      background: #F8FAFC !important;
       color: #0F172A !important;
     }
-    body.light-mode .snow-input,
-    body.light-mode .bg-\[\#202020\],
+    body.light-mode .snow-nav-item.active {
+      background: #F1F5F9 !important;
+      color: #0F172A !important;
+    }
+
+    /* Smooth anchor landing below sticky header */
+    [id^="treatise-sec"] {
+      scroll-margin-top: 76px;
+    }
+
+    /* Tabular numerals for stable metric alignment */
+    [id^="metric-"],
+    [id^="approx-"],
+    [id^="wave-"],
+    table td {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Keyboard Accessibility */
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--snow-accent);
+      outline-offset: 2px;
+    }
+
+    /* KaTeX Contrast Integrity */
+    .katex { color: inherit; }
+    .bento-light-card .katex,
+    body.light-mode .bento-light-card .katex {
+      color: #0F172A !important;
+    }
+
+    /* Plot containers seamlessly integrated into cards */
+    [id^="plot-"] {
+      background-color: var(--snow-well) !important;
+      border: 1px solid var(--snow-border-subtle);
+    }
+    #plot-projections-bar {
+      background-color: transparent !important;
+      border: none !important;
+    }
+
+    /* Light Mode Nested Surfaces & Wells */
+    body.light-mode .bg-\[\#141414\] { background-color: var(--snow-canvas) !important; }
     body.light-mode .bg-\[\#181818\],
+    body.light-mode .bg-\[\#1a1a1a\],
     body.light-mode .bg-\[\#1c1c1c\],
-    body.light-mode .bg-\[\#252525\] {
-      background-color: #F1F5F9 !important;
+    body.light-mode .bg-\[\#1f1f1f\],
+    body.light-mode .bg-\[\#202020\] {
+      background-color: var(--snow-well) !important;
+      border-color: var(--snow-border) !important;
+    }
+    body.light-mode .bg-\[\#252525\],
+    body.light-mode .bg-\[\#282828\],
+    body.light-mode .bg-\[\#2a2a2a\] {
+      background-color: var(--snow-well-elevated) !important;
+      border-color: var(--snow-border) !important;
+    }
+    body.light-mode .hover\:bg-\[\#1a1a1a\]:hover { background-color: #E8EEF5 !important; }
+    body.light-mode .hover\:bg-\[\#282828\]:hover,
+    body.light-mode .hover\:bg-\[\#333333\]:hover,
+    body.light-mode .hover\:bg-\[\#333\]:hover { background-color: #CBD5E1 !important; }
+
+    /* Academy Tinted Semantic Wells (Light Mode Soft Pastels) */
+    body.light-mode .bg-\[\#1c1a14\] {
+      background-color: #FFFBEB !important;
+      border-color: rgba(217, 119, 6, 0.25) !important;
+    }
+    body.light-mode .bg-\[\#141b24\],
+    body.light-mode .bg-\[\#161a22\] {
+      background-color: #EFF6FF !important;
+      border-color: rgba(2, 132, 199, 0.22) !important;
+    }
+    body.light-mode .bg-\[\#1c1824\] {
+      background-color: #F5F3FF !important;
+      border-color: rgba(109, 40, 217, 0.22) !important;
+    }
+    body.light-mode .bg-\[\#151c1a\],
+    body.light-mode .bg-\[\#18201a\] {
+      background-color: #ECFDF5 !important;
+      border-color: rgba(5, 150, 105, 0.22) !important;
+    }
+    body.light-mode .bg-\[\#241818\] {
+      background-color: #FFF1F2 !important;
+      border-color: rgba(225, 29, 72, 0.22) !important;
+    }
+
+    body.light-mode .bg-amber-400\/10,
+    body.light-mode .bg-amber-400\/20 {
+      background-color: rgba(217, 119, 6, 0.10) !important;
+    }
+    body.light-mode .bg-emerald-400\/10,
+    body.light-mode .bg-emerald-500\/10 {
+      background-color: rgba(5, 150, 105, 0.09) !important;
+    }
+    body.light-mode .bg-sky-400\/10,
+    body.light-mode .bg-blue-400\/10 {
+      background-color: rgba(2, 132, 199, 0.09) !important;
+    }
+    body.light-mode .bg-purple-400\/10 {
+      background-color: rgba(109, 40, 217, 0.09) !important;
+    }
+    body.light-mode .bg-rose-400\/10,
+    body.light-mode .bg-rose-500\/10 {
+      background-color: rgba(225, 29, 72, 0.09) !important;
+    }
+
+    /* High-Contrast Light Mode Text Remapping */
+    body.light-mode .text-white,
+    body.light-mode .text-\[\#f3f4f6\],
+    body.light-mode .hover\:text-white:hover {
+      color: #0F172A !important;
+    }
+    body.light-mode .text-snow-textMuted { color: #475569 !important; }
+    body.light-mode .text-snow-textSubtle { color: #64748B !important; }
+    body.light-mode .text-snow-blueAccent,
+    body.light-mode .text-sky-300,
+    body.light-mode .text-sky-400,
+    body.light-mode .text-cyan-300 { color: #0369A1 !important; }
+    body.light-mode .text-sky-100\/80,
+    body.light-mode .text-cyan-100\/80 { color: #334155 !important; }
+    body.light-mode .text-emerald-300,
+    body.light-mode .text-emerald-400,
+    body.light-mode .text-emerald-400\/90 { color: #047857 !important; }
+    body.light-mode .text-emerald-100\/80,
+    body.light-mode .text-emerald-200\/70 { color: #065F46 !important; }
+    body.light-mode .text-amber-300,
+    body.light-mode .text-amber-400 { color: #B45309 !important; }
+    body.light-mode .text-amber-100\/80 { color: #78350F !important; }
+    body.light-mode .text-rose-300,
+    body.light-mode .text-rose-400,
+    body.light-mode .text-rose-400\/90 { color: #BE123C !important; }
+    body.light-mode .text-rose-200\/70 { color: #881337 !important; }
+    body.light-mode .text-purple-300,
+    body.light-mode .text-purple-400 { color: #6D28D9 !important; }
+    body.light-mode .text-purple-100\/80 { color: #4C1D95 !important; }
+
+    /* Progress Bars & Legends in Light Mode */
+    body.light-mode .bg-\[\#a8d0ff\],
+    body.light-mode .bg-\[\#80b3ff\],
+    body.light-mode .bg-snow-blueAccent {
+      background-color: #0284C7 !important;
+    }
+    body.light-mode .bg-\[\#3a4454\] {
+      background-color: #CBD5E1 !important;
+    }
+
+    /* Active Segmented Pills (Academy Track Filter & Monomial Order) */
+    body.light-mode button[id^="academy-filter-"].bg-\[\#282828\],
+    body.light-mode button[id^="order-"].bg-\[\#2a2a2a\] {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1px solid var(--snow-border) !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* Primary Action CTA Buttons (Snow White in Dark -> Deep Ink in Light) */
+    body.light-mode button.bg-white.text-black {
+      background-color: var(--snow-btn-primary-bg) !important;
+      color: var(--snow-btn-primary-text) !important;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.25) !important;
+    }
+    body.light-mode button.bg-white.text-black:hover {
+      background-color: var(--snow-btn-primary-hover) !important;
+      color: #FFFFFF !important;
+    }
+    body.light-mode button.bg-white.text-black * {
+      color: #FFFFFF !important;
+    }
+
+    /* Inputs, Selects & Borders */
+    .snow-input {
+      background-color: var(--snow-well) !important;
+      border-color: var(--snow-border) !important;
+      color: var(--snow-text) !important;
+    }
+    body.light-mode .snow-input,
+    body.light-mode input,
+    body.light-mode textarea,
+    body.light-mode select {
+      background-color: #FFFFFF !important;
       border-color: #CBD5E1 !important;
       color: #0F172A !important;
+    }
+    body.light-mode select.bg-transparent {
+      background-color: transparent !important;
+      border-color: transparent !important;
+    }
+    #academy-search-input,
+    body.light-mode #academy-search-input {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body.light-mode input[type="checkbox"] {
+      background-color: #FFFFFF !important;
+      accent-color: #0284C7;
+    }
+    input[type="range"],
+    body.light-mode input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent !important;
+      border: none !important;
+      height: 18px;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    body.light-mode input[type="range"]::-webkit-slider-runnable-track {
+      background: rgba(15, 23, 42, 0.14);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 14px;
+      width: 14px;
+      border-radius: 9999px;
+      background: var(--snow-accent);
+      margin-top: -5px;
+      border: 2px solid var(--snow-card);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
     body.light-mode select option {
       background-color: #FFFFFF !important;
       color: #0F172A !important;
+    }
+    body.light-mode .border-\[\#242424\],
+    body.light-mode .border-\[\#252525\],
+    body.light-mode .border-\[\#262626\],
+    body.light-mode .border-\[\#282828\],
+    body.light-mode .border-\[\#2b2b2b\],
+    body.light-mode .divide-\[\#282828\] > * + * {
+      border-color: var(--snow-border) !important;
+    }
+    body.light-mode #ml-theme-toggle {
+      background-color: #FFFFFF !important;
+      border-color: var(--snow-border-strong) !important;
+      color: #0F172A !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    body.light-mode #ml-theme-toggle:hover {
+      background-color: #F1F5F9 !important;
+    }
+    body.light-mode ::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.18) !important;
     }
   </style>
 </head>
@@ -432,7 +788,7 @@
           </div>
 
           <!-- Right Column: Projections vs Actuals Stacked Bar Chart Card -->
-          <div class="lg:col-span-5 bento-card p-5 flex flex-col justify-between h-[304px]">
+          <div class="lg:col-span-5 bento-card p-5 flex flex-col justify-between h-[304px] overflow-hidden">
             <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
               <h3 class="text-xs font-bold text-white">Projections vs Actuals</h3>
               <div class="flex items-center gap-3 text-[10px] font-medium text-snow-textMuted">
@@ -440,7 +796,7 @@
                 <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-[#a8d0ff]"></span>Projections</span>
               </div>
             </div>
-            <div id="plot-projections-bar" class="w-full flex-1"></div>
+            <div id="plot-projections-bar" class="w-full h-[222px] min-h-0 overflow-hidden"></div>
           </div>
 
         </div>
@@ -2246,30 +2602,70 @@
       }
     }
 
+    const mlPlotCache = {
+      auto: null,
+      approx: null,
+      wave: null,
+      variety3d: null,
+      varietyVars: ["x", "y", "z"],
+      gramSchmidt: null,
+      spectral: null,
+      bridge: null
+    };
+
+    function getMlPlotTheme() {
+      const isLight = document.body.classList.contains("light-mode");
+      return {
+        isLight,
+        paperBg: "rgba(0,0,0,0)",
+        plotBg: "rgba(0,0,0,0)",
+        gridCol: isLight ? "rgba(15, 23, 42, 0.07)" : "rgba(255, 255, 255, 0.06)",
+        zeroCol: isLight ? "rgba(15, 23, 42, 0.16)" : "rgba(255, 255, 255, 0.14)",
+        textCol: isLight ? "#475569" : "#8E8E93",
+        primaryLine: isLight ? "#0F172A" : "#FFFFFF",
+        accentLine: isLight ? "#0284C7" : "#A8C5DA",
+        accentSoft: isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(168, 197, 218, 0.16)",
+        barActual: isLight ? "#CBD5E1" : "#334155",
+        barProj: isLight ? "#0284C7" : "#A8C5DA",
+        mintLine: isLight ? "#059669" : "#34D399",
+        mintSoft: isLight ? "rgba(5, 150, 105, 0.14)" : "rgba(52, 211, 153, 0.16)",
+        roseLine: isLight ? "#E11D48" : "#FF6B6B",
+        roseSoft: isLight ? "rgba(225, 29, 72, 0.12)" : "rgba(255, 107, 107, 0.12)",
+        dotFill: isLight ? "#0284C7" : "#EBF5FA",
+        dotBorder: isLight ? "#FFFFFF" : "#A8C5DA",
+        sceneBg: isLight ? "#EEF2F6" : "#161618",
+        sceneGrid: isLight ? "rgba(15, 23, 42, 0.09)" : "rgba(255, 255, 255, 0.08)",
+        font: { family: '"Plus Jakarta Sans", Inter, sans-serif', size: 11, color: isLight ? "#475569" : "#8E8E93" },
+        hoverlabel: {
+          bgcolor: isLight ? "#FFFFFF" : "#1C1C1E",
+          bordercolor: isLight ? "rgba(15, 23, 42, 0.14)" : "rgba(255, 255, 255, 0.14)",
+          font: { color: isLight ? "#0F172A" : "#F5F5F7", family: '"Plus Jakarta Sans", Inter, sans-serif', size: 11 }
+        }
+      };
+    }
+
+    function refreshAllMlChartsTheme() {
+      if (!window.Plotly) return;
+      renderProjectionsBarChart(mlPlotCache.auto || {});
+      if (mlPlotCache.auto) {
+        renderAutoGraphResult(mlPlotCache.auto);
+        renderLocationBreakdown(mlPlotCache.auto);
+      }
+      if (mlPlotCache.approx) drawHilbertApproximation(mlPlotCache.approx);
+      if (mlPlotCache.wave) drawQuantumUncertainty(mlPlotCache.wave);
+      if (mlPlotCache.variety3d) drawVariety3D(mlPlotCache.variety3d, mlPlotCache.varietyVars);
+      if (mlPlotCache.gramSchmidt) drawGramSchmidt(mlPlotCache.gramSchmidt);
+      if (mlPlotCache.spectral) drawSpectralOperator(mlPlotCache.spectral);
+      if (mlPlotCache.bridge) drawBridgeCalculation(mlPlotCache.bridge);
+    }
+
     window.toggleTheme = function() {
       const isLight = document.body.classList.toggle("light-mode");
       try {
         localStorage.setItem("iengine_theme", isLight ? "light" : "dark");
       } catch (e) {}
       updateMlThemeUI(isLight);
-
-      const bgPlot = isLight ? "#F8FAFC" : "#181818";
-      const gridCol = isLight ? "#E2E8F0" : "#262626";
-      const textCol = isLight ? "#334155" : "#8a8a8a";
-      ["plot-autograph-main", "plot-mini-location", "plot-approx-curve", "plot-wave-x", "plot-wave-p", "plot-gram-schmidt", "plot-eigenfunctions"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.data && window.Plotly) {
-          try {
-            Plotly.relayout(el, {
-              plot_bgcolor: bgPlot,
-              "xaxis.color": textCol,
-              "xaxis.gridcolor": gridCol,
-              "yaxis.color": textCol,
-              "yaxis.gridcolor": gridCol
-            });
-          } catch (e) {}
-        }
-      });
+      refreshAllMlChartsTheme();
     };
 
     (function initMlTheme() {
@@ -3121,8 +3517,9 @@
       }
     }
 
-    // Render Projections vs Actuals Stacked Bar Chart (Matches I-Engine image)
+    // Render Projections vs Actuals Stacked Bar Chart (Matches SnowUI spec)
     function renderProjectionsBarChart(data) {
+      const t = getMlPlotTheme();
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
       const actuals = [16, 21, 14, 27, 20, 18];
       const projections = [8, 11, 7, 10, 9, 8];
@@ -3133,34 +3530,46 @@
           y: actuals,
           name: 'Actuals',
           type: 'bar',
-          marker: { color: '#3a4454', cornerRadius: 4 },
+          marker: { color: t.barActual, cornerradius: 3 },
+          hovertemplate: "%{x} Actuals: <b>%{y}M</b><extra></extra>",
         },
         {
           x: months,
           y: projections,
           name: 'Projections',
           type: 'bar',
-          marker: { color: '#a8d0ff', cornerRadius: 4 },
+          marker: { color: t.barProj, cornerradius: 4 },
+          hovertemplate: "%{x} Projections: <b>%{y}M</b><extra></extra>",
         }
       ];
 
+      const barContainer = document.getElementById("plot-projections-bar");
+      const barH = (barContainer && barContainer.clientHeight > 60) ? barContainer.clientHeight : 222;
       const layout = {
+        height: barH,
         barmode: 'stack',
-        margin: { l: 30, r: 10, t: 10, b: 30 },
-        paper_bgcolor: 'transparent',
-        plot_bgcolor: 'transparent',
+        bargap: 0.42,
+        margin: { l: 34, r: 10, t: 10, b: 28 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
         showlegend: false,
         xaxis: {
-          color: '#8a8a8a',
+          color: t.textCol,
           gridcolor: 'transparent',
-          tickfont: { size: 10, family: 'Plus Jakarta Sans' },
+          linecolor: 'transparent',
+          zeroline: false,
+          tickfont: { size: 10, family: 'Plus Jakarta Sans', color: t.textCol },
         },
         yaxis: {
-          color: '#8a8a8a',
-          gridcolor: '#262626',
+          color: t.textCol,
+          gridcolor: t.gridCol,
+          linecolor: 'transparent',
+          zeroline: false,
           tickvals: [0, 10, 20, 30],
           ticktext: ['0', '10M', '20M', '30M'],
-          tickfont: { size: 10, family: 'Plus Jakarta Sans' },
+          tickfont: { size: 10, family: 'Plus Jakarta Sans', color: t.textCol },
         }
       };
 
@@ -3169,6 +3578,7 @@
 
     // Render Critical Root Witnesses
     function renderLocationBreakdown(data) {
+      const t = getMlPlotTheme();
       const roots = data.intersection_points || [];
       const container = document.getElementById("location-progress-list");
 
@@ -3179,16 +3589,19 @@
           y: roots.map(r => r[1]),
           mode: 'markers',
           type: 'scatter',
-          marker: { size: 7, color: '#a8d0ff', line: { color: '#ffffff', width: 1.5 } }
+          marker: { size: 8, color: t.dotFill, line: { color: t.dotBorder, width: 1.5 } },
+          hovertemplate: "(%{x:.2f}, %{y:.2f})<extra>Witness Root</extra>"
         }
       ];
 
       Plotly.newPlot("plot-mini-location", miniTraces, {
-        margin: { l: 20, r: 10, t: 10, b: 20 },
-        paper_bgcolor: 'transparent',
-        plot_bgcolor: '#181818',
-        xaxis: { showgrid: true, gridcolor: '#262626', zerolinecolor: '#333', tickfont: { size: 8, color: '#666' } },
-        yaxis: { showgrid: true, gridcolor: '#262626', zerolinecolor: '#333', tickfont: { size: 8, color: '#666' } },
+        margin: { l: 24, r: 10, t: 10, b: 22 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { showgrid: true, gridcolor: t.gridCol, zerolinecolor: t.zeroCol, tickfont: { size: 8, color: t.textCol } },
+        yaxis: { showgrid: true, gridcolor: t.gridCol, zerolinecolor: t.zeroCol, tickfont: { size: 8, color: t.textCol } },
       }, { responsive: true, displayModeBar: false });
 
       if (roots.length > 0) {
@@ -3198,8 +3611,8 @@
           return `
             <div class="space-y-1">
               <div class="flex justify-between font-medium">
-                <span class="text-white">Witness \(\alpha_{${idx+1}}\) (${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})</span>
-                <span class="text-snow-textMuted">\(\|\alpha_{${idx+1}}\| = ${norm.toFixed(2)}\)</span>
+                <span class="text-white">Witness \\(\\alpha_{${idx+1}}\\) (${pt[0].toFixed(2)}, ${pt[1].toFixed(2)})</span>
+                <span class="text-snow-textMuted">\\(\\|\\alpha_{${idx+1}}\\| = ${norm.toFixed(2)}\\)</span>
               </div>
               <div class="w-full h-1.5 bg-[#2a2a2a] rounded-full overflow-hidden">
                 <div class="h-full bg-[#a8d0ff] rounded-full" style="width: ${pct}%"></div>
@@ -3212,6 +3625,8 @@
     }
 
     function renderAutoGraphResult(data) {
+      mlPlotCache.auto = data;
+      const t = getMlPlotTheme();
       document.getElementById("header-badge-text").textContent = data.badge_text || "Graph Active";
       document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
       document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Viewport: ${data.mode}`;
@@ -3225,8 +3640,8 @@
       if (data.mode === "1D_ROOTS") {
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
-        rootsMetric.innerHTML = `\(${rootCount}\) Roots`;
-        quotientMetric.innerHTML = `\(\dim = ${Math.max(1, rootCount)}\)`;
+        rootsMetric.innerHTML = `\\(${rootCount}\\) Roots`;
+        quotientMetric.innerHTML = `\\(\\dim = ${Math.max(1, rootCount)}\\)`;
         if (window.renderMathSafely) {
           window.renderMathSafely(rootsMetric);
           window.renderMathSafely(quotientMetric);
@@ -3239,7 +3654,7 @@
             type: 'scatter',
             mode: 'lines',
             name: 'Generator f₁ = 0',
-            line: { color: '#ffffff', width: 2.5, shape: 'spline' },
+            line: { color: t.primaryLine, width: 2.5, shape: 'spline' },
           },
           {
             x: [data.x_vals[0], data.x_vals[data.x_vals.length - 1]],
@@ -3247,7 +3662,7 @@
             type: 'scatter',
             mode: 'lines',
             name: 'Elimination f₂ = 0',
-            line: { color: '#80b3ff', dash: 'dot', width: 2 },
+            line: { color: t.accentLine, dash: 'dot', width: 2 },
           },
         ];
 
@@ -3258,17 +3673,19 @@
             type: 'scatter',
             mode: 'markers',
             name: 'Real Roots',
-            marker: { size: 9, color: '#eaf4fe', line: { color: '#80b3ff', width: 2 } },
+            marker: { size: 9, color: t.dotFill, line: { color: t.dotBorder, width: 2 } },
           });
         }
 
         Plotly.newPlot("plot-autograph-main", traces, {
-          margin: { l: 45, r: 20, t: 20, b: 40 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: data.variables[0], color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'f(x)', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a' } }
+          margin: { l: 45, r: 20, t: 22, b: 40 },
+          paper_bgcolor: t.paperBg,
+          plot_bgcolor: t.plotBg,
+          font: t.font,
+          hoverlabel: t.hoverlabel,
+          xaxis: { title: data.variables[0], color: t.textCol, gridcolor: 'transparent', zerolinecolor: t.zeroCol },
+          yaxis: { title: 'f(x)', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+          legend: { orientation: 'h', y: 1.15, font: { color: t.textCol } }
         }, { responsive: true, displaylogo: false });
 
         diagBox.innerHTML = `
@@ -3277,19 +3694,19 @@
         `;
       }
 
-      // 2D RENDERING (Matches dual smooth curves in I-Engine screenshot)
+      // 2D RENDERING
       else if (data.mode === "2D_CURVE" || data.mode === "2D_INTERSECTION") {
         cadPanel.classList.add("hidden");
         const rootCount = (data.intersection_points || []).length;
-        rootsMetric.innerHTML = `\(${rootCount}\) Roots`;
-        quotientMetric.innerHTML = `\(\dim = ${Math.max(1, rootCount)}\)`;
+        rootsMetric.innerHTML = `\\(${rootCount}\\) Roots`;
+        quotientMetric.innerHTML = `\\(\\dim = ${Math.max(1, rootCount)}\\)`;
         if (window.renderMathSafely) {
           window.renderMathSafely(rootsMetric);
           window.renderMathSafely(quotientMetric);
         }
 
         const traces = [];
-        const colors = ['#ffffff', '#a8d0ff', '#80b3ff', '#fbcfe8'];
+        const colors = [t.primaryLine, t.accentLine, t.mintLine, t.roseLine];
 
         data.equations_data.forEach((eq, idx) => {
           traces.push({
@@ -3299,7 +3716,7 @@
             type: 'contour',
             contours: { start: 0, end: 0, size: 0.05, coloring: 'none' },
             line: { width: 2.8, color: colors[idx % colors.length] },
-            name: idx === 0 ? 'Current Week' : 'Previous Week',
+            name: idx === 0 ? 'Current Curve' : 'Constraint Locus',
             showscale: false,
           });
         });
@@ -3311,17 +3728,19 @@
             type: 'scatter',
             mode: 'markers',
             name: 'Zero Locus V(I)',
-            marker: { size: 10, color: '#eaf4fe', line: { color: '#80b3ff', width: 2.5 } },
+            marker: { size: 10, color: t.dotFill, line: { color: t.dotBorder, width: 2.5 } },
           });
         }
 
         Plotly.newPlot("plot-autograph-main", traces, {
-          margin: { l: 45, r: 20, t: 20, b: 40 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: data.variables[0], color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: data.variables[1], color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a' } }
+          margin: { l: 45, r: 20, t: 22, b: 40 },
+          paper_bgcolor: t.paperBg,
+          plot_bgcolor: t.plotBg,
+          font: t.font,
+          hoverlabel: t.hoverlabel,
+          xaxis: { title: data.variables[0], color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+          yaxis: { title: data.variables[1], color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+          legend: { orientation: 'h', y: 1.15, font: { color: t.textCol } }
         }, { responsive: true, displaylogo: false });
 
         diagBox.innerHTML = `
@@ -3347,10 +3766,10 @@
             mode: 'markers',
             type: 'scatter3d',
             marker: {
-              size: 2.2,
+              size: 2.4,
               color: surf.scatter.z,
               colorscale: colorscales[idx % colorscales.length],
-              opacity: 0.65,
+              opacity: 0.72,
             },
             name: surf.equation,
           });
@@ -3363,19 +3782,21 @@
             z: data.space_curve.z,
             mode: 'markers',
             type: 'scatter3d',
-            marker: { size: 4.5, color: '#ffffff', symbol: 'circle' },
+            marker: { size: 4.5, color: t.primaryLine, symbol: 'circle' },
             name: 'Space Curve Intersection',
           });
         }
 
         const layout = {
           margin: { l: 0, r: 0, b: 0, t: 0 },
-          paper_bgcolor: 'transparent',
+          paper_bgcolor: t.paperBg,
+          font: t.font,
+          hoverlabel: t.hoverlabel,
           scene: {
-            xaxis: { title: data.variables[0], color: '#8a8a8a', gridcolor: '#262626' },
-            yaxis: { title: data.variables[1], color: '#8a8a8a', gridcolor: '#262626' },
-            zaxis: { title: data.variables[2], color: '#8a8a8a', gridcolor: '#262626' },
-            bgcolor: '#181818',
+            xaxis: { title: data.variables[0], color: t.textCol, backgroundcolor: t.sceneBg, gridcolor: t.sceneGrid, showbackground: true },
+            yaxis: { title: data.variables[1], color: t.textCol, backgroundcolor: t.sceneBg, gridcolor: t.sceneGrid, showbackground: true },
+            zaxis: { title: data.variables[2], color: t.textCol, backgroundcolor: t.sceneBg, gridcolor: t.sceneGrid, showbackground: true },
+            bgcolor: t.sceneBg,
             camera: { eye: { x: 1.6, y: 1.6, z: 1.4 } },
           },
         };
@@ -3390,7 +3811,9 @@
 
       // N > 3 HYPER-MANIFOLD RENDERING
       else if (data.mode === "ND_HYPER_MANIFOLD") {
+        const cachedRoot = data;
         renderAutoGraphResult(data.slice_3d_data);
+        mlPlotCache.auto = cachedRoot;
         rootsMetric.textContent = `${data.dimension}D Slice`;
         quotientMetric.textContent = `dim ${data.dimension * 2}`;
 
@@ -3457,6 +3880,76 @@
       runHilbertApproximationNow();
     }
 
+    function drawHilbertApproximation(data, maxOrder, targetExpr, basisFamily) {
+      if (!data || !data.x_grid) return;
+      const t = getMlPlotTheme();
+      const orderVal = maxOrder !== undefined ? maxOrder : (parseInt(document.getElementById("approx-order-slider")?.value || "6", 10));
+      const exprVal = targetExpr || (document.getElementById("approx-func-select")?.value || "abs(x)");
+      const famVal = basisFamily || (document.getElementById("approx-basis-family")?.value || "legendre");
+
+      // Update telemetry badges
+      const energyPct = data.energy_ratio_pct !== undefined ? data.energy_ratio_pct.toFixed(2) : "99.85";
+      const energyBadge = document.getElementById("approx-energy-badge");
+      if (energyBadge) energyBadge.textContent = `Parseval Energy: ${energyPct}%`;
+
+      const resVal = document.getElementById("approx-residual-val");
+      if (resVal) {
+        resVal.innerHTML = `\\(\\|f - f_N\\|_{L^2} = ${(data.residual_norm_L2 || 0.0182).toFixed(4)}\\)`;
+        if (window.renderMathSafely) window.renderMathSafely(resVal);
+      }
+
+      const engVal = document.getElementById("approx-energy-val");
+      if (engVal) {
+        engVal.innerHTML = `\\(\\|f\\|^2 = ${(data.target_energy_L2 || 0.6667).toFixed(4)}\\)`;
+        if (window.renderMathSafely) window.renderMathSafely(engVal);
+      }
+
+      const traces = [
+        {
+          x: data.x_grid,
+          y: data.target_curve,
+          type: 'scatter',
+          mode: 'lines',
+          name: `Target f(x) = ${exprVal}`,
+          line: { color: t.primaryLine, width: 2.8 },
+        },
+        {
+          x: data.x_grid,
+          y: data.final_approximation,
+          type: 'scatter',
+          mode: 'lines',
+          name: `Projection f_${orderVal}(x) [${famVal}]`,
+          line: { color: t.accentLine, width: 2.2, dash: 'dot' },
+        }
+      ];
+
+      if (data.residual_curve) {
+        traces.push({
+          x: data.x_grid,
+          y: data.residual_curve,
+          type: 'scatter',
+          mode: 'lines',
+          name: 'Error Residual',
+          line: { color: t.roseLine, width: 1.2 },
+          fill: 'tozeroy',
+          fillcolor: t.roseSoft
+        });
+      }
+
+      const layout = {
+        margin: { l: 45, r: 20, t: 25, b: 35 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { title: 'x', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        yaxis: { title: 'f(x)', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        legend: { orientation: 'h', y: 1.15, font: { color: t.textCol, size: 10 } },
+      };
+
+      Plotly.react("plot-approx-curve", traces, layout, { responsive: true, displaylogo: false });
+    }
+
     async function runHilbertApproximationNow() {
       const funcSelect = document.getElementById("approx-func-select");
       const targetExpr = funcSelect ? funcSelect.value : "abs(x)";
@@ -3473,67 +3966,8 @@
         });
 
         if (!data || !data.x_grid) return;
-
-        // Update telemetry badges
-        const energyPct = data.energy_ratio_pct !== undefined ? data.energy_ratio_pct.toFixed(2) : "99.85";
-        const energyBadge = document.getElementById("approx-energy-badge");
-        if (energyBadge) energyBadge.textContent = `Parseval Energy: ${energyPct}%`;
-
-        const resVal = document.getElementById("approx-residual-val");
-        if (resVal) {
-          resVal.innerHTML = `\(\|f - f_N\|_{L^2} = ${(data.residual_norm_L2 || 0.0182).toFixed(4)}\)`;
-          if (window.renderMathSafely) window.renderMathSafely(resVal);
-        }
-
-        const engVal = document.getElementById("approx-energy-val");
-        if (engVal) {
-          engVal.innerHTML = `\(\|f\|^2 = ${(data.target_energy_L2 || 0.6667).toFixed(4)}\)`;
-          if (window.renderMathSafely) window.renderMathSafely(engVal);
-        }
-
-        const traces = [
-          {
-            x: data.x_grid,
-            y: data.target_curve,
-            type: 'scatter',
-            mode: 'lines',
-            name: `Target f(x) = ${targetExpr}`,
-            line: { color: '#ffffff', width: 2.8 },
-          },
-          {
-            x: data.x_grid,
-            y: data.final_approximation,
-            type: 'scatter',
-            mode: 'lines',
-            name: `Projection f_${maxOrder}(x) [${basisFamily}]`,
-            line: { color: '#80b3ff', width: 2.2, dash: 'dot' },
-          }
-        ];
-
-        // Residual fill if available
-        if (data.residual_curve) {
-          traces.push({
-            x: data.x_grid,
-            y: data.residual_curve,
-            type: 'scatter',
-            mode: 'lines',
-            name: 'Error Residual',
-            line: { color: 'rgba(255, 107, 107, 0.6)', width: 1.2 },
-            fill: 'tozeroy',
-            fillcolor: 'rgba(255, 107, 107, 0.12)'
-          });
-        }
-
-        const layout = {
-          margin: { l: 45, r: 20, t: 25, b: 35 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: 'x', color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'f(x)', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a', size: 10 } },
-        };
-
-        Plotly.react("plot-approx-curve", traces, layout, { responsive: true, displaylogo: false });
+        mlPlotCache.approx = data;
+        drawHilbertApproximation(data, maxOrder, targetExpr, basisFamily);
       } catch (err) {
         console.error("Hilbert approximation error:", err);
       }
@@ -3602,6 +4036,100 @@
       runQuantumUncertaintyNow();
     }
 
+    function drawQuantumUncertainty(data) {
+      if (!data || !data.x_grid) return;
+      const t = getMlPlotTheme();
+
+      // Update Heisenberg badges
+      const prod = data.uncertainty_product !== undefined ? data.uncertainty_product.toFixed(4) : "0.5000";
+      const hBadge = document.getElementById("heisenberg-badge");
+      if (hBadge) {
+        const isMin = Math.abs(parseFloat(prod) - 0.5) < 0.01;
+        hBadge.textContent = `Δx · Δp = ${prod} ${isMin ? '(Exact Minimum Bound)' : '(Dispersing Packet)'}`;
+        hBadge.className = `rounded-lg bg-[#181818] border px-3 py-1.5 text-xs font-mono font-bold ${isMin ? 'border-emerald-400/30 text-emerald-400' : 'border-amber-400/30 text-amber-400'}`;
+      }
+
+      const dxBadge = document.getElementById("wave-deltax-badge");
+      if (dxBadge) {
+        dxBadge.innerHTML = `\\(\\Delta x = ${(data.delta_x || 0.5657).toFixed(4)}\\)`;
+        if (window.renderMathSafely) window.renderMathSafely(dxBadge);
+      }
+
+      const dpBadge = document.getElementById("wave-deltap-badge");
+      if (dpBadge) {
+        dpBadge.innerHTML = `\\(\\Delta p = ${(data.delta_p || 0.8839).toFixed(4)}\\)`;
+        if (window.renderMathSafely) window.renderMathSafely(dpBadge);
+      }
+
+      const prodTxt = document.getElementById("wave-product-text");
+      if (prodTxt) {
+        prodTxt.innerHTML = `\\(\\Delta x \\cdot \\Delta p = ${prod} \\ge \\frac{\\hbar}{2} = 0.5000\\)`;
+        if (window.renderMathSafely) window.renderMathSafely(prodTxt);
+      }
+
+      const thmTxt = document.getElementById("wave-theorem-text");
+      if (thmTxt && data.theorem) thmTxt.textContent = data.theorem;
+
+      // Render Spatial Wavefunction Plot (plot-wave-x)
+      const traceSpatialProb = {
+        x: data.x_grid,
+        y: data.probability_x,
+        type: 'scatter',
+        mode: 'lines',
+        name: '|ψ(x, t)|²',
+        line: { color: t.accentLine, width: 2.5 },
+        fill: 'tozeroy',
+        fillcolor: t.accentSoft
+      };
+
+      const traceSpatialRe = {
+        x: data.x_grid,
+        y: data.psi_real,
+        type: 'scatter',
+        mode: 'lines',
+        name: 'Re[ψ(x)] (Phase)',
+        line: { color: t.primaryLine, width: 1.4, dash: 'dot' }
+      };
+
+      const layoutX = {
+        margin: { l: 38, r: 15, t: 18, b: 36 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { title: 'x', range: [-7.0, 7.0], color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        yaxis: { title: 'Probability Density', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        legend: { orientation: 'h', y: 1.15, font: { color: t.textCol, size: 9 } }
+      };
+
+      Plotly.react("plot-wave-x", [traceSpatialProb, traceSpatialRe], layoutX, { responsive: true, displaylogo: false });
+
+      // Render Momentum Wavefunction Plot (plot-wave-p)
+      const traceMomentumProb = {
+        x: data.p_grid,
+        y: data.probability_p,
+        type: 'scatter',
+        mode: 'lines',
+        name: '|ψ(p)|²',
+        line: { color: t.mintLine, width: 2.5 },
+        fill: 'tozeroy',
+        fillcolor: t.mintSoft
+      };
+
+      const layoutP = {
+        margin: { l: 38, r: 15, t: 18, b: 36 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { title: 'p (Momentum)', range: [-6.0, 6.0], color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        yaxis: { title: 'Momentum Density', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        legend: { orientation: 'h', y: 1.15, font: { color: t.textCol, size: 9 } }
+      };
+
+      Plotly.react("plot-wave-p", [traceMomentumProb], layoutP, { responsive: true, displaylogo: false });
+    }
+
     async function runQuantumUncertaintyNow() {
       try {
         const data = await safeFetchJson(`${API_BASE}/hilbert/uncertainty-state`, {
@@ -3617,92 +4145,8 @@
         });
 
         if (!data || !data.x_grid) return;
-
-        // Update Heisenberg badges
-        const prod = data.uncertainty_product !== undefined ? data.uncertainty_product.toFixed(4) : "0.5000";
-        const hBadge = document.getElementById("heisenberg-badge");
-        if (hBadge) {
-          const isMin = Math.abs(parseFloat(prod) - 0.5) < 0.01;
-          hBadge.textContent = `Δx · Δp = ${prod} ${isMin ? '(Exact Minimum Bound)' : '(Dispersing Packet)'}`;
-          hBadge.className = `rounded-lg bg-[#181818] border px-3 py-1.5 text-xs font-mono font-bold ${isMin ? 'border-emerald-400/30 text-emerald-400' : 'border-amber-400/30 text-amber-400'}`;
-        }
-
-        const dxBadge = document.getElementById("wave-deltax-badge");
-        if (dxBadge) {
-          dxBadge.innerHTML = `\(\Delta x = ${(data.delta_x || 0.5657).toFixed(4)}\)`;
-          if (window.renderMathSafely) window.renderMathSafely(dxBadge);
-        }
-
-        const dpBadge = document.getElementById("wave-deltap-badge");
-        if (dpBadge) {
-          dpBadge.innerHTML = `\(\Delta p = ${(data.delta_p || 0.8839).toFixed(4)}\)`;
-          if (window.renderMathSafely) window.renderMathSafely(dpBadge);
-        }
-
-        const prodTxt = document.getElementById("wave-product-text");
-        if (prodTxt) {
-          prodTxt.innerHTML = `\(\Delta x \cdot \Delta p = ${prod} \ge \frac{\hbar}{2} = 0.5000\)`;
-          if (window.renderMathSafely) window.renderMathSafely(prodTxt);
-        }
-
-        const thmTxt = document.getElementById("wave-theorem-text");
-        if (thmTxt && data.theorem) thmTxt.textContent = data.theorem;
-
-        // Render Spatial Wavefunction Plot (plot-wave-x)
-        const traceSpatialProb = {
-          x: data.x_grid,
-          y: data.probability_x,
-          type: 'scatter',
-          mode: 'lines',
-          name: '|ψ(x, t)|²',
-          line: { color: '#80b3ff', width: 2.5 },
-          fill: 'tozeroy',
-          fillcolor: 'rgba(128, 179, 255, 0.18)'
-        };
-
-        const traceSpatialRe = {
-          x: data.x_grid,
-          y: data.psi_real,
-          type: 'scatter',
-          mode: 'lines',
-          name: 'Re[ψ(x)] (Phase)',
-          line: { color: '#ffffff', width: 1.4, dash: 'dot' }
-        };
-
-        const layoutX = {
-          margin: { l: 35, r: 15, t: 15, b: 35 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: 'x', range: [-7.0, 7.0], color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'Probability Density', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a', size: 9 } }
-        };
-
-        Plotly.react("plot-wave-x", [traceSpatialProb, traceSpatialRe], layoutX, { responsive: true, displaylogo: false });
-
-        // Render Momentum Wavefunction Plot (plot-wave-p)
-        const traceMomentumProb = {
-          x: data.p_grid,
-          y: data.probability_p,
-          type: 'scatter',
-          mode: 'lines',
-          name: '|ψ(p)|²',
-          line: { color: '#34d399', width: 2.5 },
-          fill: 'tozeroy',
-          fillcolor: 'rgba(52, 211, 153, 0.18)'
-        };
-
-        const layoutP = {
-          margin: { l: 35, r: 15, t: 15, b: 35 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: 'p (Momentum)', range: [-6.0, 6.0], color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'Momentum Density', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: 1.15, font: { color: '#8a8a8a', size: 9 } }
-        };
-
-        Plotly.react("plot-wave-p", [traceMomentumProb], layoutP, { responsive: true, displaylogo: false });
-
+        mlPlotCache.wave = data;
+        drawQuantumUncertainty(data);
       } catch (err) {
         console.error("Quantum uncertainty error:", err);
       }
@@ -3722,12 +4166,41 @@
         const data = await res.json();
         const basisBox = document.getElementById("reduced-basis-list");
         if (data.reduced_basis && data.reduced_basis.length > 0) {
-          basisBox.innerHTML = data.reduced_basis.map((g, idx) => `\(g_{${idx + 1}} = ${g.replace(/\*/g, ' \cdot ')}\)`).join("<br>");
+          basisBox.innerHTML = data.reduced_basis.map((g, idx) => `\\(g_{${idx + 1}} = ${g.replace(/\*/g, ' \\cdot ')}\\)`).join("<br>");
           if (window.renderMathSafely) window.renderMathSafely(basisBox);
         }
       } catch (err) {
         console.error("Buchberger execution error:", err);
       }
+    }
+
+    function drawVariety3D(currentVariety3D, vars) {
+      if (!currentVariety3D || !currentVariety3D.scatter_surface) return;
+      const t = getMlPlotTheme();
+      const scatterData = {
+        x: currentVariety3D.scatter_surface.x,
+        y: currentVariety3D.scatter_surface.y,
+        z: currentVariety3D.scatter_surface.z,
+        mode: 'markers',
+        type: 'scatter3d',
+        marker: { size: 2.3, color: currentVariety3D.scatter_surface.z, colorscale: 'Blues', opacity: 0.85 },
+      };
+
+      const layout = {
+        margin: { l: 0, r: 0, b: 0, t: 0 },
+        paper_bgcolor: t.paperBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        scene: {
+          xaxis: { title: (vars && vars[0]) || 'x', color: t.textCol, backgroundcolor: t.sceneBg, gridcolor: t.sceneGrid, showbackground: true },
+          yaxis: { title: (vars && vars[1]) || 'y', color: t.textCol, backgroundcolor: t.sceneBg, gridcolor: t.sceneGrid, showbackground: true },
+          zaxis: { title: (vars && vars[2]) || 'z', color: t.textCol, backgroundcolor: t.sceneBg, gridcolor: t.sceneGrid, showbackground: true },
+          bgcolor: t.sceneBg,
+          camera: { eye: { x: 1.6, y: 1.6, z: 1.4 } },
+        },
+      };
+
+      Plotly.newPlot("plot-variety-3d", [scatterData], layout, { responsive: true, displaylogo: false });
     }
 
     async function loadVariety3D() {
@@ -3742,32 +4215,37 @@
           body: JSON.stringify({ poly_expr: polyExpr, variables: vars, resolution: 28, domain: [-2.2, 2.2] }),
         });
         const currentVariety3D = await res.json();
-
-        const scatterData = {
-          x: currentVariety3D.scatter_surface.x,
-          y: currentVariety3D.scatter_surface.y,
-          z: currentVariety3D.scatter_surface.z,
-          mode: 'markers',
-          type: 'scatter3d',
-          marker: { size: 2.2, color: currentVariety3D.scatter_surface.z, colorscale: 'Blues', opacity: 0.85 },
-        };
-
-        const layout = {
-          margin: { l: 0, r: 0, b: 0, t: 0 },
-          paper_bgcolor: 'transparent',
-          scene: {
-            xaxis: { title: vars[0] || 'x', color: '#8a8a8a', gridcolor: '#262626' },
-            yaxis: { title: vars[1] || 'y', color: '#8a8a8a', gridcolor: '#262626' },
-            zaxis: { title: vars[2] || 'z', color: '#8a8a8a', gridcolor: '#262626' },
-            bgcolor: '#181818',
-            camera: { eye: { x: 1.6, y: 1.6, z: 1.4 } },
-          },
-        };
-
-        Plotly.newPlot("plot-variety-3d", [scatterData], layout, { responsive: true, displaylogo: false });
+        mlPlotCache.variety3d = currentVariety3D;
+        mlPlotCache.varietyVars = vars;
+        drawVariety3D(currentVariety3D, vars);
       } catch (err) {
         console.error("3D variety error:", err);
       }
+    }
+
+    function drawGramSchmidt(data) {
+      if (!data || !data.steps) return;
+      const t = getMlPlotTheme();
+      const palette = [t.primaryLine, t.accentLine, t.mintLine, "#F59E0B", t.roseLine];
+      const traces = data.steps.map((st, idx) => ({
+        x: data.x_grid,
+        y: st.e_k_curve,
+        type: 'scatter',
+        mode: 'lines',
+        name: `e_${idx + 1}(x)`,
+        line: { width: 2.3, color: palette[idx % palette.length] },
+      }));
+
+      Plotly.newPlot("plot-gram-schmidt", traces, {
+        margin: { l: 42, r: 20, t: 20, b: 36 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { title: 'x', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        yaxis: { title: 'e_k(x)', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        legend: { orientation: 'h', y: -0.2, font: { color: t.textCol } },
+      }, { responsive: true, displaylogo: false });
     }
 
     async function runGramSchmidt() {
@@ -3780,24 +4258,8 @@
           body: JSON.stringify({ basis_type: bType, num_functions: 5, interval: [-1.0, 1.0] }),
         });
         const data = (res && res.steps) ? res : await res.json();
-
-        const traces = data.steps.map((st, idx) => ({
-          x: data.x_grid,
-          y: st.e_k_curve,
-          type: 'scatter',
-          mode: 'lines',
-          name: `e_${idx + 1}(x)`,
-          line: { width: 2.2 },
-        }));
-
-        Plotly.newPlot("plot-gram-schmidt", traces, {
-          margin: { l: 40, r: 20, t: 20, b: 35 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: 'x', color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'e_k(x)', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: -0.2, font: { color: '#8a8a8a' } },
-        }, { responsive: true, displaylogo: false });
+        mlPlotCache.gramSchmidt = data;
+        drawGramSchmidt(data);
       } catch (err) {
         console.error("Gram-Schmidt error:", err);
       }
@@ -3805,6 +4267,37 @@
 
     async function runHilbertApproximation() {
       return runHilbertApproximationNow();
+    }
+
+    function drawSpectralOperator(data) {
+      if (!data || !data.eigenvalues) return;
+      const t = getMlPlotTheme();
+      const palette = [t.accentLine, t.mintLine, "#F59E0B", t.roseLine, t.primaryLine];
+      const traces = [
+        { x: data.x_grid, y: data.potential_curve, type: 'scatter', mode: 'lines', name: 'V(x)', line: { color: t.textCol, dash: 'dash', width: 2 } },
+      ];
+
+      data.eigenvalues.forEach((evalVal, idx) => {
+        traces.push({
+          x: data.x_grid,
+          y: data.eigenfunctions[idx].map(psi => psi * 1.5 + evalVal),
+          type: 'scatter',
+          mode: 'lines',
+          name: `ψ_${idx}(x)`,
+          line: { width: 2.2, color: palette[idx % palette.length] },
+        });
+      });
+
+      Plotly.newPlot("plot-eigenfunctions", traces, {
+        margin: { l: 42, r: 20, t: 20, b: 36 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { title: 'x', range: [-3.5, 3.5], color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        yaxis: { title: 'Energy / Amplitude', color: t.textCol, gridcolor: t.gridCol, zerolinecolor: t.zeroCol },
+        legend: { orientation: 'h', y: -0.25, font: { color: t.textCol } },
+      }, { responsive: true, displaylogo: false });
     }
 
     async function runSpectralOperator() {
@@ -3817,33 +4310,47 @@
           body: JSON.stringify({ potential_type: potType, v0: 20.0, num_eigenvalues: 5, domain: [-4.0, 4.0] }),
         });
         const data = (res && res.eigenvalues) ? res : await res.json();
-
-        const traces = [
-          { x: data.x_grid, y: data.potential_curve, type: 'scatter', mode: 'lines', name: 'V(x)', line: { color: '#666666', dash: 'dash', width: 2 } },
-        ];
-
-        data.eigenvalues.forEach((evalVal, idx) => {
-          traces.push({
-            x: data.x_grid,
-            y: data.eigenfunctions[idx].map(psi => psi * 1.5 + evalVal),
-            type: 'scatter',
-            mode: 'lines',
-            name: `ψ_${idx}(x)`,
-            line: { width: 2 },
-          });
-        });
-
-        Plotly.newPlot("plot-eigenfunctions", traces, {
-          margin: { l: 40, r: 20, t: 20, b: 35 },
-          paper_bgcolor: 'transparent',
-          plot_bgcolor: '#181818',
-          xaxis: { title: 'x', range: [-3.5, 3.5], color: '#8a8a8a', gridcolor: '#262626' },
-          yaxis: { title: 'Energy / Amplitude', color: '#8a8a8a', gridcolor: '#262626' },
-          legend: { orientation: 'h', y: -0.25, font: { color: '#8a8a8a' } },
-        }, { responsive: true, displaylogo: false });
+        mlPlotCache.spectral = data;
+        drawSpectralOperator(data);
       } catch (err) {
         console.error("Spectral operator error:", err);
       }
+    }
+
+    function drawBridgeCalculation(data) {
+      if (!data || !data.gram_matrix) return;
+      const t = getMlPlotTheme();
+      const heatmapScale = t.isLight
+        ? [[0, '#F1F5F9'], [0.35, '#BAE6FD'], [0.7, '#0284C7'], [1, '#0F172A']]
+        : [[0, '#18181B'], [0.35, '#1E3A5F'], [0.7, '#38BDF8'], [1, '#EBF5FA']];
+      Plotly.newPlot("plot-gram-bridge", [{
+        z: data.gram_matrix,
+        x: data.monomial_basis,
+        y: data.monomial_basis,
+        type: 'heatmap',
+        colorscale: heatmapScale,
+        colorbar: {
+          tickfont: { color: t.textCol, size: 10 },
+          outlinecolor: t.gridCol,
+          thickness: 12
+        }
+      }], {
+        margin: { l: 50, r: 20, t: 20, b: 40 },
+        paper_bgcolor: t.paperBg,
+        plot_bgcolor: t.plotBg,
+        font: t.font,
+        hoverlabel: t.hoverlabel,
+        xaxis: { color: t.textCol },
+        yaxis: { color: t.textCol },
+      }, { responsive: true, displaylogo: false });
+
+      const tbody = document.getElementById("bridge-comparison-tbody");
+      tbody.innerHTML = data.operator_eigenvalues.map((ev, i) => {
+        const vCoord = data.variety_y_coordinates[i];
+        const diff = Math.abs(ev - vCoord).toFixed(6);
+        return `Root ${i + 1}: \\(\\lambda_{${i+1}} = ${ev.toFixed(4)}\\) | \\(y_{${i+1}} = ${vCoord.toFixed(4)}\\) (\\(|\\Delta| = ${diff}\\))<br>`;
+      }).join("");
+      if (window.renderMathSafely) window.renderMathSafely(tbody);
     }
 
     async function runBridgeCalculation() {
@@ -3854,25 +4361,8 @@
           body: JSON.stringify({ monomial_basis: ["1", "y", "y**2", "y**3"] }),
         });
         const data = await res.json();
-
-        Plotly.newPlot("plot-gram-bridge", [{
-          z: data.gram_matrix,
-          x: data.monomial_basis,
-          y: data.monomial_basis,
-          type: 'heatmap',
-          colorscale: 'Blues',
-        }], {
-          margin: { l: 50, r: 20, t: 20, b: 40 },
-          paper_bgcolor: 'transparent',
-        }, { responsive: true, displaylogo: false });
-
-        const tbody = document.getElementById("bridge-comparison-tbody");
-        tbody.innerHTML = data.operator_eigenvalues.map((ev, i) => {
-          const vCoord = data.variety_y_coordinates[i];
-          const diff = Math.abs(ev - vCoord).toFixed(6);
-          return `Root ${i + 1}: \(\lambda_{${i+1}} = ${ev.toFixed(4)}\) | \(y_{${i+1}} = ${vCoord.toFixed(4)}\) (\(|\Delta| = ${diff}\))<br>`;
-        }).join("");
-        if (window.renderMathSafely) window.renderMathSafely(tbody);
+        mlPlotCache.bridge = data;
+        drawBridgeCalculation(data);
       } catch (err) {
         console.error("Bridge calculation error:", err);
       }

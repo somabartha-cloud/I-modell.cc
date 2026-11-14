@@ -107,6 +107,18 @@ DATASET_CONFIGS: Dict[str, BacktestDatasetConfig] = {
         period=None,
         epoch_description="S&P 500 Index (SPY) and its 8 largest leading stocks (AAPL, MSFT, NVDA, AMZN, META, GOOGL, AVGO, TSLA) evaluated via Volatility- & Kurtosis-Calibrated Asymmetric Variance-Ratio Hurst Shorting & Cross-Sectional Dispersion.",
     ),
+    "sp500_wfo_mc": BacktestDatasetConfig(
+        id="sp500_wfo_mc",
+        name="S&P 500 Random-10 Walk-Forward & Monte Carlo (2021–2026 · 10 OOS Folds + 10k MC)",
+        equity_ticker="WFO_SLEEVES",
+        commodity_ticker="SPY",
+        equity_name="10 Random S&P 500 Stocks (ABBV, CRM, DIS, GS, HD, INTU, JPM, NFLX, SPGI, UNH)",
+        commodity_name="SPDR S&P 500 ETF Trust (SPY Full-Index Benchmark)",
+        start_date="2021-01-04",
+        end_date="2026-11-11",
+        period=None,
+        epoch_description="Causal Walk-Forward Optimization (252d warmup + 10 chronological 6-month OOS folds, 2022–2026) and 10,000-path Circular Block-Bootstrap Monte Carlo across 10 randomly sampled S&P 500 stocks vs. Buy & Hold and SPY (SPDR S&P 500 ETF).",
+    ),
 }
 
 
@@ -233,6 +245,23 @@ class StrategyEngine:
         cache_key = f"{dataset_id}_{trigger_asset}_{initial_capital}_{cash_yield_annual}_{rf_hurdle_annual}_{raw_stance}_{warmup_days}"
         if cache_key in self._backtest_cache:
             return self._backtest_cache[cache_key]
+
+        if dataset_id == "sp500_wfo_mc":
+            from sp500_wfo_mc_engine import get_wfo_mc_strategy_payload
+
+            res = get_wfo_mc_strategy_payload(
+                trigger_asset=trigger_asset,
+                initial_capital=initial_capital,
+                cash_yield_annual=cash_yield_annual,
+                rf_hurdle_annual=rf_hurdle_annual,
+                crisis_com_weight=raw_stance,
+                all_datasets=[
+                    {"id": k, "name": v.name, "description": v.epoch_description}
+                    for k, v in DATASET_CONFIGS.items()
+                ],
+            )
+            self._backtest_cache[cache_key] = res
+            return res
 
         cfg = DATASET_CONFIGS.get(dataset_id, DATASET_CONFIGS["primary_15y"])
         df = self.fetch_data(dataset_id)

@@ -208,7 +208,7 @@ def backtest(
 # --------------------------------------------------------------------------- #
 @app.get("/api/strategy_performance")
 def strategy_performance(
-    dataset: str = Query("primary_15y", description="Dataset identifier: primary_15y, epoch_2000_2011, tech_crude, nvidia_scandal, sp500_leaders"),
+    dataset: str = Query("primary_15y", description="Dataset identifier: primary_15y, epoch_2000_2011, tech_crude, nvidia_scandal, sp500_leaders, sp500_wfo_mc"),
     trigger_asset: str | None = Query(None, description="Optional override for trigger asset (e.g. SPY, NG=F, QQQ, BZ=F)"),
     initial_capital: float = Query(100000.0, ge=1000.0, le=10000000.0, description="Starting capital USD"),
     cash_yield: float = Query(0.05, ge=0.0, le=0.25, description="Annualized cash yield during crisis stance"),
