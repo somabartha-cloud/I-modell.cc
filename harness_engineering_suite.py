@@ -115,12 +115,45 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
     def test_math_lab_plain_english_banner_and_sync(self):
         src = ROOT / "math_lab" / "static" / "index.html"
         pub = ROOT / "public" / "math-lab" / "index.html"
+        archive = ROOT / "public" / "math-lab" / "full-lab.html"
         self.assertTrue(src.exists(), "Missing math_lab/static/index.html")
         self.assertTrue(pub.exists(), "Missing public/math-lab/index.html")
+        self.assertTrue(archive.exists(), "Missing public/math-lab/full-lab.html snapshot")
         src_txt = src.read_text(encoding="utf-8")
         pub_txt = pub.read_text(encoding="utf-8")
         self.assertEqual(src_txt, pub_txt, "math_lab/static/index.html and public/math-lab/index.html differ")
         self.assertIn('id="math-lab-plain-english-banner"', src_txt)
+        body_match = re.search(r"<body\b[^>]*>", src_txt)
+        self.assertIsNotNone(body_match, "Missing <body> tag in math_lab/static/index.html")
+        self.assertIn("simple-mode", body_match.group(0), "Math Lab body should default to simple-mode")
+
+    def test_math_lab_harness_simple_mode_and_explainer(self):
+        ml_txt = (ROOT / "math_lab" / "static" / "index.html").read_text(encoding="utf-8")
+        for token in (
+            'id="ml-btn-mode-harness"',
+            'id="ml-btn-harness-explainer"',
+            'window.toggleMlSimpleMode',
+            'window.toggleMlHarnessExplainer',
+            'id="ml-sec-harness-explainer"',
+            'id="ml-plain-dictionary"',
+            'id="ml-harness-verification-matrix"',
+            'id="ml-walkthrough-autograph"',
+            'id="ml-walkthrough-academy"',
+            'id="ml-walkthrough-grobner"',
+        ):
+            self.assertIn(token, ml_txt, f"Missing Math Lab harness token: {token}")
+        sec_match = re.search(r'<section\b[^>]*id="ml-sec-harness-explainer"[^>]*>', ml_txt)
+        self.assertIsNotNone(sec_match, "Missing <section id='ml-sec-harness-explainer'>")
+        self.assertNotIn("advanced-only", sec_match.group(0), "#ml-sec-harness-explainer must stay visible in simple-mode")
+        for expert_nav in ("nav-btn-hilbert", "nav-btn-spectral", "nav-btn-bridge"):
+            btn_match = re.search(rf'<button\b[^>]*id="{expert_nav}"[^>]*>', ml_txt)
+            self.assertIsNotNone(btn_match, f"Missing button {expert_nav}")
+            self.assertIn("advanced-only", btn_match.group(0), f"{expert_nav} must carry advanced-only in simple-mode")
+        self.assertGreaterEqual(
+            ml_txt.count("What this means:"),
+            10,
+            "Expected >= 10 plain-English 'What this means:' captions in Math Lab",
+        )
 
     def test_harness_engineered_explanation_in_simple_mode(self):
         self.assertIn('id="sec-harness-explainer"', self.raw_html)
@@ -151,14 +184,20 @@ class TestHarness4DOMAndScriptIntegrity(unittest.TestCase):
         self.assertEqual(self.src_html, self.pub_html, "index.html and public/index.html must match identically")
 
     def test_inline_scripts_pass_node_syntax_check(self):
-        scripts = re.findall(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>", self.src_html, flags=re.DOTALL)
-        self.assertGreaterEqual(len(scripts), 2)
+        targets = [
+            ("index.html", self.src_html),
+            ("math_lab/static/index.html", (ROOT / "math_lab" / "static" / "index.html").read_text(encoding="utf-8")),
+        ]
         with tempfile.TemporaryDirectory() as tmpdir:
-            for idx, body in enumerate(scripts):
-                js_path = pathlib.Path(tmpdir) / f"inline_{idx}.js"
-                js_path.write_text(body, encoding="utf-8")
-                res = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
-                self.assertEqual(res.returncode, 0, f"node --check failed for script[{idx}]: {res.stderr}")
+            for name, html_txt in targets:
+                scripts = re.findall(r"<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html_txt, flags=re.DOTALL)
+                self.assertGreaterEqual(len(scripts), 1, f"No inline <script> found in {name}")
+                for idx, body in enumerate(scripts):
+                    safe_name = name.replace("/", "_")
+                    js_path = pathlib.Path(tmpdir) / f"{safe_name}_inline_{idx}.js"
+                    js_path.write_text(body, encoding="utf-8")
+                    res = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
+                    self.assertEqual(res.returncode, 0, f"node --check failed for {name} script[{idx}]: {res.stderr}")
 
     def test_legacy_dom_contract_preserved(self):
         t = agent_simulation_test.TestAspect6FrontendDOMIntegrity()

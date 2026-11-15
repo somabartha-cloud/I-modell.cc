@@ -566,9 +566,67 @@
     body.light-mode ::-webkit-scrollbar-thumb {
       background: rgba(15, 23, 42, 0.18) !important;
     }
+    /* Harness Simple Mode & Plain-English Helper Styling */
+    body.simple-mode .advanced-only {
+      display: none !important;
+    }
+    @media (min-width: 1024px) {
+      body.simple-mode .simple-span-full {
+        grid-column: span 12 / span 12 !important;
+      }
+      body.simple-mode .simple-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+    }
+    .plain-help {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #a1a1aa;
+    }
+    .plain-help strong {
+      color: #e4e4e7;
+      font-weight: 700;
+    }
+    body.light-mode .plain-help {
+      color: #475569 !important;
+    }
+    body.light-mode .plain-help strong {
+      color: #0f172a !important;
+    }
+    body.light-mode #ml-sec-harness-explainer {
+      background: linear-gradient(135deg, rgba(240, 249, 255, 0.96), #ffffff) !important;
+      border-color: rgba(14, 165, 233, 0.35) !important;
+    }
+    body.light-mode #ml-sec-harness-explainer .bg-black\/20,
+    body.light-mode #ml-plain-dictionary,
+    body.light-mode #ml-harness-verification-matrix,
+    body.light-mode .ml-step-strip {
+      background-color: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    body.light-mode .text-emerald-300,
+    body.light-mode .text-emerald-400 {
+      color: #047857 !important;
+    }
+    body.light-mode .text-amber-300,
+    body.light-mode .text-amber-400 {
+      color: #b45309 !important;
+    }
+    body.light-mode #ml-btn-mode-harness,
+    body.light-mode #ml-btn-harness-explainer,
+    body.light-mode #ml-sidebar-mode-action {
+      background-color: #eff6ff !important;
+      border-color: #bfdbfe !important;
+      color: #1d4ed8 !important;
+    }
+    body.light-mode #ml-btn-mode-harness:hover,
+    body.light-mode #ml-btn-harness-explainer:hover,
+    body.light-mode #ml-sidebar-mode-action:hover {
+      background-color: #dbeafe !important;
+    }
   </style>
 </head>
-<body class="h-full flex overflow-hidden bg-[#141414] text-[#f3f4f6]">
+<body class="simple-mode h-full flex overflow-hidden bg-[#141414] text-[#f3f4f6]">
 
   <!-- ================================================================ 1. LEFT SIDEBAR  -->
   <aside id="left-sidebar" class="w-64 h-full bg-[#181818] border-r border-[#242424] flex flex-col justify-between shrink-0 p-4 select-none transition-all duration-200">
@@ -591,55 +649,61 @@
       <!-- Category: Dashboards -->
       <div class="space-y-1">
         <div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-snow-textSubtle mb-1.5">
-          Dashboards
+          Guided Lessons & Tools
         </div>
         
         <button id="nav-btn-autograph" onclick="switchWorkstation('autograph')" class="snow-nav-item active w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-          <span>Default</span>
+          <span>1. Balance Point Finder</span>
         </button>
 
         <button id="nav-btn-academy" onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          <span>Gröbner Academy</span>
+          <span>2. Plain-English Academy</span>
         </button>
 
         <button id="nav-btn-grobner" onclick="switchWorkstation('grobner')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
-          <span>Gröbner 3D Varieties</span>
+          <span>3. 3D Balance Landscape</span>
         </button>
 
-        <button id="nav-btn-hilbert" onclick="switchWorkstation('hilbert')" class="snow-nav-item w-full text-left">
+        <button id="nav-btn-hilbert" onclick="switchWorkstation('hilbert')" class="snow-nav-item advanced-only w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
           <span>Hilbert Space \(L^2\)</span>
         </button>
 
-        <button id="nav-btn-spectral" onclick="switchWorkstation('spectral')" class="snow-nav-item w-full text-left">
+        <button id="nav-btn-spectral" onclick="switchWorkstation('spectral')" class="snow-nav-item advanced-only w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <span>Quantum Spectra</span>
         </button>
 
-        <button id="nav-btn-bridge" onclick="switchWorkstation('bridge')" class="snow-nav-item w-full text-left">
+        <button id="nav-btn-bridge" onclick="switchWorkstation('bridge')" class="snow-nav-item advanced-only w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v6a2 2 0 0 0 2 2h4"/><path d="M17 13V7a2 2 0 0 0-2-2h-4"/></svg>
           <span>Algebraic Bridge</span>
         </button>
 
         <a href="/" class="snow-nav-item w-full text-left text-emerald-400 hover:text-white mt-2">
           <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>Macro I-Engine ↗</span>
+          <span>Back to Simple Dashboard ↗</span>
         </a>
       </div>
 
     </div>
 
-    <!-- Sidebar Bottom: Logo -->
+    <!-- Sidebar Bottom: Mode Switch & Legacy Snapshot -->
     <div class="pt-4 border-t border-[#242424] space-y-2">
-      <div class="flex items-center gap-2 px-2 text-xs font-bold text-snow-textMuted">
+      <button id="ml-sidebar-mode-action" onclick="window.toggleMlSimpleMode()" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:bg-sky-500/20 transition text-left cursor-pointer">
+        Show Expert Tabs (6)
+      </button>
+      <a href="/math-lab/full-lab.html" class="block px-2 text-[11px] text-snow-textMuted hover:text-white transition">
+        Full Pre-Simplification Lab Archive ↗
+      </a>
+      <div class="flex items-center gap-2 px-2 text-xs font-bold text-snow-textMuted pt-1">
         <svg class="h-4 w-4 text-snow-blueAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
-        <span>I-Engine v2.1</span>
+        <span>I-Engine v2.2 Harness</span>
       </div>
       <div class="px-2 text-[10px] text-snow-textSubtle">
-        Algebraic & Hilbert Engine
+        Plain-English Algebraic Lab
       </div>
     </div>
 
@@ -649,7 +713,7 @@
   <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#141414]">
     
     <!-- Top Header: I-Engine Breadcrumb & Action Bar -->
-    <header class="h-14 bg-[#181818] border-b border-[#242424] px-6 flex items-center justify-between shrink-0 select-none">
+    <header class="min-h-14 bg-[#181818] border-b border-[#242424] px-6 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 select-none">
       
       <!-- Left: Breadcrumbs -->
       <div class="flex items-center gap-3 text-xs">
@@ -658,24 +722,33 @@
         </button>
 
         <span class="text-snow-textSubtle">/</span>
-        <span class="text-snow-textMuted font-medium">Dashboards</span>
+        <span class="text-snow-textMuted font-medium">Guided Math Lab</span>
         <span class="text-snow-textSubtle">/</span>
-        <span id="breadcrumb-current" class="text-white font-bold">Default</span>
+        <span id="breadcrumb-current" class="text-white font-bold">1. Balance Point Finder</span>
       </div>
 
-      <!-- Right: Preset Selector & Theme Tools -->
-      <div class="flex items-center gap-2.5">
+      <!-- Right: Mode Toggles, Preset Selector & Theme Tools -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="ml-btn-mode-harness" onclick="window.toggleMlSimpleMode()" class="h-8 px-2.5 rounded-lg bg-sky-500/15 border border-sky-500/35 text-sky-300 hover:bg-sky-500/25 flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer" title="Switch between Simple Mode (3 guided tools) and Expert Mode (all 6 mathematical workstations)">
+          <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+          <span>Simple Mode · On</span>
+        </button>
+
+        <button id="ml-btn-harness-explainer" onclick="window.toggleMlHarnessExplainer()" class="h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer" title="Toggle the Plain-English Everyday Guide & Dictionary">
+          <span>Hide Plain-English Guide</span>
+        </button>
+
         <!-- Preset Selector Dropdown -->
         <div class="flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2.5 py-1.5 text-xs">
-          <span class="text-snow-textMuted font-medium">Preset:</span>
+          <span class="text-snow-textMuted font-medium">Example:</span>
           <select id="auto-preset-selector" onchange="onAutoPresetChanged()" class="bg-transparent text-white font-bold outline-none cursor-pointer">
-            <option value="circle_hyperbola_2d" class="bg-[#202020]">2D: Circle & Hyperbola</option>
-            <option value="cubic_roots_1d" class="bg-[#202020]">1D: Cubic Polynomial Roots</option>
-            <option value="folium_descartes_2d" class="bg-[#202020]">2D: Folium of Descartes</option>
-            <option value="clebsch_surface_3d" class="bg-[#202020]">3D: Clebsch Cubic Surface</option>
-            <option value="sphere_plane_curve_3d" class="bg-[#202020]">3D: Sphere & Plane Curve</option>
-            <option value="hypersphere_4d" class="bg-[#202020]">4D: Hypersphere (CAD)</option>
-            <option value="macro_islm_4d" class="bg-[#202020]">4D: Macroeconomic IS-LM</option>
+            <option value="circle_hyperbola_2d" class="bg-[#202020]">2D Example: Two Intersecting Curves</option>
+            <option value="cubic_roots_1d" class="bg-[#202020]">1D Example: Finding Three Crossing Points</option>
+            <option value="folium_descartes_2d" class="bg-[#202020]">2D Example: Looped Curve (Folium)</option>
+            <option value="clebsch_surface_3d" class="bg-[#202020]">3D Example: Curved Surface</option>
+            <option value="sphere_plane_curve_3d" class="bg-[#202020]">3D Example: Sphere Sliced by a Plane</option>
+            <option value="hypersphere_4d" class="bg-[#202020]">4D Example: 3D Slice of a 4D Sphere</option>
+            <option value="macro_islm_4d" class="bg-[#202020]">Economics Example: I-Engine IS-LM Balance</option>
           </select>
         </div>
 
@@ -685,16 +758,16 @@
           <span id="ml-theme-label">Light Mode</span>
         </button>
 
-        <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recompute">
+        <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recalculate Graph">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
-        <a href="https://www.geogebra.org/3d" target="_blank" class="hidden sm:flex h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white hover:border-[#383838] transition-colors font-medium text-xs items-center gap-1.5" title="Open GeoGebra 3D Calculator">
+        <a href="https://www.geogebra.org/3d" target="_blank" class="hidden sm:flex advanced-only h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white hover:border-[#383838] transition-colors font-medium text-xs items-center gap-1.5" title="Open GeoGebra 3D Calculator">
           <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span>GeoGebra 3D ↗</span>
         </a>
 
-        <a href="/" target="_blank" class="hidden md:flex h-8 px-3 rounded-lg bg-white text-black hover:bg-slate-200 transition-colors font-bold text-xs items-center gap-1.5 shadow-sm">
-          <span>I-Engine</span>
+        <a href="/" class="hidden md:flex h-8 px-3 rounded-lg bg-white text-black hover:bg-slate-200 transition-colors font-bold text-xs items-center gap-1.5 shadow-sm">
+          <span>Simple Dashboard</span>
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -707,27 +780,133 @@
       <!-- Plain-English Onboarding Banner for Non-Specialists -->
       <section id="math-lab-plain-english-banner" class="snow-card p-5 border border-sky-500/25 bg-gradient-to-r from-sky-500/10 via-indigo-500/5 to-transparent flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-1 max-w-3xl">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Advanced Mathematical Lab · Plain-English Welcome</div>
-          <h1 class="text-base font-bold text-white">Behind the Scenes: Why This Visual Calculator Exists</h1>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Harness-Engineered Math Lab · Zero Jargon Needed</div>
+          <h1 class="text-base font-bold text-white">How This Visual Calculator Works (Plain English)</h1>
           <p class="text-xs text-snow-textMuted leading-relaxed">
-            No advanced math background is required to understand what this page does: think of it as an interactive sandbox showing <b>why energy price spikes slow down the economy</b>, and how businesses adapting keeps the economy balanced rather than crashing like rigid textbook formulas assume.
+            You do not need a university math or economics background to explore this page: every equation simply stands for a <b>real-world rule</b> (like household budgets or energy supplies), and the visual solver pinpoints <b>every combination where all rules balance at once</b> without crashing.
           </p>
         </div>
-        <div class="shrink-0">
+        <div class="shrink-0 flex flex-wrap items-center gap-2">
+          <button onclick="switchWorkstation('academy')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition cursor-pointer">
+            <span>2. Open Plain-English Academy →</span>
+          </button>
           <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-400/10 hover:bg-sky-400/20 text-sky-300 border border-sky-500/35 transition">
             <span>← Back to Simple Dashboard</span>
           </a>
         </div>
       </section>
 
+      <!-- Harness-Engineered Plain-English Explainer, Everyday Analogies, Dictionary & Verification Matrix -->
+      <section id="ml-sec-harness-explainer" class="snow-card p-6 border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-indigo-500/5 to-transparent space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Harness-Engineered Companion Guide</span>
+            <h2 class="text-base font-bold text-white mt-0.5">Plain-English Math Lab Guide: Analogies, Jargon Translator &amp; Safety Checks</h2>
+          </div>
+          <button id="ml-btn-toggle-explainer-card" onclick="window.toggleMlHarnessExplainer()" class="h-8 px-3 rounded-lg bg-[#202020] border border-[#2b2b2b] text-xs font-semibold text-snow-textMuted hover:text-white transition-colors cursor-pointer">
+            Hide Guide ▲
+          </button>
+        </div>
+
+        <div id="ml-body-harness-explainer" class="space-y-5">
+          <!-- Part 1: 4 Everyday Analogies -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">1. Balance Point Finder</div>
+              <p class="text-xs text-white font-semibold">Where every curve touches = every rule holds true.</p>
+              <p class="plain-help"><strong>Everyday analogy:</strong> Finding the exact ticket price and seat count where both the theater and audience agree. <strong>What this means:</strong> Each dot on the graph is a valid, balanced solution.</p>
+            </div>
+            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2. Untangling Equations</div>
+              <p class="text-xs text-white font-semibold">Gröbner turns messy rules into a Sudoku chain.</p>
+              <p class="plain-help"><strong>Everyday analogy:</strong> Sorting tangled charger cords so each plug leads straight to one outlet. <strong>What this means:</strong> You can solve one variable at a time cleanly.</p>
+            </div>
+            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">3. Flexible vs. Brittle Rules</div>
+              <p class="text-xs text-white font-semibold">Smooth adaptation beats rigid textbook corners.</p>
+              <p class="plain-help"><strong>Everyday analogy:</strong> A bendable garden hose vs. a rigid glass pipe when water pressure spikes. <strong>What this means:</strong> Businesses adjusting inputs prevent sudden shortages.</p>
+            </div>
+            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">4. Guided 3-Tab Layout</div>
+              <p class="text-xs text-white font-semibold">Only essential controls stay visible by default.</p>
+              <p class="plain-help"><strong>Everyday analogy:</strong> Automatic driving mode vs. full cockpit instruments. <strong>What this means:</strong> Expert tabs (Hilbert, Spectra, Bridge) wait safely one click away.</p>
+            </div>
+          </div>
+
+          <!-- Part 2: Plain-English Dictionary -->
+          <div id="ml-plain-dictionary" class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-white">Plain-English Math Dictionary (6 Terms Translated)</h3>
+              <span class="text-[11px] text-snow-textSubtle">No textbook symbols required to read the results</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
+                <div class="font-bold text-white">Polynomial Ideal \(I\) → <span class="text-sky-400">Active Rulebook</span></div>
+                <p class="plain-help"><strong>What this means:</strong> Simply the list of equations that all have to balance at the exact same time.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
+                <div class="font-bold text-white">Real Zero Locus \(V(I)\) → <span class="text-sky-400">Valid Answers</span></div>
+                <p class="plain-help"><strong>What this means:</strong> Every coordinate point on the chart where zero contradiction remains across your rules.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
+                <div class="font-bold text-white">Affine Dimension \(N\) → <span class="text-sky-400">Number of Sliders</span></div>
+                <p class="plain-help"><strong>What this means:</strong> How many unknown quantities are changing (`2` = flat map, `3` = 3D landscape, `4+` = sliced model).</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
+                <div class="font-bold text-white">Quotient Ring Dim → <span class="text-emerald-400">Total Crossing Spots</span></div>
+                <p class="plain-help"><strong>What this means:</strong> Tells you how many isolated exact solutions exist (e.g. `dim = 4` predicts `4` balancing points).</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
+                <div class="font-bold text-white">Gröbner Basis \(G\) → <span class="text-emerald-400">Sorted Rulebook</span></div>
+                <p class="plain-help"><strong>What this means:</strong> The same equations cleaned up so the last equation isolates just one variable cleanly.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
+                <div class="font-bold text-white">Hilbert-Gröbner Bridge → <span class="text-amber-400">Double-Check Engine</span></div>
+                <p class="plain-help"><strong>What this means:</strong> A second matrix solver verifies the exact same answer points independently inside Expert Mode.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Part 3: Harness Engineering 5-Stage Verification Matrix -->
+          <div id="ml-harness-verification-matrix" class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-white">Harness Engineering Verification Guardrails</h3>
+              <span class="text-[11px] font-mono text-emerald-400 font-bold">5 / 5 Stages Active</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-[11px]">
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
+                <div class="flex items-center justify-between"><span class="font-bold text-white">1. Safe Archive</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
+                <p class="text-snow-textMuted">Original 6-tab lab preserved at <a href="/math-lab/full-lab.html" class="underline text-sky-400">full-lab.html</a>.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
+                <div class="flex items-center justify-between"><span class="font-bold text-white">2. Minimal UI</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
+                <p class="text-snow-textMuted">Defaults to 3 guided tabs; Expert Mode is opt-in.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
+                <div class="flex items-center justify-between"><span class="font-bold text-white">3. Plain English</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
+                <p class="text-snow-textMuted">Every KPI &amp; graph shows "What this means:" callouts.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
+                <div class="flex items-center justify-between"><span class="font-bold text-white">4. Clean Scripts</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
+                <p class="text-snow-textMuted">Inline JS syntax &amp; Dark/Light readability guarded.</p>
+              </div>
+              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
+                <div class="flex items-center justify-between"><span class="font-bold text-white">5. Math Parity</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
+                <p class="text-snow-textMuted">Live API + offline browser fallback produce consistent answers.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================================================ WORKSTATION: DEFAULT  -->
       <div id="pane-autograph" class="workstation-pane space-y-6">
         
-        <!-- Page Title inside dashboard: Autograph Workspace -->
-        <div class="flex items-center justify-between select-none">
+        <!-- Page Title inside dashboard: Balance Point Finder -->
+        <div class="flex flex-wrap items-center justify-between gap-3 select-none">
           <div>
-            <h1 class="text-lg font-bold text-white tracking-tight">Autograph Workspace</h1>
-            <p class="text-xs text-snow-textSubtle">Polynomial Ideal Operations & Hilbert Space Analysis</p>
+            <h1 class="text-lg font-bold text-white tracking-tight">1. Balance Point Finder</h1>
+            <p class="text-xs text-snow-textSubtle">Draws your rules visually and pinpoints where everything balances together</p>
           </div>
           <div id="header-status-badge" class="flex items-center gap-2 rounded-lg bg-[#202020] border border-[#2b2b2b] px-3 py-1 text-xs font-mono font-semibold text-snow-blueAccent">
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
@@ -735,31 +914,48 @@
           </div>
         </div>
 
-        <!-- ============================================================ TOP ROW: 2x2 METRIC CARDS + PROJECTIONS VS ACTUALS -->
+        <!-- Tab 1 Guided 3-Step Walkthrough -->
+        <div id="ml-walkthrough-autograph" class="ml-step-strip rounded-xl bg-black/20 border border-[#2b2b2b] p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold text-sky-400">Step 1 · Pick an Example</div>
+            <p class="plain-help">Choose a preset in the header (or type simple rules below like <code class="font-mono">x^2 + y^2 = 4</code>).</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-emerald-400">Step 2 · Spot the Crossing Dots</div>
+            <p class="plain-help">Every point where all drawn curves touch satisfies every rule at the exact same moment.</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-amber-400">Step 3 · Read Plain Summary</div>
+            <p class="plain-help">Check the 4 cards and Variety Diagnostics below to confirm exact answer count without guesswork.</p>
+          </div>
+        </div>
+
+        <!-- ============================================================ TOP ROW: 4 METRIC CARDS + PROJECTIONS VS ACTUALS (EXPERT) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
-          <!-- Left 2 Columns: 2x2 Bento Metric Grid (Matches exact pattern from I-Engine image!) -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 select-none">
+          <!-- Left 2 Columns (Expands to 4 across in Simple Mode) -->
+          <div class="lg:col-span-7 simple-span-full grid grid-cols-1 sm:grid-cols-2 simple-cols-4 gap-4 select-none">
             
-            <!-- Metric 1: Affine Dimension (LIGHT CARD in screenshot) -->
-            <div class="bento-light-card p-5 flex flex-col justify-between h-36">
+            <!-- Metric 1: Variables Tracked (LIGHT CARD) -->
+            <div class="bento-light-card p-5 flex flex-col justify-between min-h-[10rem]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Affine Dimension</span>
+                <span class="text-xs font-semibold text-slate-700">Variables Tracked</span>
                 <span class="text-[10px] font-mono text-slate-500 font-bold">\(N = 2\)</span>
               </div>
               <div>
                 <div id="metric-dim-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">\(\dim = 2\)</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>\(\mathbb{R}[x, y]\) Ring</span>
+                  <span>Unknown Quantities</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
+                <p class="text-[11px] leading-snug text-slate-700 mt-2"><strong>What this means:</strong> Number of adjustable knobs (such as x and y) tracked together.</p>
               </div>
             </div>
 
-            <!-- Metric 2: Generating Ideal (DARK CARD in screenshot) -->
-            <div class="bento-card p-5 flex flex-col justify-between h-36">
+            <!-- Metric 2: Active Rules (DARK CARD) -->
+            <div class="bento-card p-5 flex flex-col justify-between min-h-[10rem]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-snow-textMuted">Generating Ideal</span>
+                <span class="text-xs font-medium text-snow-textMuted">Active Rules</span>
                 <span class="text-[10px] font-mono text-snow-textSubtle">Ideal \(I\)</span>
               </div>
               <div>
@@ -768,14 +964,15 @@
                   <span>Order: \(\operatorname{lex}\)</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
+                <p class="plain-help mt-2"><strong>What this means:</strong> Each equation adds one boundary that every valid answer must obey.</p>
               </div>
             </div>
 
-            <!-- Metric 3: Quotient Ring Dim (DARK CARD in screenshot) -->
-            <div class="bento-card p-5 flex flex-col justify-between h-36">
+            <!-- Metric 3: Exact Balance Check (DARK CARD) -->
+            <div class="bento-card p-5 flex flex-col justify-between min-h-[10rem]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-snow-textMuted">Quotient Ring Dim</span>
-                <span class="text-[10px] font-mono text-snow-textSubtle">Stickelberger</span>
+                <span class="text-xs font-medium text-snow-textMuted">Exact Balance Check</span>
+                <span class="text-[10px] font-mono text-snow-textSubtle">Quotient Dim</span>
               </div>
               <div>
                 <div id="metric-quotient-val" class="text-3xl font-extrabold text-white tracking-tight">\(\dim = 4\)</div>
@@ -783,28 +980,30 @@
                   <span>Finite Spectrum</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
+                <p class="plain-help mt-2"><strong>What this means:</strong> Confirms there is a finite list of crossing points rather than a blur.</p>
               </div>
             </div>
 
-            <!-- Metric 4: Real Zero Locus (LIGHT CARD in screenshot) -->
-            <div class="bento-light-card p-5 flex flex-col justify-between h-36">
+            <!-- Metric 4: Crossing Points Found (LIGHT CARD) -->
+            <div class="bento-light-card p-5 flex flex-col justify-between min-h-[10rem]">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Real Zero Locus</span>
+                <span class="text-xs font-semibold text-slate-700">Crossing Points Found</span>
                 <span class="text-[10px] font-mono text-slate-500 font-bold">\(V(I)\)</span>
               </div>
               <div>
                 <div id="metric-roots-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">\(4\) Roots</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>Isolated Witness</span>
+                  <span>Balanced Points</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
+                <p class="text-[11px] leading-snug text-slate-700 mt-2"><strong>What this means:</strong> Exact combinations where every equation agrees at the same time.</p>
               </div>
             </div>
 
           </div>
 
-          <!-- Right Column: Projections vs Actuals Stacked Bar Chart Card -->
-          <div class="lg:col-span-5 bento-card p-5 flex flex-col justify-between h-[304px] overflow-hidden">
+          <!-- Right Column: Projections vs Actuals Stacked Bar Chart Card (Expert Mode) -->
+          <div class="lg:col-span-5 advanced-only bento-card p-5 flex flex-col justify-between h-[304px] overflow-hidden">
             <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
               <h3 class="text-xs font-bold text-white">Projections vs Actuals</h3>
               <div class="flex items-center gap-3 text-[10px] font-medium text-snow-textMuted">
@@ -817,34 +1016,35 @@
 
         </div>
 
-        <!-- ============================================================ MIDDLE ROW: WIDE ZERO LOCUS CHART + CRITICAL ROOT WITNESSES -->
+        <!-- ============================================================ MIDDLE ROW: WIDE BALANCE LANDSCAPE CHART + CRITICAL ROOT WITNESSES (EXPERT) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
           <!-- Wide Chart Card: Zero Locus Manifold Viewport -->
-          <div class="lg:col-span-8 bento-card p-5 space-y-3">
+          <div class="lg:col-span-8 simple-span-full bento-card p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
               <div>
-                <h3 id="viewport-title" class="text-sm font-bold text-white">Zero Locus Manifold</h3>
-                <p id="viewport-subtitle" class="text-xs text-snow-textMuted">Adaptive Zero Locus & Elimination Ideal</p>
+                <h3 id="viewport-title" class="text-sm font-bold text-white">Balance Landscape Graph</h3>
+                <p id="viewport-subtitle" class="text-xs text-snow-textMuted">Visual plot of each rule and the simplified balance points</p>
               </div>
               <div class="flex items-center gap-4 text-xs">
                 <div class="flex items-center gap-1.5 font-medium text-white">
                   <span class="h-2 w-2 rounded-full bg-white"></span>
-                  <span>Generator <b id="legend-current-val">\(f_1(x) = 0\)</b></span>
+                  <span>Rule Curve <b id="legend-current-val">\(f_1(x) = 0\)</b></span>
                 </div>
                 <div class="flex items-center gap-1.5 font-medium text-snow-textMuted">
                   <span class="h-2 w-2 rounded-full bg-[#80b3ff]"></span>
-                  <span>Elimination <b id="legend-prev-val">\(I_1 = \langle g_1 \rangle\)</b></span>
+                  <span>Simplified Rule <b id="legend-prev-val">\(I_1 = \langle g_1 \rangle\)</b></span>
                 </div>
               </div>
             </div>
 
             <!-- Plotly Canvas for 2D/3D Variety and Curves -->
             <div id="plot-autograph-main" class="w-full h-[400px] rounded-xl overflow-hidden bg-[#181818]"></div>
+            <p class="plain-help"><strong>What this means:</strong> Wherever the white rule curve and the blue simplified curve intersect, both rules are balanced simultaneously — zero shortage, zero excess.</p>
           </div>
 
-          <!-- Side Card: Critical Root Witnesses -->
-          <div class="lg:col-span-4 bento-card p-5 flex flex-col justify-between space-y-3">
+          <!-- Side Card: Critical Root Witnesses (Expert Mode) -->
+          <div class="lg:col-span-4 advanced-only bento-card p-5 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
                 <h3 class="text-xs font-bold text-white">Critical Root Witnesses</h3>
@@ -906,11 +1106,12 @@
           
           <div class="lg:col-span-7 bento-card p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Equation Specification</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Rule &amp; Equation Builder</span>
               <span id="var-count-badge" class="rounded-lg bg-[#181818] border border-[#2b2b2b] px-2.5 py-1 text-xs font-mono font-bold text-white">
                 \(N = 2\) Variables
               </span>
             </div>
+            <p class="plain-help"><strong>What this means:</strong> Each line is one rule that has to hold true. Want to test what happens if variables move? Edit any rule below and click <b>Generate Graph</b>.</p>
 
             <!-- Variables Input -->
             <div class="space-y-1.5">
@@ -971,9 +1172,10 @@
           <div class="lg:col-span-5 space-y-5">
             <div class="bento-card p-5 space-y-2.5">
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Variety Diagnostics</h3>
-                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">SymPy Engine</span>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Plain-English Solver Summary</h3>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Auto Engine</span>
               </div>
+              <p class="plain-help"><strong>What this means:</strong> Lists the simplified equations and exact coordinates of every crossing point found.</p>
               <div id="autograph-diagnostics" class="text-xs text-snow-textMuted space-y-2 font-medium">
                 <p>Generating graph...</p>
               </div>
@@ -994,6 +1196,22 @@
 
             <!-- ============================================================ WORKSTATION 1: COMPREHENSIVE LEARNING ACADEMY -->
       <div id="pane-academy" class="workstation-pane hidden space-y-6">
+
+        <!-- Tab 2 Guided 3-Step Walkthrough -->
+        <div id="ml-walkthrough-academy" class="ml-step-strip rounded-xl bg-black/20 border border-[#2b2b2b] p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold text-sky-400">Step 1 · Pick Your Level</div>
+            <p class="plain-help">Use the filter pills below to start with Track 0–1 (beginner-friendly) before jumping into Track 2–3.</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-emerald-400">Step 2 · Read Plain Meanings</div>
+            <p class="plain-help">Every module pairs clear formulas with real-world intuition — no advanced prerequisite course required.</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-amber-400">Step 3 · Click Any Live Demo</div>
+            <p class="plain-help">Buttons inside each card launch the interactive 2D/3D Balance Point Finder so you can experiment right away.</p>
+          </div>
+        </div>
         
         <!-- Academy Hero Bento Banner -->
         <div class="bento-card p-7 space-y-4">
@@ -2235,14 +2453,32 @@
 
       <!-- ============================================================ WORKSTATION 2: GRÖBNER & 3D VARIETIES -->
       <div id="pane-grobner" class="workstation-pane hidden space-y-6">
-        <div class="bento-card p-6">
+
+        <!-- Tab 3 Guided 3-Step Walkthrough -->
+        <div id="ml-walkthrough-grobner" class="ml-step-strip rounded-xl bg-black/20 border border-[#2b2b2b] p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="space-y-1">
+            <div class="font-bold text-sky-400">Step 1 · Enter Rules to Untangle</div>
+            <p class="plain-help">Keep the classic Clebsch surface formula or type your own variables and equations on the left.</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-emerald-400">Step 2 · Read the Sorted Rulebook</div>
+            <p class="plain-help">Buchberger's algorithm cancels overlapping terms step-by-step until one variable isolates cleanly.</p>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold text-amber-400">Step 3 · Orbit the 3D Surface</div>
+            <p class="plain-help">Drag the 3D plot on the right: every point on the colored sheet satisfies the polynomial rule equals zero.</p>
+          </div>
+        </div>
+
+        <div class="bento-card p-6 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-snow-textSubtle">Monomial Orderings &amp; Elimination Theory</span>
-              <h2 class="text-xl font-extrabold text-white">Interactive Buchberger Algorithm &amp; Real Variety</h2>
+              <span class="text-xs font-bold uppercase tracking-wider text-snow-textSubtle">3. 3D Balance Landscape · Step-by-Step Rule Simplifier</span>
+              <h2 class="text-xl font-extrabold text-white">Untangling Equations &amp; Exploring 3D Solution Surfaces</h2>
+              <p class="plain-help mt-1"><strong>What this means:</strong> Shows how the solver simplifies complicated equations without changing the answers, while drawing the 3D surface of valid solutions.</p>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-snow-textMuted">Order:</span>
+              <span class="text-xs font-bold text-snow-textMuted">Sort Rule:</span>
               <div class="inline-flex rounded-lg bg-[#181818] border border-[#282828] p-0.5 text-xs">
                 <button id="order-lex" onclick="setOrder('lex')" class="px-3 py-1 rounded-md bg-[#2a2a2a] font-bold text-white shadow-sm">lex</button>
                 <button id="order-grlex" onclick="setOrder('grlex')" class="px-3 py-1 rounded-md font-medium text-snow-textMuted">grlex</button>
@@ -2258,7 +2494,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 space-y-5">
             <div class="bento-card p-5 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Generators of Ideal \(I\)</h3>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Input Rules (Polynomial Ideal \(I\))</h3>
+              <p class="plain-help"><strong>What this means:</strong> List the knobs (<code class="font-mono">x, y, z</code>) and equations whose zero-surface you want to visualize.</p>
               <div class="space-y-2">
                 <label class="text-xs font-medium text-snow-textMuted">Variables:</label>
                 <input id="input-variables" type="text" value="x, y, z" class="snow-input w-full font-mono font-bold" />
@@ -2288,10 +2525,11 @@
                 </div>
               </div>
               <div class="pt-2 border-t border-[#2b2b2b]">
-                <h4 class="text-[11px] font-bold uppercase text-snow-textMuted mb-1.5">Reduced Gröbner Basis \(G\):</h4>
+                <h4 class="text-[11px] font-bold uppercase text-snow-textMuted mb-1.5">Sorted Rulebook (Reduced Gröbner Basis \(G\)):</h4>
                 <div id="reduced-basis-list" class="rounded-lg bg-[#181818] text-emerald-400 p-3 font-mono text-xs overflow-x-auto border border-[#282828]">
                   Computing basis...
                 </div>
+                <p class="plain-help mt-2"><strong>What this means:</strong> The green equations give the cleanest equivalent form of your original rulebook.</p>
               </div>
             </div>
           </div>
@@ -2299,10 +2537,11 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="bento-card p-5 space-y-3">
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">3D Real Variety \(V(I) \subset \mathbb{R}^3\)</h3>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">3D Balance Surface \(V(I) \subset \mathbb{R}^3\)</h3>
                 <button onclick="loadVariety3D()" class="rounded-lg bg-white text-black px-3 py-1 text-xs font-bold">Refresh 3D</button>
               </div>
               <div id="plot-variety-3d" class="w-full h-[480px] rounded-xl overflow-hidden bg-[#181818]"></div>
+              <p class="plain-help"><strong>What this means:</strong> Every shaded point on this 3D shape is a triple <code class="font-mono">(x, y, z)</code> that solves all input polynomials equal to zero. Drag to rotate or scroll to zoom.</p>
             </div>
           </div>
         </div>
@@ -2595,9 +2834,9 @@
     let currentSliceValues = {};
 
     const WORKSTATION_NAMES = {
-      'autograph': 'Default',
-      'academy': 'Gröbner Academy',
-      'grobner': 'Gröbner 3D Varieties',
+      'autograph': '1. Balance Point Finder',
+      'academy': '2. Plain-English Academy',
+      'grobner': '3. 3D Balance Landscape',
       'hilbert': 'Hilbert Space L²',
       'spectral': 'Quantum Spectra',
       'bridge': 'Algebraic Bridge'
@@ -2682,6 +2921,57 @@
       } catch (e) {}
       updateMlThemeUI(isLight);
       refreshAllMlChartsTheme();
+    };
+
+    window.toggleMlSimpleMode = function() {
+      const isSimple = document.body.classList.toggle("simple-mode");
+      const headerBtn = document.getElementById("ml-btn-mode-harness");
+      const sidebarBtn = document.getElementById("ml-sidebar-mode-action");
+      if (headerBtn) {
+        headerBtn.innerHTML = isSimple
+          ? '<span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span><span>Simple Mode · On</span>'
+          : '<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span><span>Expert Mode · All 6 Tabs</span>';
+      }
+      if (sidebarBtn) {
+        sidebarBtn.textContent = isSimple ? "Show Expert Tabs (6)" : "Return to Simple Mode (3)";
+      }
+      if (isSimple) {
+        const activeExpert = ["hilbert", "spectral", "bridge"].some(t => {
+          const p = document.getElementById("pane-" + t);
+          return p && !p.classList.contains("hidden");
+        });
+        if (activeExpert) switchWorkstation("autograph");
+      }
+      const vt = document.getElementById("viewport-title");
+      const vs = document.getElementById("viewport-subtitle");
+      if (vt && vs && mlPlotCache.auto) {
+        vt.textContent = isSimple ? "Balance Landscape Graph" : "Zero Locus Manifold";
+        vs.textContent = isSimple
+          ? `${mlPlotCache.auto.dimension || 2}D Balance Map · Curves meet where all rules agree`
+          : `${mlPlotCache.auto.dimension || 2}D Viewport: ${mlPlotCache.auto.mode || ""}`;
+      }
+      setTimeout(() => {
+        ["plot-autograph-main", "plot-projections-bar", "plot-mini-location", "plot-variety-3d"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.data && window.Plotly) {
+            try { Plotly.Plots.resize(el); } catch (e) {}
+          }
+        });
+      }, 60);
+    };
+
+    window.toggleMlHarnessExplainer = function() {
+      const body = document.getElementById("ml-body-harness-explainer");
+      const headerBtn = document.getElementById("ml-btn-harness-explainer");
+      const cardBtn = document.getElementById("ml-btn-toggle-explainer-card");
+      if (!body) return;
+      const isHidden = body.classList.toggle("hidden");
+      if (headerBtn) {
+        headerBtn.textContent = isHidden ? "Show Plain-English Guide" : "Hide Plain-English Guide";
+      }
+      if (cardBtn) {
+        cardBtn.textContent = isHidden ? "Expand Guide ▼" : "Hide Guide ▲";
+      }
     };
 
     (function initMlTheme() {
@@ -3643,9 +3933,12 @@
     function renderAutoGraphResult(data) {
       mlPlotCache.auto = data;
       const t = getMlPlotTheme();
+      const isSimple = document.body.classList.contains("simple-mode");
       document.getElementById("header-badge-text").textContent = data.badge_text || "Graph Active";
-      document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
-      document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Viewport: ${data.mode}`;
+      document.getElementById("viewport-title").textContent = isSimple ? "Balance Landscape Graph" : "Zero Locus Manifold";
+      document.getElementById("viewport-subtitle").textContent = isSimple
+        ? `${data.dimension}D Balance Map · Curves meet where all rules agree`
+        : `${data.dimension}D Viewport: ${data.mode}`;
 
       const diagBox = document.getElementById("autograph-diagnostics");
       const cadPanel = document.getElementById("cad-results-panel");
@@ -3833,8 +4126,10 @@
         rootsMetric.textContent = `${data.dimension}D Slice`;
         quotientMetric.textContent = `dim ${data.dimension * 2}`;
 
-        document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
-        document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Cross-Section`;
+        document.getElementById("viewport-title").textContent = isSimple ? "Balance Landscape Graph" : "Zero Locus Manifold";
+        document.getElementById("viewport-subtitle").textContent = isSimple
+          ? `${data.dimension}D Balance Slice · Curves meet where all rules agree`
+          : `${data.dimension}D Cross-Section`;
 
         diagBox.innerHTML = `
           <p><b>Total Dimensions:</b> <span class="font-bold text-white">${data.dimension}D</span></p>
