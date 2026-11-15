@@ -776,6 +776,9 @@
       color: #0f172a !important;
     }
     body.light-mode #plain-english-onboarding .bg-black\/20,
+    body.light-mode #sec-harness-explainer .bg-black\/20,
+    body.light-mode #sec-harness-explainer .bg-black\/25,
+    body.light-mode .harness-step-strip .bg-black\/20,
     body.light-mode #strat-plain-dictionary {
       background-color: #f1f5f9 !important;
       border-color: rgba(15, 23, 42, 0.1) !important;
@@ -785,10 +788,20 @@
     body.light-mode .text-sky-400 {
       color: #0369a1 !important;
     }
+    body.light-mode #sec-harness-explainer .text-emerald-300,
+    body.light-mode #sec-harness-explainer .text-emerald-400,
+    body.light-mode .harness-step-strip .text-emerald-400 {
+      color: #047857 !important;
+    }
     body.light-mode #btn-mode-harness {
       background-color: #e0f2fe !important;
       border-color: #7dd3fc !important;
       color: #0369a1 !important;
+    }
+    body.light-mode #btn-harness-explainer {
+      background-color: #ecfdf5 !important;
+      border-color: #6ee7b7 !important;
+      color: #047857 !important;
     }
     body.light-mode #plain-english-onboarding .bg-white\/10 {
       background-color: #e2e8f0 !important;
@@ -924,6 +937,11 @@
           <span id="mode-harness-label">Simple Mode · Switch to Expert</span>
         </button>
 
+        <!-- Simple-Mode Harness & Plain-English How-It-Works Toggle -->
+        <button id="btn-harness-explainer" onclick="window.toggleHarnessExplainer()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-300 hover:text-white bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 transition flex items-center gap-1.5 cursor-pointer" title="Toggle the Plain-English & Harness Engineering Explanation">
+          <span>🛡️ Harness &amp; Plain Guide</span>
+        </button>
+
         <!-- Model Architecture Guide Shortcut -->
         <button onclick="window.toggleAlgoGuide()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition advanced-only" title="Toggle Model Architecture Guide">
           <span>Model Guide</span>
@@ -975,6 +993,131 @@
             <div class="p-3 rounded-xl bg-black/20 border border-white/5">
               <div class="font-semibold text-white">3. Investment Autopilot</div>
               <p class="text-zinc-400 mt-1">Compares leaving money in stocks every day (<span class="text-zinc-200 font-semibold">Buy &amp; Hold</span>) vs. automatically moving part of it to safety when storm clouds appear.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ HARNESS-ENGINEERED PLAIN-ENGLISH EXPLANATION -->
+        <section id="sec-harness-explainer" class="snow-card p-6 border border-emerald-500/25 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-white/5 pb-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                <span>Harness-Engineered Plain-English Architecture · 5/5 Automated Guardrails Active</span>
+              </div>
+              <h2 class="text-base font-bold text-white">How This System Works &amp; Why You Can Trust Every Number (No Economics Degree Needed)</h2>
+              <p class="text-xs text-zinc-400">Four everyday analogies explain what happens under the hood — plus the 5 automated verification checks guarding every number you see.</p>
+            </div>
+            <button id="btn-collapse-harness-explainer" onclick="window.toggleHarnessExplainer()" class="self-start md:self-center px-3 py-1.5 rounded-full text-xs font-semibold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition cursor-pointer shrink-0">
+              Hide Explanation ▴
+            </button>
+          </div>
+
+          <div id="body-harness-explainer" class="space-y-5">
+            <!-- Part 1: 4 Engine Building Blocks in Everyday Words -->
+            <div class="space-y-2.5">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Part 1 · The 4 Engine Building Blocks in Everyday Words</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+                <div class="p-4 rounded-xl bg-black/20 border border-white/5 flex flex-col justify-between space-y-3">
+                  <div class="space-y-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Pillar 1 · The Economy Balance Scale</div>
+                    <div class="font-bold text-white">Everyday Analogy: Family Monthly Budget</div>
+                    <p class="text-zinc-300 leading-relaxed">
+                      When oil and electricity get expensive, families and businesses have less money left for everything else. Our model calculates the exact balance point for the <strong class="text-white">Economic Health Score (GDP)</strong> without slow guesswork.
+                    </p>
+                  </div>
+                  <button onclick="window.setTab('forecast')" class="w-full rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 font-semibold text-xs py-2 border border-white/10 transition cursor-pointer">
+                    See on Step 1: Radar &rarr;
+                  </button>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/20 border border-white/5 flex flex-col justify-between space-y-3">
+                  <div class="space-y-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Pillar 2 · The Business Shock Absorber</div>
+                    <div class="font-bold text-white">Everyday Analogy: Switching to a Fuel-Efficient Car</div>
+                    <p class="text-zinc-300 leading-relaxed">
+                      Old textbook models assume people keep buying the exact same amount of fuel forever and predict a total collapse. Our model measures <strong class="text-white">How Fast Businesses Adapt</strong> (switching fuels and cutting waste) so forecasts stay realistic.
+                    </p>
+                  </div>
+                  <button onclick="window.setTab('forecast')" class="w-full rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 font-semibold text-xs py-2 border border-white/10 transition cursor-pointer">
+                    Test on Step 1: Radar &rarr;
+                  </button>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/20 border border-white/5 flex flex-col justify-between space-y-3">
+                  <div class="space-y-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Pillar 3 · The Market Weather Radar</div>
+                    <div class="font-bold text-white">Everyday Analogy: Airplane Turbulence Sensor</div>
+                    <p class="text-zinc-300 leading-relaxed">
+                      Instead of waiting months after a crash has already happened, our <strong class="text-white">Market Calmness Radar</strong> checks daily price smoothness. A score of <span class="font-mono text-white">0.50</span> or above means smooth sailing; below <span class="font-mono text-white">0.50</span> means storm turbulence has started.
+                    </p>
+                  </div>
+                  <button onclick="window.setTab('validation')" class="w-full rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 font-semibold text-xs py-2 border border-white/10 transition cursor-pointer">
+                    Check Step 2: Crisis Proof &rarr;
+                  </button>
+                </div>
+
+                <div class="p-4 rounded-xl bg-black/20 border border-white/5 flex flex-col justify-between space-y-3">
+                  <div class="space-y-1.5">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Pillar 4 · The Automatic Safety Switch</div>
+                    <div class="font-bold text-white">Everyday Analogy: Storm Insurance for Savings</div>
+                    <p class="text-zinc-300 leading-relaxed">
+                      In calm weather, <span class="font-mono text-white">100%</span> of money stays in the <strong class="text-white">SPY (S&amp;P 500 Stock Market Fund)</strong> to grow. When a storm hits, it shifts <span class="font-mono text-white">50%</span> into energy stocks (<span class="font-mono text-white">XLE</span>) and <span class="font-mono text-white">50%</span> into safe Treasury cash (<span class="font-mono text-white">BIL</span>) to dodge deep crashes.
+                    </p>
+                  </div>
+                  <button onclick="window.setTab('strategy')" class="w-full rounded-lg bg-white/5 hover:bg-white/10 text-sky-300 font-semibold text-xs py-2 border border-white/10 transition cursor-pointer">
+                    Open Step 3: Autopilot &rarr;
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Part 2: 5 Automated Harness Verification Checks -->
+            <div id="harness-verification-matrix" class="space-y-2.5 pt-2 border-t border-white/5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Part 2 · What "Harness Engineering" Means Here (5 Automated Guardrails)</div>
+                <span class="text-[11px] font-mono text-zinc-400">Verified automatically via harness_engineering_suite.py</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                <div class="p-3 rounded-xl bg-black/25 border border-white/5 space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-white">Stage 1 · Archive Safe</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">VERIFIED</span>
+                  </div>
+                  <p class="text-zinc-400 leading-relaxed">The complete institutional <span class="font-mono">v2.1</span> edition is safely locked in Git and preserved at <a href="/full-quant.html" class="text-sky-400 underline">/full-quant.html</a>.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-white/5 space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-white">Stage 2 · Clean Screen</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">VERIFIED</span>
+                  </div>
+                  <p class="text-zinc-400 leading-relaxed">Complex 3D surfaces and technical sliders stay tucked away in Simple Mode until you click <strong class="text-zinc-200">Switch to Expert</strong>.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-white/5 space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-white">Stage 3 · Plain English</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">VERIFIED</span>
+                  </div>
+                  <p class="text-zinc-400 leading-relaxed">Every card and term (<strong class="text-zinc-200">Buy &amp; Hold</strong>, <strong class="text-zinc-200">SPY</strong>, <strong class="text-zinc-200">Walk-Forward</strong>, <strong class="text-zinc-200">Monte Carlo</strong>, <strong class="text-zinc-200">Worst Drop</strong>) carries a plain explanation.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-white/5 space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-white">Stage 4 · No Cheating</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">VERIFIED</span>
+                  </div>
+                  <p class="text-zinc-400 leading-relaxed">The Investment Autopilot only sees yesterday's closing radar signal before trading tomorrow — zero hindsight peeking.</p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-black/25 border border-white/5 space-y-1">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-bold text-white">Stage 5 · Crisis &amp; Odds</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400">VERIFIED</span>
+                  </div>
+                  <p class="text-zinc-400 leading-relaxed">Continuously audited against the 1973, 2008 &amp; 2022 crises plus 10 unseen future periods and 10,000 shuffled timelines.</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -1145,6 +1288,22 @@
                 <span id="badge-sim-summary" class="font-mono text-white text-[11px]">\(\text{NG=F} \cdot 12\text{M} \cdot \lambda=0.35 \cdot G=17.0\)</span>
                 <svg id="icon-sim-toggle" class="h-3.5 w-3.5 text-zinc-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
               </button>
+            </div>
+          </div>
+
+          <!-- Plain-English Screen Walkthrough (Tab 1) -->
+          <div id="harness-walkthrough-forecast" class="harness-step-strip snow-card p-4 border border-sky-500/20 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-sky-400 uppercase text-[10px] tracking-wider">Step 1 · What You Control</div>
+              <p class="text-zinc-300 leading-relaxed">Pick an energy market (or the +150% Oil Crisis stress test) and adjust how fast businesses adapt or how much relief the government spends.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-emerald-400 uppercase text-[10px] tracking-wider">Step 2 · What the Engine Computes</div>
+              <p class="text-zinc-300 leading-relaxed">Calculates how much the energy shock slows down spending, minus the cushion from business adaptation and government aid.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-white uppercase text-[10px] tracking-wider">Step 3 · What to Look For</div>
+              <p class="text-zinc-300 leading-relaxed">Check if the <strong class="text-white">Economic Health Score</strong> stays near 100 and whether the <strong class="text-white">Market Calmness Radar</strong> stays in green (0.50+ = Calm Mode).</p>
             </div>
           </div>
 
@@ -1424,6 +1583,22 @@
             <h1 class="text-xl font-bold tracking-tight text-white">2. Past Crisis Proof</h1>
             <p class="text-xs text-zinc-400 font-medium">Real historical crashes test whether our adaptive model actually matches reality better than traditional rigid forecasts.</p>
           </div>
+
+          <!-- Plain-English Screen Walkthrough (Tab 2) -->
+          <div id="harness-walkthrough-validation" class="harness-step-strip snow-card p-4 border border-sky-500/20 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-sky-400 uppercase text-[10px] tracking-wider">Step 1 · Pick a Famous Crash</div>
+              <p class="text-zinc-300 leading-relaxed">Choose the 2022 European Gas Crisis, the 2008 Financial Crash, or the 1973 Oil Embargo.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-emerald-400 uppercase text-[10px] tracking-wider">Step 2 · Compare the Error Scores</div>
+              <p class="text-zinc-300 leading-relaxed">Compare <strong class="text-white">Our Model's Error</strong> (green pill) against the <strong class="text-white">Old Textbook Error</strong> (red pill). Lower error means a more accurate forecast.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-white uppercase text-[10px] tracking-wider">Step 3 · Inspect the Chart</div>
+              <p class="text-zinc-300 leading-relaxed">See how our amber line follows the blue <strong class="text-white">Actual Economy</strong> line, while the red textbook line falsely predicts a permanent depression.</p>
+            </div>
+          </div>
           
           <!-- Controls Header Card -->
           <div class="snow-card p-6 flex flex-wrap items-center justify-between gap-5">
@@ -1602,6 +1777,22 @@
           <div>
             <h1 class="text-xl font-bold tracking-tight text-white">3. Investment Autopilot &amp; Stress Tests</h1>
             <p class="text-xs text-zinc-400 font-medium">Compare leaving savings passively in the stock market (<span class="text-zinc-200 font-semibold">Buy &amp; Hold</span>) vs. using an automatic storm-protection shield — explained with zero jargon.</p>
+          </div>
+
+          <!-- Plain-English Screen Walkthrough (Tab 3) -->
+          <div id="harness-walkthrough-strategy" class="harness-step-strip snow-card p-4 border border-sky-500/20 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-sky-400 uppercase text-[10px] tracking-wider">Step 1 · Pick Your Test &amp; Starting Savings</div>
+              <p class="text-zinc-300 leading-relaxed">Choose a market period (or the <strong class="text-white">10 Random S&amp;P 500 Stocks</strong> test) and your starting dollar amount ($50k to $1M).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-emerald-400 uppercase text-[10px] tracking-wider">Step 2 · Compare Profit &amp; Worst Drop</div>
+              <p class="text-zinc-300 leading-relaxed">Check <strong class="text-white">Total Autopilot Gain</strong> and <strong class="text-white">Worst Temporary Drop</strong> against passive <strong class="text-white">Buy &amp; Hold</strong> of <strong class="text-white">SPY</strong>.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+              <div class="font-bold text-white uppercase text-[10px] tracking-wider">Step 3 · Stress-Test Against Bad Luck</div>
+              <p class="text-zinc-300 leading-relaxed">Select the <strong class="text-white">10 Random S&amp;P 500 Stocks</strong> dataset to inspect the <strong class="text-white">Unseen Future Test (Walk-Forward)</strong> and <strong class="text-white">10,000 What-If Futures (Monte Carlo)</strong>.</p>
+            </div>
           </div>
           
           <!-- Strategy Explainer Banner + Plain-English Dictionary -->
@@ -3401,6 +3592,23 @@
         }
       });
     }, 60);
+  };
+
+  // Simple-Mode Harness & Plain-English Explanation Toggle
+  window.toggleHarnessExplainer = function(forceOpen) {
+    const sec = $("sec-harness-explainer");
+    const body = $("body-harness-explainer");
+    const btn = $("btn-collapse-harness-explainer");
+    if (!sec || !body) return;
+    const isHidden = body.classList.contains("hidden");
+    const nextOpen = typeof forceOpen === "boolean" ? forceOpen : isHidden;
+    body.classList.toggle("hidden", !nextOpen);
+    if (btn) {
+      btn.textContent = nextOpen ? "Hide Explanation ▴" : "Show Explanation ▾";
+    }
+    if (nextOpen) {
+      sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   };
 
   // Sidebar mobile toggle

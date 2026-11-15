@@ -122,6 +122,22 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
         self.assertEqual(src_txt, pub_txt, "math_lab/static/index.html and public/math-lab/index.html differ")
         self.assertIn('id="math-lab-plain-english-banner"', src_txt)
 
+    def test_harness_engineered_explanation_in_simple_mode(self):
+        self.assertIn('id="sec-harness-explainer"', self.raw_html)
+        self.assertIn('id="harness-verification-matrix"', self.raw_html)
+        self.assertIn('id="btn-harness-explainer"', self.raw_html)
+        self.assertIn("window.toggleHarnessExplainer", self.raw_html)
+        self.assertIn('id="harness-walkthrough-forecast"', self.raw_html)
+        self.assertIn('id="harness-walkthrough-validation"', self.raw_html)
+        self.assertIn('id="harness-walkthrough-strategy"', self.raw_html)
+        sec_match = re.search(r'<section\b[^>]*id="sec-harness-explainer"[^>]*>', self.raw_html)
+        self.assertIsNotNone(sec_match, "Missing <section id='sec-harness-explainer'>")
+        self.assertNotIn(
+            "advanced-only",
+            sec_match.group(0),
+            "#sec-harness-explainer must be visible in simple-mode (must not carry advanced-only)",
+        )
+
 
 class TestHarness4DOMAndScriptIntegrity(unittest.TestCase):
     """Stage 4: Verify JS syntax, index.html <-> public/index.html parity, and existing DOM contracts."""
