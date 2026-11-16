@@ -684,7 +684,7 @@
 
         <a href="/" class="snow-nav-item w-full text-left text-emerald-400 hover:text-white mt-2">
           <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span>Back to Simple Dashboard ↗</span>
+          <span class="whitespace-nowrap">Simple Dashboard ↗</span>
         </a>
       </div>
 
@@ -713,35 +713,35 @@
   <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#141414]">
     
     <!-- Top Header: I-Engine Breadcrumb & Action Bar -->
-    <header class="min-h-14 bg-[#181818] border-b border-[#242424] px-6 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 select-none">
+    <header class="min-h-14 bg-[#181818] border-b border-[#242424] px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 select-none">
       
       <!-- Left: Breadcrumbs -->
-      <div class="flex items-center gap-3 text-xs">
+      <div class="flex items-center gap-2 text-xs whitespace-nowrap">
         <button onclick="toggleSidebar('left-sidebar')" class="text-snow-textMuted hover:text-white transition-colors" title="Toggle Left Sidebar">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         </button>
 
-        <span class="text-snow-textSubtle">/</span>
-        <span class="text-snow-textMuted font-medium">Guided Math Lab</span>
+        <span class="hidden xl:inline text-snow-textSubtle">/</span>
+        <span class="hidden xl:inline text-snow-textMuted font-medium">Math Lab</span>
         <span class="text-snow-textSubtle">/</span>
         <span id="breadcrumb-current" class="text-white font-bold">1. Balance Point Finder</span>
       </div>
 
       <!-- Right: Mode Toggles, Preset Selector & Theme Tools -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="ml-btn-mode-harness" onclick="window.toggleMlSimpleMode()" class="h-8 px-2.5 rounded-lg bg-sky-500/15 border border-sky-500/35 text-sky-300 hover:bg-sky-500/25 flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer" title="Switch between Simple Mode (3 guided tools) and Expert Mode (all 6 mathematical workstations)">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="ml-btn-mode-harness" onclick="window.toggleMlSimpleMode()" class="h-8 px-2.5 rounded-lg bg-sky-500/15 border border-sky-500/35 text-sky-300 hover:bg-sky-500/25 flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap" title="Switch between Simple Mode (3 guided tools) and Expert Mode (all 6 mathematical workstations)">
           <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
           <span>Simple Mode · On</span>
         </button>
 
-        <button id="ml-btn-harness-explainer" onclick="window.toggleMlHarnessExplainer()" class="h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer" title="Toggle the Plain-English Everyday Guide & Dictionary">
+        <button id="ml-btn-harness-explainer" onclick="window.toggleMlHarnessExplainer()" class="h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap" title="Toggle the Plain-English Everyday Guide & Dictionary">
           <span>Hide Plain-English Guide</span>
         </button>
 
         <!-- Preset Selector Dropdown -->
-        <div class="flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2.5 py-1.5 text-xs">
-          <span class="text-snow-textMuted font-medium">Example:</span>
-          <select id="auto-preset-selector" onchange="onAutoPresetChanged()" class="bg-transparent text-white font-bold outline-none cursor-pointer">
+        <div class="flex items-center gap-1.5 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2 py-1.5 text-xs">
+          <span class="hidden 2xl:inline text-snow-textMuted font-medium">Example:</span>
+          <select id="auto-preset-selector" onchange="onAutoPresetChanged()" class="bg-transparent text-white font-bold outline-none cursor-pointer max-w-[180px] truncate">
             <option value="circle_hyperbola_2d" class="bg-[#202020]">2D Example: Two Intersecting Curves</option>
             <option value="cubic_roots_1d" class="bg-[#202020]">1D Example: Finding Three Crossing Points</option>
             <option value="folium_descartes_2d" class="bg-[#202020]">2D Example: Looped Curve (Folium)</option>
@@ -850,11 +850,11 @@
               </div>
               <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
                 <div class="font-bold text-white">Affine Dimension \(N\) → <span class="text-sky-400">Number of Sliders</span></div>
-                <p class="plain-help"><strong>What this means:</strong> How many unknown quantities are changing (`2` = flat map, `3` = 3D landscape, `4+` = sliced model).</p>
+                <p class="plain-help"><strong>What this means:</strong> How many unknown quantities are changing (<code class="font-mono">2</code> = flat map, <code class="font-mono">3</code> = 3D landscape, <code class="font-mono">4+</code> = sliced model).</p>
               </div>
               <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
                 <div class="font-bold text-white">Quotient Ring Dim → <span class="text-emerald-400">Total Crossing Spots</span></div>
-                <p class="plain-help"><strong>What this means:</strong> Tells you how many isolated exact solutions exist (e.g. `dim = 4` predicts `4` balancing points).</p>
+                <p class="plain-help"><strong>What this means:</strong> Tells you how many isolated exact solutions exist (e.g. <code class="font-mono">dim = 4</code> predicts <code class="font-mono">4</code> balancing points).</p>
               </div>
               <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
                 <div class="font-bold text-white">Gröbner Basis \(G\) → <span class="text-emerald-400">Sorted Rulebook</span></div>
