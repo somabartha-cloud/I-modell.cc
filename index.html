@@ -733,9 +733,83 @@
       background-color: rgba(16, 185, 129, 0.12) !important;
       border-color: rgba(5, 150, 105, 0.25) !important;
     }
+
+    /* Simple Plain-English Mode (Default Harness View) */
+    body.simple-mode .advanced-only {
+      display: none !important;
+    }
+    @media (min-width: 1024px) {
+      body.simple-mode .simple-span-full {
+        grid-column: span 12 / span 12 !important;
+      }
+      body.simple-mode .simple-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+      body.simple-mode .simple-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    .plain-help {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #a1a1aa;
+      border-left: 2px solid rgba(56, 189, 248, 0.45);
+      padding-left: 0.65rem;
+    }
+    .plain-help strong {
+      color: #e4e4e7;
+      font-weight: 600;
+    }
+    .snow-card-highlight .plain-help {
+      color: #334155 !important;
+      border-left-color: #0284c7 !important;
+    }
+    .snow-card-highlight .plain-help strong {
+      color: #0f172a !important;
+    }
+    body.light-mode .plain-help {
+      color: #475569 !important;
+      border-left-color: #0284c7 !important;
+    }
+    body.light-mode .plain-help strong {
+      color: #0f172a !important;
+    }
+    body.light-mode #plain-english-onboarding .bg-black\/20,
+    body.light-mode #sec-harness-explainer .bg-black\/20,
+    body.light-mode #sec-harness-explainer .bg-black\/25,
+    body.light-mode .harness-step-strip .bg-black\/20,
+    body.light-mode #strat-plain-dictionary {
+      background-color: #f1f5f9 !important;
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    body.light-mode .text-sky-200,
+    body.light-mode .text-sky-300,
+    body.light-mode .text-sky-400 {
+      color: #0369a1 !important;
+    }
+    body.light-mode #sec-harness-explainer .text-emerald-300,
+    body.light-mode #sec-harness-explainer .text-emerald-400,
+    body.light-mode .harness-step-strip .text-emerald-400 {
+      color: #047857 !important;
+    }
+    body.light-mode #btn-mode-harness {
+      background-color: #e0f2fe !important;
+      border-color: #7dd3fc !important;
+      color: #0369a1 !important;
+    }
+    body.light-mode #btn-harness-explainer {
+      background-color: #ecfdf5 !important;
+      border-color: #6ee7b7 !important;
+      color: #047857 !important;
+    }
+    body.light-mode #plain-english-onboarding .bg-white\/10 {
+      background-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
   </style>
 </head>
-<body class="h-full bg-snow-bg text-[#E5E5EA] antialiased font-sans flex overflow-x-hidden">
+<body class="h-full bg-snow-bg text-[#E5E5EA] antialiased font-sans flex overflow-x-hidden simple-mode">
 
   <!-- ================================================================ LEFT SIDEBAR (Institutional Aesthetic) -->
   <aside id="app-sidebar" class="w-64 min-w-[16rem] h-screen sticky top-0 bg-[#161616] border-r border-white/5 flex flex-col justify-between p-4 z-40 select-none transition-transform duration-200 lg:translate-x-0 -translate-x-full fixed lg:relative">
@@ -754,30 +828,30 @@
 
       <!-- Dashboards Section (Tabs) -->
       <div class="space-y-1">
-        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Dashboards</div>
+        <div class="px-2.5 text-[11px] font-medium text-zinc-500">Core Walkthrough</div>
         <div class="space-y-0.5">
           <button id="nav-btn-forecast" onclick="window.setTab('forecast')" class="w-full sidebar-pill active">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            <span>Macro Forecast</span>
+            <span>1. Economy & Energy Radar</span>
           </button>
           <button id="nav-btn-validation" onclick="window.setTab('validation')" class="w-full sidebar-pill">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            <span>Regime Validation</span>
+            <span>2. Past Crisis Proof</span>
           </button>
-          <button id="nav-btn-simulation" onclick="window.setTab('simulation')" class="w-full sidebar-pill">
+          <button id="nav-btn-simulation" onclick="window.setTab('simulation')" class="w-full sidebar-pill advanced-only">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
             <span>Wavelet Simulator</span>
           </button>
           <button id="nav-btn-strategy" onclick="window.setTab('strategy')" class="w-full sidebar-pill">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            <span>Quant Strategy</span>
+            <span>3. Investment Autopilot</span>
           </button>
-          <button id="nav-btn-geogebra" onclick="window.setTab('geogebra')" class="w-full sidebar-pill text-indigo-300 hover:text-white">
+          <button id="nav-btn-geogebra" onclick="window.setTab('geogebra')" class="w-full sidebar-pill text-indigo-300 hover:text-white advanced-only">
             <svg class="h-4 w-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
             <span>GeoGebra Studio</span>
             <span class="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">3D &amp; CAS</span>
           </button>
-          <a href="/math-lab" class="w-full sidebar-pill text-indigo-300 hover:text-white transition">
+          <a href="/math-lab" class="w-full sidebar-pill text-indigo-300 hover:text-white transition advanced-only">
             <svg class="h-4 w-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             <span>Hilbert-Gröbner Lab ↗</span>
           </a>
@@ -785,7 +859,7 @@
       </div>
 
       <!-- Model Pillars Section -->
-      <div class="space-y-1">
+      <div class="space-y-1 advanced-only">
         <div class="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Model Pillars</div>
         <div class="space-y-0.5 text-xs text-zinc-400">
           <div class="sidebar-pill hover:text-white hover:bg-white/5 cursor-pointer transition flex items-center justify-between group" onclick="window.focusModelPillar('groebner')" title="Pillar I: 3D Gröbner Variety & IS-LM Equilibrium">
@@ -821,10 +895,17 @@
     </div>
 
     <!-- Sidebar Bottom / Footer -->
-    <div class="pt-4 border-t border-white/5">
+    <div class="pt-4 border-t border-white/5 space-y-2">
+      <button onclick="window.toggleSimpleMode()" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-medium text-sky-400 hover:text-white bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 transition text-left flex items-center justify-between cursor-pointer">
+        <span id="sidebar-mode-action">Switch to Expert View</span>
+        <span>⚙</span>
+      </button>
+      <a href="/full-quant.html" class="block px-2 text-[11px] text-zinc-500 hover:text-zinc-300 transition">
+        Full Quant v2.1 Snapshot ↗
+      </a>
       <div class="flex items-center justify-between px-2 text-xs text-zinc-500">
-        <span class="font-medium">Macroeconomic Geometry</span>
-        <span class="font-mono text-[11px]">v2.1</span>
+        <span class="font-medium">Plain-English Guide</span>
+        <span class="font-mono text-[11px]">v2.2</span>
       </div>
     </div>
   </aside>
@@ -843,16 +924,21 @@
         </button>
         <!-- Breadcrumbs -->
         <div class="flex items-center gap-2 text-xs font-medium text-zinc-500">
-          <span class="text-zinc-400 hover:text-white cursor-pointer" onclick="window.setTab('forecast')">Dashboards</span>
+          <span class="text-zinc-400 hover:text-white cursor-pointer" onclick="window.setTab('forecast')">Simple Walkthrough</span>
           <span class="text-zinc-600">/</span>
-          <span id="breadcrumb-current-tab" class="text-zinc-200 font-semibold">Macro Forecast</span>
+          <span id="breadcrumb-current-tab" class="text-zinc-200 font-semibold">1. Economy &amp; Energy Radar</span>
         </div>
       </div>
 
-      <!-- Right: Model Guide & Light Mode Toggle -->
-      <div class="flex items-center gap-2.5">
+      <!-- Right: Simple/Expert Harness Switch, Model Guide & Light Mode Toggle -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- Simple Plain-English vs Expert Technical Switch -->
+        <button id="btn-mode-harness" onclick="window.toggleSimpleMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-300 hover:text-white bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 transition flex items-center gap-1.5 cursor-pointer" title="Switch between Plain-English Simple View and Expert Technical View">
+          <span id="mode-harness-label">Simple Mode · Switch to Expert</span>
+        </button>
+
         <!-- Model Architecture Guide Shortcut -->
-        <button onclick="window.toggleAlgoGuide()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition" title="Toggle Model Architecture Guide">
+        <button onclick="window.toggleAlgoGuide()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition advanced-only" title="Toggle Model Architecture Guide">
           <span>Model Guide</span>
         </button>
 
@@ -1026,14 +1112,14 @@
           <!-- Header: Macroeconomic Title & Simulation Parameters Quick Pill -->
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 class="text-xl font-bold tracking-tight text-white">Macroeconomic Forecast</h1>
-              <p class="text-xs text-zinc-400 font-medium">Real-time general equilibrium variety & systematic energy shock transmission telemetry.</p>
+              <h1 class="text-xl font-bold tracking-tight text-white">1. Economy &amp; Energy Radar</h1>
+              <p class="text-xs text-zinc-400 font-medium">See how today's oil and gas prices affect economic health — without needing any economics degree.</p>
             </div>
             
             <!-- Simulation Controls Quick Bar Toggle -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 advanced-only">
               <button onclick="window.toggleSimControls()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-zinc-300 transition cursor-pointer select-none">
-                <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 1.82-.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                 <span>Parameters:</span>
                 <span id="badge-sim-summary" class="font-mono text-white text-[11px]">\(\text{NG=F} \cdot 12\text{M} \cdot \lambda=0.35 \cdot G=17.0\)</span>
                 <svg id="icon-sim-toggle" class="h-3.5 w-3.5 text-zinc-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
@@ -1041,25 +1127,26 @@
             </div>
           </div>
 
-          <!-- Collapsible Simulation Controls Drawer -->
-          <div id="drawer-sim-controls" class="snow-card p-5 border-white/10 hidden space-y-4">
+          <!-- Always-Visible Simple Scenario Controls -->
+          <div id="drawer-sim-controls" class="snow-card p-5 border-white/10 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b border-white/5">
-              <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Interactive Macro Simulation Studio</span>
-              <span class="rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2 py-0.5 border border-emerald-500/20">Analytical Calculation Engine</span>
+              <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Test "What If Oil or Gas Spikes?"</span>
+              <span class="rounded-full bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2 py-0.5 border border-emerald-500/20">Live Market Data</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
               <!-- Energy Asset -->
               <div class="space-y-1.5">
-                <label for="fc-asset-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide">Energy Asset</label>
+                <label for="fc-asset-select" class="block text-xs font-semibold text-zinc-300 tracking-wide">1. Pick an Energy Market or Stress Test</label>
                 <select id="fc-asset-select" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
-                  <option value="NG=F" selected>Natural Gas (NG=F) · Henry Hub</option>
-                  <option value="BZ=F">Brent Crude Oil (BZ=F) · Global Benchmark</option>
-                  <option value="CL=F">WTI Crude Oil (CL=F) · US Light Sweet</option>
-                  <option value="CRISIS_SPIKE">Stress-Test Scenario · Energy Crisis (+150% Shock)</option>
+                  <option value="NG=F" selected>US Natural Gas (Live Market)</option>
+                  <option value="BZ=F">Global Crude Oil · Brent (Live Market)</option>
+                  <option value="CL=F">US Crude Oil · WTI (Live Market)</option>
+                  <option value="CRISIS_SPIKE">Emergency Stress Test (+150% Oil Shock)</option>
                 </select>
+                <p class="text-[11px] text-zinc-400">Choose real energy prices or simulate an extreme oil crisis.</p>
               </div>
-              <!-- Horizon -->
-              <div class="space-y-1.5">
+              <!-- Horizon (Expert Only) -->
+              <div class="space-y-1.5 advanced-only">
                 <div class="flex items-baseline justify-between text-xs">
                   <label for="fc-horizon-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Horizon</label>
                   <span id="fc-horizon-label" class="font-mono text-sky-400 font-semibold">12 months</span>
@@ -1067,28 +1154,28 @@
                 <input id="fc-horizon-slider" type="range" min="6" max="24" step="1" value="12" oninput="window.onFcParamInput()" />
                 <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>6M</span><span>12M</span><span>24M</span></div>
               </div>
-              <!-- MaxEnt Lambda -->
+              <!-- Business Flexibility / MaxEnt Lambda -->
               <div class="space-y-1.5">
                 <div class="flex items-baseline justify-between text-xs">
-                  <label for="fc-lambda-slider" class="font-medium text-zinc-300 uppercase tracking-wide">MaxEnt (\(\lambda\))</label>
+                  <label for="fc-lambda-slider" class="font-semibold text-zinc-300 tracking-wide">2. How Fast Businesses Adapt</label>
                   <span id="fc-lambda-label" class="font-mono text-sky-400 font-semibold">0.35</span>
                 </div>
                 <input id="fc-lambda-slider" type="range" min="0" max="1.5" step="0.02" value="0.35" oninput="window.onFcParamInput()" />
-                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>0.0 (Rigid)</span><span>0.35 (Calibrated)</span><span>1.5</span></div>
+                <div class="flex justify-between text-[10px] text-zinc-400"><span>0 (Cannot Adapt)</span><span>0.35 (Normal)</span><span>1.5 (Fast)</span></div>
               </div>
-              <!-- Fiscal Stance G -->
+              <!-- Government Support G -->
               <div class="space-y-1.5">
                 <div class="flex items-baseline justify-between text-xs">
-                  <label for="fc-g-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Fiscal (\(G\))</label>
+                  <label for="fc-g-slider" class="font-semibold text-zinc-300 tracking-wide">3. Government Relief Spending</label>
                   <span id="fc-g-label" class="font-mono text-zinc-200 font-semibold">17.0</span>
                 </div>
                 <input id="fc-g-slider" type="range" min="10" max="30" step="0.5" value="17.0" oninput="window.onFcParamInput()" />
-                <div class="flex justify-between text-[10px] text-zinc-500 font-mono"><span>10.0</span><span>17.0 (Baseline)</span><span>30.0</span></div>
+                <div class="flex justify-between text-[10px] text-zinc-400"><span>Low (10)</span><span>Normal (17)</span><span>Heavy Aid (30)</span></div>
               </div>
             </div>
             <div class="pt-2 flex justify-end">
-              <button id="btn-fc-run" class="rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs px-5 py-2 transition shadow-sm">
-                Recalculate Model Variety
+              <button id="btn-fc-run" class="rounded-xl bg-white hover:bg-zinc-200 text-slate-950 font-bold text-xs px-5 py-2 transition shadow-sm cursor-pointer">
+                Run Scenario Check
               </button>
             </div>
           </div>
@@ -1096,69 +1183,73 @@
           <!-- ======================== ROW 1: 2x2 METRICS + PROJECTIONS VS ACTUALS BAR CHART ======================== -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- Left: 2x2 Bento Metric Grid (col-span-5) -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <!-- Left: 2x2 Bento Metric Grid (expands to 4 columns across in Simple Mode) -->
+            <div class="lg:col-span-5 simple-span-full grid grid-cols-1 sm:grid-cols-2 simple-cols-4 gap-4">
               
-              <!-- Card 1: Top-Left LIGHT CARD (Real GDP Output) -->
+              <!-- Card 1: Top-Left LIGHT CARD (Economic Health Score / GDP) -->
               <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">Real GDP Output</div>
-                  <div class="mt-3">
+                  <div class="text-[13px] font-semibold text-slate-800 tracking-tight">Economic Health Score (GDP)</div>
+                  <div class="mt-2.5">
                     <span id="fc-card-val-1" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">99.4 pts</span>
                   </div>
+                  <p class="plain-help"><strong>What this means:</strong> Overall health of the economy on a 100-point scale. Above 100 is booming; below 97 means a slowdown.</p>
                 </div>
                 <div class="mt-3.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-xs">
                   <span id="fc-card-sub-1" class="text-slate-900 font-semibold text-[11.5px] flex items-center gap-1 whitespace-nowrap">+1.4 pts vs Rigid <svg class="h-3 w-3 inline shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-gdp" class="text-[9.5px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">Pre-shock = 100</span>
+                  <span id="fc-card-gdp" class="text-[9.5px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded whitespace-nowrap shrink-0">Normal = 100</span>
                 </div>
               </div>
 
-              <!-- Card 2: Top-Right DARK CARD (Rolling Hurst Exponent) -->
+              <!-- Card 2: Top-Right DARK CARD (Market Calmness Radar / Hurst) -->
               <div class="snow-card p-5 flex flex-col justify-between rounded-[20px]">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Rolling Hurst Exponent</div>
-                  <div class="mt-3">
+                  <div class="text-[13px] font-semibold text-zinc-200 tracking-tight">Market Calmness Radar</div>
+                  <div class="mt-2.5">
                     <span id="fc-card-val-2" class="text-3xl font-bold tracking-tight text-white font-sans">0.91</span>
                   </div>
+                  <p class="plain-help"><strong>What this means:</strong> Measures if markets are moving smoothly (0.50 or higher = safe green light) or whipping wildly (&lt; 0.50 = storm warning).</p>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
-                  <span id="fc-card-sub-2" class="text-sky-300 font-semibold text-[12px] flex items-center gap-1">Persistent Memory <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">\(H \ge 0.50\)</span>
+                  <span id="fc-card-sub-2" class="text-sky-300 font-semibold text-[12px] flex items-center gap-1">Smooth &amp; Calm <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-hurst" class="text-[10px] font-mono text-sky-400 bg-white/5 px-1.5 py-0.5 rounded">H &ge; 0.50</span>
                 </div>
               </div>
 
-              <!-- Card 3: Bottom-Left DARK CARD (Fiscal Policy Stance G) -->
+              <!-- Card 3: Bottom-Left DARK CARD (Government Support Level / Fiscal G) -->
               <div class="snow-card p-5 flex flex-col justify-between rounded-[20px]">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-400 tracking-tight">Fiscal Stance (G)</div>
-                  <div class="mt-3">
+                  <div class="text-[13px] font-semibold text-zinc-200 tracking-tight">Government Support Level</div>
+                  <div class="mt-2.5">
                     <span id="fc-card-val-3" class="text-3xl font-bold tracking-tight text-white font-sans">$17.0B</span>
                   </div>
+                  <p class="plain-help"><strong>What this means:</strong> Extra public spending to help households pay higher energy bills. Every \$1 of support lifts economic output by \$1.54.</p>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
-                  <span id="fc-card-sub-3" class="text-emerald-400 font-semibold text-[12px] flex items-center gap-1">Multiplier +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded">\(\frac{\partial Y}{\partial G}\)</span>
+                  <span id="fc-card-sub-3" class="text-emerald-400 font-semibold text-[12px] flex items-center gap-1">Boost +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
+                  <span id="fc-card-vji" class="text-[10px] font-mono text-emerald-400 bg-white/5 px-1.5 py-0.5 rounded advanced-only">\(\frac{\partial Y}{\partial G}\)</span>
                 </div>
               </div>
 
-              <!-- Card 4: Bottom-Right LIGHT CARD (MaxEnt Elasticity Lambda) -->
+              <!-- Card 4: Bottom-Right LIGHT CARD (Business Adaptation Cushion / Lambda) -->
               <div class="snow-card-highlight p-5 flex flex-col justify-between rounded-[20px] shadow-sm">
                 <div>
-                  <div class="text-[13px] font-medium text-zinc-700 tracking-tight">MaxEnt Elasticity (\(\lambda\))</div>
-                  <div class="mt-3">
+                  <div class="text-[13px] font-semibold text-slate-800 tracking-tight">Business Adaptation Cushion</div>
+                  <div class="mt-2.5">
                     <span id="fc-card-val-4" class="text-3xl font-bold tracking-tight text-slate-950 font-sans">0.35 \(\lambda\)</span>
                   </div>
+                  <p class="plain-help"><strong>What this means:</strong> How flexibly companies switch fuels or cut waste when energy prices jump, softening the hit to your wallet.</p>
                 </div>
                 <div class="mt-4 flex items-center justify-between text-xs">
                   <span id="fc-card-sub-4" class="text-slate-900 font-semibold text-[12px] flex items-center gap-1">Adaptive Buffer <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></span>
-                  <span id="fc-card-regime" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">TREND</span>
+                  <span id="fc-card-regime" class="text-[10px] font-mono text-zinc-600 bg-black/5 px-1.5 py-0.5 rounded">CALM MODE</span>
                 </div>
               </div>
 
             </div>
 
-            <!-- Right: Projections vs Actuals Stacked Bar Chart (col-span-7) -->
-            <div class="lg:col-span-7 snow-card p-6 flex flex-col justify-between rounded-[20px]">
+            <!-- Right: Projections vs Actuals Stacked Bar Chart (Expert Only) -->
+            <div class="lg:col-span-7 snow-card p-6 flex flex-col justify-between rounded-[20px] advanced-only">
               <div class="flex items-center justify-between">
                 <h2 class="text-sm font-semibold tracking-tight text-white">Projections vs Actuals</h2>
                 <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
@@ -1174,22 +1265,25 @@
           <!-- ======================== ROW 2: MACROECONOMIC TRAJECTORY + HUB TRANSMISSION ======================== -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- Left: Macro Output Trajectory Line Chart (col-span-8) -->
-            <div class="lg:col-span-8 snow-card p-6 flex flex-col justify-between rounded-[20px]">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-4">
-                  <h2 class="text-sm font-semibold tracking-tight text-white">Macroeconomic Output Trajectory \(Y^*(t)\)</h2>
-                  <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>• Adaptive I-Engine <b class="text-white font-mono font-normal ml-0.5">$102.4B</b></span>
-                    <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-500"></span>• Rigid Baseline <b class="text-zinc-300 font-mono font-normal ml-0.5">$96.8B</b></span>
+            <!-- Left: Macro Output Trajectory Line Chart (expands full width in Simple Mode) -->
+            <div class="lg:col-span-8 simple-span-full snow-card p-6 flex flex-col justify-between rounded-[20px]">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-4">
+                    <h2 class="text-sm font-semibold tracking-tight text-white">Will the Economy Slow Down or Recover?</h2>
+                    <div class="flex items-center gap-3 text-[11px] font-medium text-zinc-400">
+                      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>• Our Adaptive Model <b class="text-white font-mono font-normal ml-0.5">$102.4B</b></span>
+                      <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-zinc-500"></span>• Old Textbook Baseline <b class="text-zinc-300 font-mono font-normal ml-0.5">$96.8B</b></span>
+                    </div>
                   </div>
                 </div>
+                <p class="plain-help"><strong>What this means:</strong> Shows projected economic health over the coming months. Because real companies innovate and switch energy sources, our adaptive line holds up better than old rigid models.</p>
               </div>
               <div id="chart-fc-trajectory-wave" class="w-full h-[240px] mt-2"></div>
             </div>
 
-            <!-- Right: Transmission by Energy Hub (col-span-4) -->
-            <div class="lg:col-span-4 snow-card p-6 flex flex-col justify-between rounded-[20px] space-y-4">
+            <!-- Right: Transmission by Energy Hub (Expert Only) -->
+            <div class="lg:col-span-4 snow-card p-6 flex flex-col justify-between rounded-[20px] space-y-4 advanced-only">
               <div>
                 <h2 class="text-sm font-semibold tracking-tight text-white">Transmission by Energy Hub</h2>
               </div>
@@ -1265,23 +1359,24 @@
           <!-- ======================== ROW 3: INTEGRATED 3D GROEBNER VARIETY & PRICE ANALYSIS ======================== -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- Chart: Dual-Axis Energy Price + Hurst (col-span-6) -->
-            <div class="lg:col-span-6 snow-card p-6 rounded-[20px]">
-              <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <!-- Chart: Dual-Axis Energy Price + Hurst (expands full width in Simple Mode) -->
+            <div class="lg:col-span-6 simple-span-full snow-card p-6 rounded-[20px]">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
                 <div>
-                  <h2 class="text-sm font-semibold tracking-tight text-white">Asset Price &amp; Rolling Hurst Memory</h2>
-                  <p class="text-xs text-zinc-400 font-medium">Energy Spot Price (Ice-Blue) vs. Rolling Hurst H (White Dot)</p>
+                  <h2 class="text-sm font-semibold tracking-tight text-white">Energy Price vs. Market Calmness Over Time</h2>
+                  <p class="text-xs text-zinc-400 font-medium">Energy Spot Price (Ice-Blue) vs. Smoothness Score (White)</p>
                 </div>
                 <div class="flex items-center gap-3 text-xs font-medium text-zinc-400">
-                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Spot Price</span>
-                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Hurst (H)</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Fuel Price</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Calmness Score</span>
                 </div>
               </div>
+              <p class="plain-help mb-3"><strong>What this means:</strong> When sharp fuel price spikes drag the white Calmness Score below 0.50, storms are starting in financial markets.</p>
               <div id="chart-fc-hurst-price" class="h-[340px] w-full"></div>
             </div>
 
-            <!-- Chart: 3D Groebner Variety (col-span-6) -->
-            <div class="lg:col-span-6 snow-card p-6 rounded-[20px]">
+            <!-- Chart: 3D Groebner Variety (Expert Only) -->
+            <div class="lg:col-span-6 snow-card p-6 rounded-[20px] advanced-only">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
                 <div>
                   <h2 class="text-sm font-semibold tracking-tight text-white">3D Gröbner Equilibrium Surface</h2>
@@ -1303,19 +1398,24 @@
 
         <!-- ============================================================ TAB 2: HISTORICAL VALIDATION -->
         <div id="view-validation" class="space-y-6 hidden">
-          
+
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-white">2. Past Crisis Proof</h1>
+            <p class="text-xs text-zinc-400 font-medium">Real historical crashes test whether our adaptive model actually matches reality better than traditional rigid forecasts.</p>
+          </div>
+
           <!-- Controls Header Card -->
           <div class="snow-card p-6 flex flex-wrap items-center justify-between gap-5">
             <div class="flex-1 min-w-[260px]">
-              <label for="val-event-select" class="block text-xs font-semibold text-zinc-400 uppercase tracking-wide mb-1.5">Historical Crisis Benchmark</label>
+              <label for="val-event-select" class="block text-xs font-semibold text-zinc-300 tracking-wide mb-1.5">Pick a Real Historical Crisis</label>
               <select id="val-event-select" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
-                <option value="2022" selected>2022 EU Energy Crisis (Russian Gas Shock · 15x TTF Spike)</option>
-                <option value="2008">2008 Commodity Super-Spike &amp; Global Financial Crisis (WTI $147/bbl)</option>
-                <option value="1973">1973 First Oil Crisis (OPEC 1 Embargo · 4x Price Quadrupling)</option>
+                <option value="2022" selected>2022 Europe Energy Crisis (Natural Gas Jumped 15x)</option>
+                <option value="2008">2008 Oil Spike &amp; Global Financial Crash (Oil Hit \$147)</option>
+                <option value="1973">1973 First Oil Crisis (Oil Prices Quadrupled 4x)</option>
               </select>
             </div>
 
-            <div class="w-[240px]">
+            <div class="w-[240px] advanced-only">
               <div class="flex items-baseline justify-between text-xs mb-1.5">
                 <label for="val-lambda-slider" class="font-medium text-zinc-400 uppercase tracking-wide">Entropy Elasticity (\(\lambda\))</label>
                 <span id="val-lambda-label" class="font-mono text-sky-400 font-semibold">0.35</span>
@@ -1324,17 +1424,17 @@
             </div>
 
             <!-- 3 KPI Pills -->
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
               <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/20 px-4 py-2.5 text-right">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">I-Engine</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Our Model's Error</div>
                 <div id="val-mae-i-engine" class="text-xl font-extrabold text-white">1.37 pts</div>
               </div>
               <div class="rounded-xl bg-rose-500/10 border border-rose-500/20 px-4 py-2.5 text-right">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Rigid Model</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Old Textbook Error</div>
                 <div id="val-mae-rigid" class="text-xl font-extrabold text-white">15.77 pts</div>
               </div>
               <div class="rounded-xl bg-sky-500/10 border border-sky-500/20 px-4 py-2.5 text-right">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">MAE Reduction</div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Accuracy Gain</div>
                 <div id="val-mae-impr" class="text-xl font-extrabold text-sky-300">91.3%</div>
               </div>
             </div>
@@ -1342,25 +1442,26 @@
 
           <!-- Time-Series Validation Chart -->
           <div class="snow-card p-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
               <div>
-                <h2 id="val-chart-title" class="text-sm font-bold text-white">Historical Time-Series: Ground Truth vs. I-Engine</h2>
-                <p id="val-chart-sub" class="text-xs text-zinc-400 font-medium">Quarterly progression with historical commodity shock propagation.</p>
+                <h2 id="val-chart-title" class="text-sm font-bold text-white">Did Our Forecast Match Real History?</h2>
+                <p id="val-chart-sub" class="text-xs text-zinc-400 font-medium">Comparing actual real-world economic output against our model and an old rigid formula.</p>
               </div>
               <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-zinc-400">
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Official GDP</span>
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>I-Engine</span>
-                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-rose-400"></span>Rigid Model</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Actual Economy</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-amber-400"></span>Our Adaptive Model</span>
+                <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-rose-400"></span>Old Rigid Model</span>
               </div>
             </div>
+            <p class="plain-help mb-3"><strong>What this means:</strong> Smaller forecast error is better. Notice how the red Old Rigid Model falsely predicts economic collapse, while our amber line tracks the real blue line closely.</p>
             <div id="chart-val-ts" class="h-[440px] w-full"></div>
           </div>
 
           <!-- Narrative and Table -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div id="card-val-narrative" class="lg:col-span-4 snow-card p-6 space-y-4 non-crucial">
+            <div id="card-val-narrative" class="lg:col-span-4 simple-span-full snow-card p-6 space-y-4 non-crucial">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Macro Narrative Brief</span>
+                <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Plain-English Crisis Summary</span>
                 <button type="button" class="btn-card-toggle text-[11px] font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-0.5 rounded-full transition" onclick="window.toggleCard('body-val-narrative', this)" data-target="body-val-narrative">Hide</button>
               </div>
               <div id="body-val-narrative" class="collapsible-card-body space-y-3">
@@ -1369,13 +1470,13 @@
                   <div class="flex justify-between py-1"><span class="text-zinc-500">Region:</span><span id="val-desc-region" class="font-medium text-zinc-200">—</span></div>
                   <div class="flex justify-between py-1"><span class="text-zinc-500">Benchmark:</span><span id="val-desc-bench" class="font-medium text-zinc-200">—</span></div>
                   <div class="flex justify-between py-1"><span class="text-zinc-500">Timeframe:</span><span id="val-desc-time" class="font-medium text-zinc-200">—</span></div>
-                  <div class="flex justify-between py-1"><span class="text-zinc-500">Max Error (Rigid):</span><span id="val-desc-maxr" class="font-bold text-rose-400">—</span></div>
-                  <div class="flex justify-between py-1"><span class="text-zinc-500">Max Error (I-Engine):</span><span id="val-desc-maxa" class="font-bold text-emerald-400">—</span></div>
+                  <div class="flex justify-between py-1"><span class="text-zinc-500">Worst Miss (Old Rigid Model):</span><span id="val-desc-maxr" class="font-bold text-rose-400">—</span></div>
+                  <div class="flex justify-between py-1"><span class="text-zinc-500">Worst Miss (Our Model):</span><span id="val-desc-maxa" class="font-bold text-emerald-400">—</span></div>
                 </div>
               </div>
             </div>
 
-            <div id="card-val-table" class="lg:col-span-8 snow-card p-6 non-crucial">
+            <div id="card-val-table" class="lg:col-span-8 snow-card p-6 non-crucial advanced-only">
               <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Quarterly Point-by-Point Data</span>
@@ -1476,35 +1577,74 @@
 
         <!-- ============================================================ TAB 4: QUANT STRATEGY -->
         <div id="view-strategy" class="space-y-6 hidden">
-          
-          <!-- Strategy Explainer Banner -->
+
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-white">3. Investment Autopilot &amp; Stress Tests</h1>
+            <p class="text-xs text-zinc-400 font-medium">Compare leaving savings passively in the stock market (<span class="text-zinc-200 font-semibold">Buy &amp; Hold</span>) vs. using an automatic storm-protection shield — explained with zero jargon.</p>
+          </div>
+
+          <!-- Strategy Explainer Banner + Plain-English Dictionary -->
           <div class="snow-card p-6 border-white/10 space-y-4">
-            <div class="flex items-center gap-2">
-              <span class="rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider">Strategy Playbook</span>
-              <span class="text-xs text-zinc-400 font-medium">Deterministic Regime Allocation &amp; Downside Alpha</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider">How It Works</span>
+                <span class="text-xs text-zinc-300 font-medium">Simple Two-Rule Autopilot &amp; Crash Protection</span>
+              </div>
+              <span class="text-[11px] text-zinc-400">Everything below is written in plain English</span>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="space-y-2 bg-white/5 rounded-xl p-4 border border-white/5">
                 <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <span>⚙️ Dual-Stance Autopilot</span>
+                  <span>⚙️ Two Simple Switching Rules</span>
                 </h3>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Peace Regime (\(H \ge 0.50\)):</b> When markets exhibit smooth momentum, allocates <b>100% into Equities (\(\text{SPY}\))</b> for compounding.
+                  <b>Calm Weather:</b> When market movement is smooth, the autopilot keeps <b>100% of money invested in broad US stocks (SPY)</b> to grow steadily.
                 </p>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Shock Regime (\(H < 0.50\) or Vol Spike):</b> Rotates immediately to <b>50% Energy Commodities (\(\text{XLE}\)) + 50% T-Bills Cash (\(\text{BIL}\))</b>.
+                  <b>Storm Warning:</b> When market stress or oil spikes hit, it automatically shifts money into <b>energy companies (XLE) + super-safe government cash (BIL)</b>.
                 </p>
               </div>
               <div class="space-y-2 bg-white/5 rounded-xl p-4 border border-white/5">
                 <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
-                  <span>🎯 Capital Preservation Alpha</span>
+                  <span>🎯 Why Protecting Downside Matters</span>
                 </h3>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Drawdown Elimination:</b> Dodging deep -50% market crashes prevents compounded wealth destruction.
+                  <b>Avoid Big Crashes:</b> If your savings drop 50%, you need a 100% gain just to get back to even. Dodging half a crash puts you years ahead.
                 </p>
                 <p class="text-xs text-zinc-300 leading-relaxed font-normal">
-                  <b>Zero Lag:</b> Hurst memory detects regime breakdown instantly—generating <b>+$179,881 (+179.88%) excess profit</b>.
+                  <b>Proven Across Decades &amp; Random Stocks:</b> Tested both on historical market crashes and on 10 randomly picked S&amp;P 500 companies below.
                 </p>
+              </div>
+            </div>
+
+            <!-- Plain-English Dictionary Box -->
+            <div id="strat-plain-dictionary" class="rounded-xl bg-black/25 border border-sky-500/20 p-4 space-y-2.5">
+              <div class="text-xs font-bold text-sky-400 uppercase tracking-wider">📖 Plain-English Dictionary</div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-white">SPY (S&amp;P 500 Stock Market Fund)</div>
+                  <p class="text-zinc-400">An index fund that lets you own a tiny slice of America's 500 largest companies (like Apple, Microsoft, and Exxon) at once — the standard scorecard for "the market."</p>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-white">Buy &amp; Hold</div>
+                  <p class="text-zinc-400">Buying stocks on day one and never touching them during crashes or booms — used as our baseline comparison to see if the autopilot is actually helpful.</p>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-white">Average Yearly Growth (CAGR)</div>
+                  <p class="text-zinc-400">Your smooth annual percent growth per year — like the fixed interest rate on a savings account if growth happened evenly every year.</p>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-white">Worst Temporary Drop (Max Drawdown)</div>
+                  <p class="text-zinc-400">The biggest painful dip from an all-time account high down to a bottom before recovering. Smaller drops mean better sleep at night.</p>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-white">Unseen Future Test (Walk-Forward)</div>
+                  <p class="text-zinc-400">Trains the rules only on the past (with zero peeking ahead!), then grades performance on brand-new future months one block at a time.</p>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="font-semibold text-white">10,000 What-If Futures (Monte Carlo)</div>
+                  <p class="text-zinc-400">Shuffles real market days into 10,000 alternate timelines to measure the odds of finishing ahead vs. Buy &amp; Hold even if luck turns bad.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1514,13 +1654,14 @@
             <!-- Card 1: Light Highlight Card -->
             <div class="snow-card-highlight p-5 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Strategy Cumulative Return</div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-slate-800 mb-1">Total Autopilot Gain</div>
                 <div class="flex items-baseline justify-between mt-2">
                   <span id="strat-kpi-return" class="text-3xl font-extrabold tracking-tight text-slate-950">+767.7%</span>
                 </div>
+                <p class="plain-help"><strong>What this means:</strong> Total percentage profit from following the autopilot vs. simply leaving money in <strong>Buy &amp; Hold</strong>.</p>
               </div>
               <div class="mt-4 flex items-center justify-between text-xs">
-                <span id="strat-kpi-alpha-badge" class="bg-slate-950 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">+115.0% ALPHA ↗</span>
+                <span id="strat-kpi-alpha-badge" class="bg-slate-950 text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">+115.0% EXTRA ↗</span>
                 <span id="strat-kpi-bench-return" class="text-zinc-600 text-[11px]">SPY: +652.8%</span>
               </div>
             </div>
@@ -1528,27 +1669,29 @@
             <!-- Card 2: Dark Elevated Card -->
             <div class="snow-card p-5 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Portfolio Capital Value</div>
+                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-300 mb-1">Ending Account Value</div>
                 <div class="flex items-baseline justify-between mt-2">
                   <span id="strat-kpi-ending-val" class="text-3xl font-extrabold tracking-tight text-white">$867,740</span>
                 </div>
+                <p class="plain-help"><strong>What this means:</strong> The final dollar balance your starting money turned into, plus the extra dollars earned above Buy &amp; Hold.</p>
               </div>
               <div class="mt-4 flex items-center justify-between text-xs">
-                <span id="strat-kpi-profit-delta" class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">+$114,990 Net Δ</span>
-                <span id="strat-kpi-multiple" class="text-zinc-500 text-[11px]">8.68x multiple</span>
+                <span id="strat-kpi-profit-delta" class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-sky-300">+$114,990 Extra</span>
+                <span id="strat-kpi-multiple" class="text-zinc-500 text-[11px]">8.68x growth</span>
               </div>
             </div>
 
             <!-- Card 3: Dark Elevated Card -->
             <div class="snow-card p-5 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-400 mb-1">Compound Growth &amp; Risk</div>
+                <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-300 mb-1">Average Yearly Growth (CAGR)</div>
                 <div class="flex items-baseline justify-between mt-2">
                   <span id="strat-kpi-cagr" class="text-3xl font-extrabold tracking-tight text-white">15.8%</span>
                 </div>
+                <p class="plain-help"><strong>What this means:</strong> Average growth rate per year, along with the <strong>Worst Temporary Drop</strong> avoided by our safety shield.</p>
               </div>
               <div class="mt-4 flex items-center justify-between text-xs">
-                <span id="strat-kpi-sharpe" class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">Sharpe: 0.78</span>
+                <span id="strat-kpi-sharpe" class="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-400">Smoothness: 0.78</span>
                 <span id="strat-kpi-risk-sub" class="text-zinc-500 text-[11px]">MDD: -37.2%</span>
               </div>
             </div>
@@ -1556,14 +1699,15 @@
             <!-- Card 4: Light Highlight Card -->
             <div class="snow-card-highlight p-5 flex flex-col justify-between">
               <div>
-                <div class="text-[11px] font-bold tracking-wider uppercase text-zinc-600 mb-1">Turnover &amp; Feasibility</div>
+                <div class="text-[11px] font-bold tracking-wider uppercase text-slate-800 mb-1">Safety Switches</div>
                 <div class="flex items-baseline justify-between mt-2">
                   <span id="strat-kpi-switches" class="text-3xl font-extrabold tracking-tight text-slate-950">84 Switches</span>
                 </div>
+                <p class="plain-help"><strong>What this means:</strong> How many times the autopilot moved money between stocks and safety shields over the whole period.</p>
               </div>
               <div class="mt-4 flex items-center justify-between text-xs">
                 <span id="strat-kpi-rate" class="bg-emerald-100 text-emerald-950 px-2.5 py-0.5 rounded-full text-[11px] font-bold">~5.7 / Year ↗</span>
-                <span id="strat-kpi-allocation-time" class="text-zinc-600 text-[11px]">88% Peace Stance</span>
+                <span id="strat-kpi-allocation-time" class="text-zinc-600 text-[11px]">88% Calm Mode</span>
               </div>
             </div>
           </div>
@@ -1572,38 +1716,38 @@
           <div class="snow-card p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-white/5">
               <div>
-                <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Backtest Epoch &amp; Parameter Studio</span>
-                <h2 class="text-sm font-bold text-white mt-0.5">Quantitative Regime-Switching Calibration</h2>
+                <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Pick What You Want to Test</span>
+                <h2 class="text-sm font-bold text-white mt-0.5">Choose a Time Period, Stock Group &amp; Starting Savings</h2>
               </div>
               <div class="flex items-center gap-2">
-                <span class="rounded bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300">No Lookahead Bias (\(t-1\) Signal)</span>
-                <span class="rounded bg-emerald-500/10 text-emerald-400 px-2.5 py-1 text-xs font-medium border border-emerald-500/20">Historical Empirical Data</span>
+                <span class="rounded bg-white/5 px-2.5 py-1 text-xs font-medium text-zinc-300">No Hindsight Cheating (Next-Day Signal)</span>
+                <span class="rounded bg-emerald-500/10 text-emerald-400 px-2.5 py-1 text-xs font-medium border border-emerald-500/20">Real Market History</span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
               <div>
-                <label for="strat-dataset-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide mb-1.5">Historical Dataset</label>
+                <label for="strat-dataset-select" class="block text-xs font-semibold text-zinc-300 tracking-wide mb-1.5">1. Pick a Market Test</label>
                 <select id="strat-dataset-select" onchange="window.loadStrategyPerformance()" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
-                  <option value="primary_15y" selected>Primary 15Y Benchmark (SPY &amp; Natural Gas · 2011–2026)</option>
-                  <option value="epoch_2000_2011">Out-of-Sample: 2000–2011 (Dot-Com Crash &amp; 2008 GFC)</option>
-                  <option value="tech_crude">Cross-Asset Space (QQQ &amp; Brent Crude Oil · 2011–2026)</option>
-                  <option value="nvidia_scandal">Idiosyncratic AI / Tech Shock (NVDA · 2024–2026)</option>
-                  <option value="sp500_leaders">S&amp;P 500 &amp; Leading Stocks Basket (SPY + Top-8 Leaders · 2024–2026)</option>
-                  <option value="sp500_wfo_mc">S&amp;P 500 Random-10 Walk-Forward &amp; Monte Carlo (2021–2026 · 10 OOS Folds + 10k MC)</option>
+                  <option value="primary_15y" selected>US Stock Market · Past 15 Years (SPY + Gas · 2011–2026)</option>
+                  <option value="epoch_2000_2011">Past Mega-Crashes: 2000 Tech &amp; 2008 Bank Crash</option>
+                  <option value="tech_crude">Tech Stocks (QQQ) vs. Global Oil Spikes (2011–2026)</option>
+                  <option value="nvidia_scandal">Single High-Risk Stock: NVIDIA (NVDA · 2024–2026)</option>
+                  <option value="sp500_leaders">Top-8 Famous US Companies vs. Buy &amp; Hold (2024–2026)</option>
+                  <option value="sp500_wfo_mc">10 Random S&amp;P 500 Stocks · Unseen Future &amp; 10k What-Ifs (2021–2026)</option>
                 </select>
               </div>
 
               <div>
-                <label for="strat-trigger-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide mb-1.5">Trigger Vector</label>
+                <label for="strat-trigger-select" class="block text-xs font-semibold text-zinc-300 tracking-wide mb-1.5">2. Early Warning Radar</label>
                 <select id="strat-trigger-select" onchange="window.loadStrategyPerformance()" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
-                  <option value="commodity" selected>Commodity Vector (Energy Shocks · NG=F / BZ=F)</option>
-                  <option value="equity">Equity Volatility Vector (S&amp;P 500 / Nasdaq-100)</option>
+                  <option value="commodity" selected>Oil &amp; Fuel Spike Warning (Energy Shocks)</option>
+                  <option value="equity">Stock Market Panic Warning (Wild Swings)</option>
                 </select>
               </div>
 
               <div>
-                <label for="strat-capital-select" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wide mb-1.5">Starting Capital</label>
+                <label for="strat-capital-select" class="block text-xs font-semibold text-zinc-300 tracking-wide mb-1.5">3. Starting Savings</label>
                 <select id="strat-capital-select" onchange="window.loadStrategyPerformance()" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
                   <option value="50000">$50,000</option>
                   <option value="100000" selected>$100,000</option>
@@ -1613,7 +1757,7 @@
                 </select>
               </div>
 
-              <div class="space-y-1">
+              <div class="space-y-1 advanced-only">
                 <div class="flex items-baseline justify-between text-xs">
                   <label for="strat-hedge-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Crisis Defense Stance</label>
                   <span id="strat-hedge-label" class="font-mono text-emerald-400 font-semibold">50% Com / 50% Cash</span>
@@ -1621,7 +1765,7 @@
                 <input id="strat-hedge-slider" type="range" min="-1.0" max="1.0" step="0.05" value="0.50" oninput="window.onStratParamInput()" />
               </div>
 
-              <div class="space-y-1">
+              <div class="space-y-1 advanced-only">
                 <div class="flex items-baseline justify-between text-xs">
                   <label for="strat-cash-slider" class="font-medium text-zinc-300 uppercase tracking-wide">Crisis T-Bill Yield</label>
                   <span id="strat-cash-label" class="font-mono text-sky-400 font-semibold">5.0% p.a.</span>
@@ -1632,10 +1776,10 @@
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
               <p id="strat-epoch-desc" class="text-xs text-zinc-400 font-medium flex-1 min-w-[280px]">
-                15-year modern cycle covering post-GFC expansion, 2014-2016 oil crash, 2020 COVID shock, and 2022 global energy crisis.
+                15-year real market test covering the 2014 oil crash, 2020 COVID panic, and 2022 global energy surge.
               </p>
               <div class="flex items-center gap-2.5">
-                <button id="btn-strat-export-csv" onclick="window.exportStrategyCSV()" class="rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 font-semibold text-xs px-4 py-2.5 transition flex items-center gap-1.5 cursor-pointer" title="Export daily equity curves and drawdowns as CSV">
+                <button id="btn-strat-export-csv" onclick="window.exportStrategyCSV()" class="rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 hover:text-white border border-white/10 font-semibold text-xs px-4 py-2.5 transition flex items-center gap-1.5 cursor-pointer advanced-only" title="Export daily equity curves and drawdowns as CSV">
                   <svg class="h-3.5 w-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                   <span>Export CSV</span>
                 </button>
@@ -1643,7 +1787,7 @@
                   <svg class="h-3.5 w-3.5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
-                  <span>Recalculate Strategy Backtest</span>
+                  <span>Run Autopilot Comparison</span>
                 </button>
               </div>
             </div>
@@ -1654,25 +1798,27 @@
             <div class="lg:col-span-8 snow-card p-6 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 class="text-sm font-bold text-white">Portfolio Wealth Growth: I-Engine Strategy vs. Benchmark</h2>
-                  <p id="strat-equity-sub" class="text-xs text-zinc-400 font-medium">Growth of $100,000 capital over time with regime reallocation.</p>
+                  <h2 class="text-sm font-bold text-white">How Your Savings Grew Over Time vs. Buy &amp; Hold</h2>
+                  <p id="strat-equity-sub" class="text-xs text-zinc-400 font-medium">Growth of $100,000 starting savings with automatic crash protection.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-zinc-400">
-                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>I-Engine Portfolio</span>
+                  <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A8C5DA]"></span>Autopilot Shield</span>
                   <span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-white"></span>Buy &amp; Hold</span>
-                  <span id="strat-legend-spy" class="hidden flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A1E3CB]"></span>SPY (S&amp;P 500 ETF)</span>
+                  <span id="strat-legend-spy" class="hidden flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#A1E3CB]"></span>SPY (S&amp;P 500 Market)</span>
                 </div>
               </div>
+              <p class="plain-help"><strong>What this means:</strong> Higher means more money in your pocket. When stocks plunge, the Ice-Blue autopilot line flattens out into cash/energy instead of sinking with the market.</p>
               <div id="chart-strat-equity" class="h-[400px] w-full"></div>
             </div>
 
             <div class="lg:col-span-4 snow-card p-6 space-y-3">
               <div class="flex items-center justify-between">
                 <div>
-                  <h2 class="text-sm font-bold text-white">Underwater Drawdown (%)</h2>
-                  <p class="text-xs text-zinc-400 font-medium">Peak-to-trough preservation</p>
+                  <h2 class="text-sm font-bold text-white">Worst Temporary Drops (%)</h2>
+                  <p class="text-xs text-zinc-400 font-medium">How deep your balance dipped from its peak (closer to 0% = safer)</p>
                 </div>
               </div>
+              <p class="plain-help"><strong>What this means:</strong> Shows how painful a crash felt. Cutting big drops in half helps ordinary investors stay calm and avoid panic selling.</p>
               <div id="chart-strat-drawdown" class="h-[400px] w-full"></div>
             </div>
           </div>
@@ -1725,36 +1871,36 @@
             <div class="snow-card p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/5">
                 <div>
-                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Causal Walk-Forward Performance &amp; Dollar Income Audit</span>
-                  <h2 class="text-sm font-bold text-white mt-0.5">10 Random S&amp;P 500 Stocks vs. Buy &amp; Hold &amp; SPY (SPDR S&amp;P 500 ETF Benchmark)</h2>
+                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Real-World Honest Test (Zero Peeking Ahead)</span>
+                  <h2 class="text-sm font-bold text-white mt-0.5">Unseen Future Test (Walk-Forward): 10 Random S&amp;P 500 Stocks vs. Buy &amp; Hold &amp; SPY</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <button id="btn-wfo-hz-full" onclick="window.setWfoHorizon('full')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-950 transition">Full Horizon (2021–2026)</button>
-                  <button id="btn-wfo-hz-oos" onclick="window.setWfoHorizon('oos')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">Pure OOS (2022–2026 · 10 Folds)</button>
-                  <button id="btn-wfo-reset-mode" onclick="window.selectWfoConstituent('WFO_SLEEVES')" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition">↺ Reset to 10-Stock Sleeves</button>
+                  <button id="btn-wfo-hz-full" onclick="window.setWfoHorizon('full')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-950 transition">Full 5 Years (2021–2026)</button>
+                  <button id="btn-wfo-hz-oos" onclick="window.setWfoHorizon('oos')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">Unseen Future Only (2022–2026 · 10 Periods)</button>
+                  <button id="btn-wfo-reset-mode" onclick="window.selectWfoConstituent('WFO_SLEEVES')" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 hover:bg-sky-500/30 transition">↺ Reset to All 10 Stocks</button>
                 </div>
               </div>
 
               <div class="rounded-xl bg-white/5 border border-white/5 p-3 text-xs text-zinc-300 flex flex-wrap items-center justify-between gap-2">
                 <span>
-                  <b class="text-emerald-400">What is SPY?</b> <span class="text-zinc-300"><b>SPY</b> (SPDR S&amp;P 500 ETF Trust) tracks the full 500-stock cap-weighted S&amp;P 500 Index. Even though this random 10-stock sample lagged <b>SPY</b> by <b>-30.29 pp</b> passively in OOS (+40.15% vs. +70.44%), WFO lifted OOS net income by <b>+79.7%</b> over 10-stock Buy &amp; Hold to surpass <b>SPY</b>.</span>
+                  <b class="text-emerald-400">What is SPY (S&amp;P 500 Market Index)?</b> <span class="text-zinc-300"><b>SPY</b> lets you own America's 500 biggest companies at once. Even though these 10 randomly picked stocks trailed SPY by <b>-30.29 percentage points</b> under passive Buy &amp; Hold (+40.15% vs. +70.44% in unseen years), our Autopilot boosted net income by <b>+79.7%</b> to beat even SPY.</span>
                 </span>
-                <span id="wfo-audit-badge" class="text-[10px] font-mono text-zinc-400 whitespace-nowrap">1,472 trading days · 0 nulls · Strict t-1</span>
+                <span id="wfo-audit-badge" class="text-[10px] font-mono text-zinc-400 whitespace-nowrap">1,472 market days · clean data</span>
               </div>
 
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr class="border-b border-white/10 text-zinc-400 uppercase text-[10px] tracking-wider">
-                      <th class="py-2.5 px-3">Strategy / Benchmark</th>
-                      <th class="py-2.5 px-3 text-right">Ending Capital</th>
-                      <th class="py-2.5 px-3 text-right">Total Net Income</th>
-                      <th class="py-2.5 px-3 text-right">Return</th>
-                      <th class="py-2.5 px-3 text-right">CAGR</th>
-                      <th class="py-2.5 px-3 text-right">Max DD</th>
-                      <th class="py-2.5 px-3 text-right">Sharpe (2% Rf)</th>
-                      <th class="py-2.5 px-3 text-right">Sortino</th>
-                      <th class="py-2.5 px-3 text-right">Alpha vs. 10-Stock BH</th>
+                      <th class="py-2.5 px-3">Plan / Comparison</th>
+                      <th class="py-2.5 px-3 text-right">Ending Balance</th>
+                      <th class="py-2.5 px-3 text-right">Total Net Profit</th>
+                      <th class="py-2.5 px-3 text-right">Total Gain</th>
+                      <th class="py-2.5 px-3 text-right">Yearly Growth</th>
+                      <th class="py-2.5 px-3 text-right">Worst Drop</th>
+                      <th class="py-2.5 px-3 text-right">Safety Score</th>
+                      <th class="py-2.5 px-3 text-right">Crash Score</th>
+                      <th class="py-2.5 px-3 text-right">Extra vs. 10-Stock BH</th>
                     </tr>
                   </thead>
                   <tbody id="wfo-comparison-tbody" class="divide-y divide-white/5 font-mono text-[11px]"></tbody>
@@ -1766,16 +1912,17 @@
             <div class="snow-card p-6 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/5">
                 <div>
-                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Non-Parametric Sequence &amp; Execution Fragility Audit</span>
-                  <h2 class="text-sm font-bold text-white mt-0.5">Monte Carlo Simulation Studio (10,000 Bootstrap · 10,000 Permutation · 2,500 Friction Stress)</h2>
+                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Luck Check &amp; Stress Simulation</span>
+                  <h2 class="text-sm font-bold text-white mt-0.5">10,000 What-If Futures (Monte Carlo): Would It Still Work If Market Timing Were Different?</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <button id="btn-mc-mode-block" onclick="window.setWfoMcMode('block')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-950 transition">Block-Bootstrap (10k · L=21d)</button>
-                  <button id="btn-mc-mode-perm" onclick="window.setWfoMcMode('perm')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">i.i.d. Permutation (10k)</button>
-                  <button id="btn-mc-mode-friction" onclick="window.setWfoMcMode('friction')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">Friction &amp; Jitter Stress (2.5k · 5–25 bps)</button>
-                  <button id="btn-mc-live-run" onclick="window.runLiveBrowserMc()" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition cursor-pointer">⚡ Run 1,000 Live Browser Paths</button>
+                  <button id="btn-mc-mode-block" onclick="window.setWfoMcMode('block')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-950 transition">3-Week Shuffled Blocks (10k)</button>
+                  <button id="btn-mc-mode-perm" onclick="window.setWfoMcMode('perm')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">Daily Random Shuffle (10k)</button>
+                  <button id="btn-mc-mode-friction" onclick="window.setWfoMcMode('friction')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">Fees &amp; Delay Stress (2.5k)</button>
+                  <button id="btn-mc-live-run" onclick="window.runLiveBrowserMc()" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition cursor-pointer">⚡ Run 1,000 Live Paths Now</button>
                 </div>
               </div>
+              <p class="plain-help"><strong>What this means:</strong> Instead of testing only the exact order markets happened once, this re-mixes real trading days into 10,000 possible alternate futures to check the odds our safety shield still beats Buy &amp; Hold.</p>
 
               <!-- MC KPI Strip -->
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="wfo-mc-kpis"></div>
@@ -1787,15 +1934,15 @@
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-6 space-y-2">
                   <div class="flex items-center justify-between">
-                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Monte Carlo Wealth Fan Cone (5th–95th Pct)</h3>
-                    <span class="text-[11px] font-mono text-zinc-400">WFO Confidence vs. BH Median</span>
+                    <h3 class="text-xs font-bold text-white uppercase tracking-wider">Possible Account Paths (90% Range)</h3>
+                    <span class="text-[11px] font-mono text-zinc-400">Autopilot Fan vs. Buy &amp; Hold Median</span>
                   </div>
                   <div id="chart-wfo-mc-fan" class="h-[340px] w-full"></div>
                 </div>
                 <div class="lg:col-span-6 space-y-2">
                   <div class="flex items-center justify-between">
-                    <h3 id="wfo-mc-dist-title" class="text-xs font-bold text-white uppercase tracking-wider">Terminal Net Dollar Income Distribution (10,000 Paths)</h3>
-                    <span id="wfo-mc-dist-sub" class="text-[11px] font-mono text-zinc-400">WFO Strategy vs. Buy &amp; Hold</span>
+                    <h3 id="wfo-mc-dist-title" class="text-xs font-bold text-white uppercase tracking-wider">Final Profit Spread Across 10,000 Futures</h3>
+                    <span id="wfo-mc-dist-sub" class="text-[11px] font-mono text-zinc-400">Autopilot vs. Buy &amp; Hold</span>
                   </div>
                   <div id="chart-wfo-mc-dist" class="h-[340px] w-full"></div>
                 </div>
@@ -1806,13 +1953,13 @@
             <div class="snow-card p-6 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/5">
                 <div>
-                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Granular Attribution &amp; Slice Error Analysis</span>
-                  <h2 class="text-sm font-bold text-white mt-0.5">Constituent Sleeves, Chronological OOS Folds &amp; GICS Sector Slices</h2>
+                  <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Stock-by-Stock &amp; Period Breakdown</span>
+                  <h2 class="text-sm font-bold text-white mt-0.5">Individual Companies, Future Test Periods &amp; Industry Breakdown</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <button id="btn-wfo-drill-constituents" onclick="window.setWfoDrillTab('constituents')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-slate-950 transition">10 Random Stocks</button>
-                  <button id="btn-wfo-drill-folds" onclick="window.setWfoDrillTab('folds')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">10 OOS Folds (2022–2026)</button>
-                  <button id="btn-wfo-drill-sectors" onclick="window.setWfoDrillTab('sectors')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">5 GICS Sectors &amp; Diagnostics</button>
+                  <button id="btn-wfo-drill-folds" onclick="window.setWfoDrillTab('folds')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">10 Future Periods (2022–2026)</button>
+                  <button id="btn-wfo-drill-sectors" onclick="window.setWfoDrillTab('sectors')" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 text-zinc-300 hover:bg-white/10 transition">By Industry &amp; Notes</button>
                 </div>
               </div>
 
@@ -1821,16 +1968,16 @@
                 <table class="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr class="border-b border-white/10 text-zinc-400 uppercase text-[10px] tracking-wider">
-                      <th class="py-2.5 px-3">Stock (Click to Inspect)</th>
-                      <th class="py-2.5 px-3">Sector</th>
-                      <th class="py-2.5 px-3 text-right">BH Net Income</th>
-                      <th class="py-2.5 px-3 text-right">Fixed-Prior</th>
-                      <th class="py-2.5 px-3 text-right">WFO Net Income</th>
-                      <th class="py-2.5 px-3 text-right">WFO OOS Income</th>
-                      <th class="py-2.5 px-3 text-right">WFO Alpha ($)</th>
-                      <th class="py-2.5 px-3 text-right">MDD (WFO / BH)</th>
-                      <th class="py-2.5 px-3 text-right">Sharpe (WFO / BH)</th>
-                      <th class="py-2.5 px-3 text-right">Def Days / Sw</th>
+                      <th class="py-2.5 px-3">Company (Click to Inspect)</th>
+                      <th class="py-2.5 px-3">Industry</th>
+                      <th class="py-2.5 px-3 text-right">Buy &amp; Hold Profit</th>
+                      <th class="py-2.5 px-3 text-right">Fixed Rule Profit</th>
+                      <th class="py-2.5 px-3 text-right">Autopilot Full Profit</th>
+                      <th class="py-2.5 px-3 text-right">Unseen Future Profit</th>
+                      <th class="py-2.5 px-3 text-right">Extra Profit ($)</th>
+                      <th class="py-2.5 px-3 text-right">Worst Drop (Shield / BH)</th>
+                      <th class="py-2.5 px-3 text-right">Safety (Shield / BH)</th>
+                      <th class="py-2.5 px-3 text-right">Safe Days / Switches</th>
                     </tr>
                   </thead>
                   <tbody id="wfo-constituents-tbody" class="divide-y divide-white/5 font-mono text-[11px]"></tbody>
@@ -3168,13 +3315,13 @@
     $("view-geogebra").classList.toggle("hidden", tab !== "geogebra");
 
     const tabNames = {
-      forecast: "Macro Forecast",
-      validation: "Regime Validation",
-      simulation: "Wavelet Simulator",
-      strategy: "Quant Strategy & Alpha",
-      geogebra: "GeoGebra 3D & CAS Studio"
+      forecast: "1. Economy & Energy Radar",
+      validation: "2. Past Crisis Proof",
+      simulation: "Wavelet Simulator (Expert)",
+      strategy: "3. Investment Autopilot",
+      geogebra: "GeoGebra 3D & CAS Studio (Expert)"
     };
-    if ($("breadcrumb-current-tab")) $("breadcrumb-current-tab").textContent = tabNames[tab] || "Macro Forecast";
+    if ($("breadcrumb-current-tab")) $("breadcrumb-current-tab").textContent = tabNames[tab] || "1. Economy & Energy Radar";
 
     const navBtns = ["forecast", "validation", "simulation", "strategy", "geogebra"];
     navBtns.forEach(t => {
@@ -3204,6 +3351,53 @@
     }, 60);
   }
   window.setTab = setTab;
+
+  // Toggle between Simple Plain-English View (default) and Expert Technical View
+  window.toggleSimpleMode = function(forceSimple) {
+    const body = document.body;
+    const nextSimple = typeof forceSimple === "boolean" ? forceSimple : !body.classList.contains("simple-mode");
+    body.classList.toggle("simple-mode", nextSimple);
+
+    const lbl = $("mode-harness-label");
+    if (lbl) {
+      lbl.textContent = nextSimple ? "Simple Mode · Switch to Expert" : "Expert Mode · Back to Simple";
+    }
+    const sideAct = $("sidebar-mode-action");
+    if (sideAct) {
+      sideAct.textContent = nextSimple ? "Switch to Expert View" : "Back to Simple View";
+    }
+
+    if (nextSimple && (state.activeTab === "simulation" || state.activeTab === "geogebra")) {
+      setTab("forecast");
+    }
+
+    setTimeout(() => {
+      window.dispatchEvent(new Event("resize"));
+      ["chart-fc-trajectory-wave", "chart-fc-hurst-price", "chart-fc-projections-bar", "chart-fc-variety-3d", "chart-val-ts", "chart-strat-equity", "chart-strat-drawdown", "chart-wfo-mc-fan", "chart-wfo-mc-dist"].forEach(id => {
+        const el = $(id);
+        if (el && window.Plotly && el.data) {
+          try { window.Plotly.Plots.resize(el); } catch (e) {}
+        }
+      });
+    }, 60);
+  };
+
+  // Simple-Mode Harness & Plain-English Explanation Toggle
+  window.toggleHarnessExplainer = function(forceOpen) {
+    const sec = $("sec-harness-explainer");
+    const body = $("body-harness-explainer");
+    const btn = $("btn-collapse-harness-explainer");
+    if (!sec || !body) return;
+    const isHidden = body.classList.contains("hidden");
+    const nextOpen = typeof forceOpen === "boolean" ? forceOpen : isHidden;
+    body.classList.toggle("hidden", !nextOpen);
+    if (btn) {
+      btn.textContent = nextOpen ? "Hide Explanation ▴" : "Show Explanation ▾";
+    }
+    if (nextOpen) {
+      sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  };
 
   // Sidebar mobile toggle
   window.toggleSidebar = function() {
@@ -3383,22 +3577,22 @@
       if ($("hdr-hurst-val")) $("hdr-hurst-val").textContent = fmt(reg.hurst_exponent, 2);
       if ($("hdr-vji-val")) $("hdr-vji-val").textContent = `${fmt(reg.volatility_jump_index, 2)}x`;
 
-      // Top 2x2 Bento Cards with authentic Macroeconomic values
+      // Top 2x2 Bento Cards with plain-English & technical clarity
       if ($("fc-card-val-1")) $("fc-card-val-1").textContent = `${fmt(data.forward_metrics.projected_gdp_trough, 1)} pts`;
-      if ($("fc-card-sub-1")) $("fc-card-sub-1").innerHTML = `+${fmt(data.forward_metrics.resilience_points_saved, 1)} pts vs Rigid <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
-      if ($("fc-card-gdp")) $("fc-card-gdp").textContent = "Pre-shock = 100";
+      if ($("fc-card-sub-1")) $("fc-card-sub-1").innerHTML = `+${fmt(data.forward_metrics.resilience_points_saved, 1)} pts saved vs rigid <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-gdp")) $("fc-card-gdp").textContent = "Normal = 100";
 
       if ($("fc-card-val-2")) $("fc-card-val-2").textContent = fmt(reg.hurst_exponent, 2);
-      if ($("fc-card-sub-2")) $("fc-card-sub-2").innerHTML = `${reg.is_persistent ? "Persistent Memory" : "Turbulent Memory"} <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-sub-2")) $("fc-card-sub-2").innerHTML = `${reg.is_persistent ? "Smooth & Calm" : "Storm Warning"} <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
       if ($("fc-card-hurst")) { $("fc-card-hurst").innerHTML = reg.is_persistent ? "\\(H \\ge 0.50\\)" : "\\(H < 0.50\\)"; if (window.renderMathSafely) window.renderMathSafely($("fc-card-hurst")); }
 
       if ($("fc-card-val-3")) $("fc-card-val-3").textContent = `$${G.toFixed(1)}B`;
-      if ($("fc-card-sub-3")) $("fc-card-sub-3").innerHTML = `Multiplier +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-sub-3")) $("fc-card-sub-3").innerHTML = `Boost +1.54x <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
       if ($("fc-card-vji")) $("fc-card-vji").textContent = "∂Y/∂G";
 
       if ($("fc-card-val-4")) $("fc-card-val-4").textContent = `${lambda.toFixed(2)} λ`;
-      if ($("fc-card-sub-4")) $("fc-card-sub-4").innerHTML = `Adaptive Buffer <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
-      if ($("fc-card-regime")) $("fc-card-regime").textContent = isTrend ? "TREND" : "SHOCK";
+      if ($("fc-card-sub-4")) $("fc-card-sub-4").innerHTML = `Adaptive Cushion <svg class="h-3 w-3 inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+      if ($("fc-card-regime")) $("fc-card-regime").textContent = isTrend ? "CALM MODE" : "STORM ALERT";
 
       // Location Progress Bars dynamically scaled
       const gdpScale = data.forward_metrics.projected_gdp_trough / 100.0;
@@ -4134,31 +4328,31 @@
       const a = m.alpha;
       const reg = m.regime_stats;
 
-      // Update Top KPI Cards
+      // Update Top KPI Cards (Plain-English clarity)
       if ($("strat-kpi-return")) $("strat-kpi-return").textContent = `${s.cum_return_pct >= 0 ? "+" : ""}${fmt(s.cum_return_pct, 1)}%`;
-      if ($("strat-kpi-alpha-badge")) $("strat-kpi-alpha-badge").textContent = `${a.delta_cum_return_pct >= 0 ? "+" : ""}${fmt(a.delta_cum_return_pct, 1)}% ALPHA ↗`;
-      if ($("strat-kpi-bench-return")) $("strat-kpi-bench-return").textContent = `${data.dataset.equity_ticker}: ${b.cum_return_pct >= 0 ? "+" : ""}${fmt(b.cum_return_pct, 1)}%`;
+      if ($("strat-kpi-alpha-badge")) $("strat-kpi-alpha-badge").textContent = `${a.delta_cum_return_pct >= 0 ? "+" : ""}${fmt(a.delta_cum_return_pct, 1)}% EXTRA ↗`;
+      if ($("strat-kpi-bench-return")) $("strat-kpi-bench-return").textContent = `${data.dataset.equity_ticker} Buy & Hold: ${b.cum_return_pct >= 0 ? "+" : ""}${fmt(b.cum_return_pct, 1)}%`;
 
       if ($("strat-kpi-ending-val")) $("strat-kpi-ending-val").textContent = `$${s.ending_capital.toLocaleString(undefined, {maximumFractionDigits: 0})}`;
-      const profitDelta = a.capital_multiple >= 1 ? `+$${(s.net_profit - b.net_profit).toLocaleString(undefined, {maximumFractionDigits: 0})} Net Δ` : `-$${Math.abs(s.net_profit - b.net_profit).toLocaleString(undefined, {maximumFractionDigits: 0})} Net Δ`;
+      const profitDelta = a.capital_multiple >= 1 ? `+$${(s.net_profit - b.net_profit).toLocaleString(undefined, {maximumFractionDigits: 0})} Extra` : `-$${Math.abs(s.net_profit - b.net_profit).toLocaleString(undefined, {maximumFractionDigits: 0})} Behind`;
       if ($("strat-kpi-profit-delta")) {
         $("strat-kpi-profit-delta").textContent = profitDelta;
         $("strat-kpi-profit-delta").className = `rounded-full px-2 py-0.5 text-[11px] font-semibold ${a.outperformed ? "bg-white/10 text-sky-300" : "bg-rose-500/20 text-rose-300"}`;
       }
       const seedLabel = initialCapital >= 1000000 ? `$${(initialCapital / 1000000).toFixed(1)}M` : `$${Math.round(initialCapital / 1000)}k`;
-      if ($("strat-kpi-multiple")) $("strat-kpi-multiple").textContent = `Seed ${seedLabel} (${fmt(s.ending_capital / initialCapital, 2)}x)`;
+      if ($("strat-kpi-multiple")) $("strat-kpi-multiple").textContent = `Start ${seedLabel} (${fmt(s.ending_capital / initialCapital, 2)}x)`;
 
       if ($("strat-kpi-cagr")) $("strat-kpi-cagr").textContent = `${fmt(s.cagr_pct, 1)}%`;
-      if ($("strat-kpi-sharpe")) $("strat-kpi-sharpe").textContent = `Sharpe: ${fmt(s.sharpe_ratio, 2)}`;
-      if ($("strat-kpi-risk-sub")) $("strat-kpi-risk-sub").textContent = `MDD: ${fmt(s.max_drawdown_pct, 1)}% | Calmar: ${fmt(s.calmar_ratio, 2)}`;
+      if ($("strat-kpi-sharpe")) $("strat-kpi-sharpe").textContent = `Safety Score: ${fmt(s.sharpe_ratio, 2)}`;
+      if ($("strat-kpi-risk-sub")) $("strat-kpi-risk-sub").textContent = `Worst Drop: ${fmt(s.max_drawdown_pct, 1)}%`;
 
       if ($("strat-kpi-switches")) $("strat-kpi-switches").textContent = `${reg.total_switches} Switches`;
       if ($("strat-kpi-rate")) $("strat-kpi-rate").textContent = `~${fmt(reg.annual_switches, 1)} / Year ↗`;
-      if ($("strat-kpi-allocation-time")) $("strat-kpi-allocation-time").textContent = `${fmt(reg.peace_pct, 1)}% Peace Stance`;
+      if ($("strat-kpi-allocation-time")) $("strat-kpi-allocation-time").textContent = `${fmt(reg.peace_pct, 1)}% Calm Mode`;
 
       if ($("strat-epoch-desc")) $("strat-epoch-desc").textContent = data.dataset.epoch_description;
       if ($("strat-equity-sub")) {
-        $("strat-equity-sub").textContent = `Compound Capital Trajectory ($${Math.round(initialCapital).toLocaleString()} Seed · Dynamic Rebalancing)`;
+        $("strat-equity-sub").textContent = `How $${Math.round(initialCapital).toLocaleString()} starting savings grew with automatic crash protection`;
       }
       if ($("strat-legend-spy")) {
         if (data.chart_series && data.chart_series.spy_val && data.chart_series.spy_val.length > 0) {
