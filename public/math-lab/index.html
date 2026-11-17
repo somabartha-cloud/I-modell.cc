@@ -734,10 +734,6 @@
           <span>Simple Mode · On</span>
         </button>
 
-        <button id="ml-btn-harness-explainer" onclick="window.toggleMlHarnessExplainer()" class="h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap" title="Toggle the Plain-English Everyday Guide & Dictionary">
-          <span>Hide Plain-English Guide</span>
-        </button>
-
         <!-- Preset Selector Dropdown -->
         <div class="flex items-center gap-1.5 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2 py-1.5 text-xs">
           <span class="hidden 2xl:inline text-snow-textMuted font-medium">Example:</span>
@@ -777,128 +773,6 @@
     <!-- Scrollable Main Content -->
     <main class="flex-1 overflow-y-auto p-6 space-y-6">
 
-      <!-- Plain-English Onboarding Banner for Non-Specialists -->
-      <section id="math-lab-plain-english-banner" class="snow-card p-5 border border-sky-500/25 bg-gradient-to-r from-sky-500/10 via-indigo-500/5 to-transparent flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div class="space-y-1 max-w-3xl">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Harness-Engineered Math Lab · Zero Jargon Needed</div>
-          <h1 class="text-base font-bold text-white">How This Visual Calculator Works (Plain English)</h1>
-          <p class="text-xs text-snow-textMuted leading-relaxed">
-            You do not need a university math or economics background to explore this page: every equation simply stands for a <b>real-world rule</b> (like household budgets or energy supplies), and the visual solver pinpoints <b>every combination where all rules balance at once</b> without crashing.
-          </p>
-        </div>
-        <div class="shrink-0 flex flex-wrap items-center gap-2">
-          <button onclick="switchWorkstation('academy')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition cursor-pointer">
-            <span>2. Open Plain-English Academy →</span>
-          </button>
-          <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-sky-400/10 hover:bg-sky-400/20 text-sky-300 border border-sky-500/35 transition">
-            <span>← Back to Simple Dashboard</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Harness-Engineered Plain-English Explainer, Everyday Analogies, Dictionary & Verification Matrix -->
-      <section id="ml-sec-harness-explainer" class="snow-card p-6 border border-sky-500/30 bg-gradient-to-br from-sky-500/10 via-indigo-500/5 to-transparent space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Harness-Engineered Companion Guide</span>
-            <h2 class="text-base font-bold text-white mt-0.5">Plain-English Math Lab Guide: Analogies, Jargon Translator &amp; Safety Checks</h2>
-          </div>
-          <button id="ml-btn-toggle-explainer-card" onclick="window.toggleMlHarnessExplainer()" class="h-8 px-3 rounded-lg bg-[#202020] border border-[#2b2b2b] text-xs font-semibold text-snow-textMuted hover:text-white transition-colors cursor-pointer">
-            Hide Guide ▲
-          </button>
-        </div>
-
-        <div id="ml-body-harness-explainer" class="space-y-5">
-          <!-- Part 1: 4 Everyday Analogies -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">1. Balance Point Finder</div>
-              <p class="text-xs text-white font-semibold">Where every curve touches = every rule holds true.</p>
-              <p class="plain-help"><strong>Everyday analogy:</strong> Finding the exact ticket price and seat count where both the theater and audience agree. <strong>What this means:</strong> Each dot on the graph is a valid, balanced solution.</p>
-            </div>
-            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">2. Untangling Equations</div>
-              <p class="text-xs text-white font-semibold">Gröbner turns messy rules into a Sudoku chain.</p>
-              <p class="plain-help"><strong>Everyday analogy:</strong> Sorting tangled charger cords so each plug leads straight to one outlet. <strong>What this means:</strong> You can solve one variable at a time cleanly.</p>
-            </div>
-            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-400">3. Flexible vs. Brittle Rules</div>
-              <p class="text-xs text-white font-semibold">Smooth adaptation beats rigid textbook corners.</p>
-              <p class="plain-help"><strong>Everyday analogy:</strong> A bendable garden hose vs. a rigid glass pipe when water pressure spikes. <strong>What this means:</strong> Businesses adjusting inputs prevent sudden shortages.</p>
-            </div>
-            <div class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-1.5">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">4. Guided 3-Tab Layout</div>
-              <p class="text-xs text-white font-semibold">Only essential controls stay visible by default.</p>
-              <p class="plain-help"><strong>Everyday analogy:</strong> Automatic driving mode vs. full cockpit instruments. <strong>What this means:</strong> Expert tabs (Hilbert, Spectra, Bridge) wait safely one click away.</p>
-            </div>
-          </div>
-
-          <!-- Part 2: Plain-English Dictionary -->
-          <div id="ml-plain-dictionary" class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-white">Plain-English Math Dictionary (6 Terms Translated)</h3>
-              <span class="text-[11px] text-snow-textSubtle">No textbook symbols required to read the results</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
-                <div class="font-bold text-white">Polynomial Ideal \(I\) → <span class="text-sky-400">Active Rulebook</span></div>
-                <p class="plain-help"><strong>What this means:</strong> Simply the list of equations that all have to balance at the exact same time.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
-                <div class="font-bold text-white">Real Zero Locus \(V(I)\) → <span class="text-sky-400">Valid Answers</span></div>
-                <p class="plain-help"><strong>What this means:</strong> Every coordinate point on the chart where zero contradiction remains across your rules.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
-                <div class="font-bold text-white">Affine Dimension \(N\) → <span class="text-sky-400">Number of Sliders</span></div>
-                <p class="plain-help"><strong>What this means:</strong> How many unknown quantities are changing (<code class="font-mono">2</code> = flat map, <code class="font-mono">3</code> = 3D landscape, <code class="font-mono">4+</code> = sliced model).</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
-                <div class="font-bold text-white">Quotient Ring Dim → <span class="text-emerald-400">Total Crossing Spots</span></div>
-                <p class="plain-help"><strong>What this means:</strong> Tells you how many isolated exact solutions exist (e.g. <code class="font-mono">dim = 4</code> predicts <code class="font-mono">4</code> balancing points).</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
-                <div class="font-bold text-white">Gröbner Basis \(G\) → <span class="text-emerald-400">Sorted Rulebook</span></div>
-                <p class="plain-help"><strong>What this means:</strong> The same equations cleaned up so the last equation isolates just one variable cleanly.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-3 space-y-1">
-                <div class="font-bold text-white">Hilbert-Gröbner Bridge → <span class="text-amber-400">Double-Check Engine</span></div>
-                <p class="plain-help"><strong>What this means:</strong> A second matrix solver verifies the exact same answer points independently inside Expert Mode.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Part 3: Harness Engineering 5-Stage Verification Matrix -->
-          <div id="ml-harness-verification-matrix" class="rounded-xl bg-black/20 border border-[#2b2b2b] p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-white">Harness Engineering Verification Guardrails</h3>
-              <span class="text-[11px] font-mono text-emerald-400 font-bold">5 / 5 Stages Active</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-[11px]">
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
-                <div class="flex items-center justify-between"><span class="font-bold text-white">1. Safe Archive</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
-                <p class="text-snow-textMuted">Original 6-tab lab preserved at <a href="/math-lab/full-lab.html" class="underline text-sky-400">full-lab.html</a>.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
-                <div class="flex items-center justify-between"><span class="font-bold text-white">2. Minimal UI</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
-                <p class="text-snow-textMuted">Defaults to 3 guided tabs; Expert Mode is opt-in.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
-                <div class="flex items-center justify-between"><span class="font-bold text-white">3. Plain English</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
-                <p class="text-snow-textMuted">Every KPI &amp; graph shows "What this means:" callouts.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
-                <div class="flex items-center justify-between"><span class="font-bold text-white">4. Clean Scripts</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
-                <p class="text-snow-textMuted">Inline JS syntax &amp; Dark/Light readability guarded.</p>
-              </div>
-              <div class="rounded-lg bg-[#1a1a1a] border border-[#282828] p-2.5 space-y-1">
-                <div class="flex items-center justify-between"><span class="font-bold text-white">5. Math Parity</span><span class="text-emerald-400 font-bold">VERIFIED</span></div>
-                <p class="text-snow-textMuted">Live API + offline browser fallback produce consistent answers.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ============================================================ WORKSTATION: DEFAULT  -->
       <div id="pane-autograph" class="workstation-pane space-y-6">
         
@@ -911,22 +785,6 @@
           <div id="header-status-badge" class="flex items-center gap-2 rounded-lg bg-[#202020] border border-[#2b2b2b] px-3 py-1 text-xs font-mono font-semibold text-snow-blueAccent">
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
             <span id="header-badge-text">2D System</span>
-          </div>
-        </div>
-
-        <!-- Tab 1 Guided 3-Step Walkthrough -->
-        <div id="ml-walkthrough-autograph" class="ml-step-strip rounded-xl bg-black/20 border border-[#2b2b2b] p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="space-y-1">
-            <div class="font-bold text-sky-400">Step 1 · Pick an Example</div>
-            <p class="plain-help">Choose a preset in the header (or type simple rules below like <code class="font-mono">x^2 + y^2 = 4</code>).</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold text-emerald-400">Step 2 · Spot the Crossing Dots</div>
-            <p class="plain-help">Every point where all drawn curves touch satisfies every rule at the exact same moment.</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold text-amber-400">Step 3 · Read Plain Summary</div>
-            <p class="plain-help">Check the 4 cards and Variety Diagnostics below to confirm exact answer count without guesswork.</p>
           </div>
         </div>
 
@@ -1196,22 +1054,6 @@
 
             <!-- ============================================================ WORKSTATION 1: COMPREHENSIVE LEARNING ACADEMY -->
       <div id="pane-academy" class="workstation-pane hidden space-y-6">
-
-        <!-- Tab 2 Guided 3-Step Walkthrough -->
-        <div id="ml-walkthrough-academy" class="ml-step-strip rounded-xl bg-black/20 border border-[#2b2b2b] p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="space-y-1">
-            <div class="font-bold text-sky-400">Step 1 · Pick Your Level</div>
-            <p class="plain-help">Use the filter pills below to start with Track 0–1 (beginner-friendly) before jumping into Track 2–3.</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold text-emerald-400">Step 2 · Read Plain Meanings</div>
-            <p class="plain-help">Every module pairs clear formulas with real-world intuition — no advanced prerequisite course required.</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold text-amber-400">Step 3 · Click Any Live Demo</div>
-            <p class="plain-help">Buttons inside each card launch the interactive 2D/3D Balance Point Finder so you can experiment right away.</p>
-          </div>
-        </div>
         
         <!-- Academy Hero Bento Banner -->
         <div class="bento-card p-7 space-y-4">
@@ -2453,22 +2295,6 @@
 
       <!-- ============================================================ WORKSTATION 2: GRÖBNER & 3D VARIETIES -->
       <div id="pane-grobner" class="workstation-pane hidden space-y-6">
-
-        <!-- Tab 3 Guided 3-Step Walkthrough -->
-        <div id="ml-walkthrough-grobner" class="ml-step-strip rounded-xl bg-black/20 border border-[#2b2b2b] p-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="space-y-1">
-            <div class="font-bold text-sky-400">Step 1 · Enter Rules to Untangle</div>
-            <p class="plain-help">Keep the classic Clebsch surface formula or type your own variables and equations on the left.</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold text-emerald-400">Step 2 · Read the Sorted Rulebook</div>
-            <p class="plain-help">Buchberger's algorithm cancels overlapping terms step-by-step until one variable isolates cleanly.</p>
-          </div>
-          <div class="space-y-1">
-            <div class="font-bold text-amber-400">Step 3 · Orbit the 3D Surface</div>
-            <p class="plain-help">Drag the 3D plot on the right: every point on the colored sheet satisfies the polynomial rule equals zero.</p>
-          </div>
-        </div>
 
         <div class="bento-card p-6 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-4">

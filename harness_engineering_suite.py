@@ -68,7 +68,8 @@ class TestHarness2CognitiveMinimalism(unittest.TestCase):
         self.assertIn("display: none !important", self.raw_html)
         self.assertIn('id="btn-mode-harness"', self.raw_html)
         self.assertIn("window.toggleSimpleMode", self.raw_html)
-        self.assertIn('id="plain-english-onboarding"', self.raw_html)
+        self.assertNotIn('id="plain-english-onboarding"', self.raw_html)
+        self.assertNotIn('id="sec-harness-explainer"', self.raw_html)
 
     def test_minimal_primary_sidebar_navigation(self):
         aside_match = re.search(r'<aside id="app-sidebar".*?</aside>', self.raw_html, flags=re.DOTALL)
@@ -122,7 +123,8 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
         src_txt = src.read_text(encoding="utf-8")
         pub_txt = pub.read_text(encoding="utf-8")
         self.assertEqual(src_txt, pub_txt, "math_lab/static/index.html and public/math-lab/index.html differ")
-        self.assertIn('id="math-lab-plain-english-banner"', src_txt)
+        self.assertNotIn('id="math-lab-plain-english-banner"', src_txt)
+        self.assertNotIn('id="ml-sec-harness-explainer"', src_txt)
         body_match = re.search(r"<body\b[^>]*>", src_txt)
         self.assertIsNotNone(body_match, "Missing <body> tag in math_lab/static/index.html")
         self.assertIn("simple-mode", body_match.group(0), "Math Lab body should default to simple-mode")
@@ -131,45 +133,36 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
         ml_txt = (ROOT / "math_lab" / "static" / "index.html").read_text(encoding="utf-8")
         for token in (
             'id="ml-btn-mode-harness"',
-            'id="ml-btn-harness-explainer"',
             'window.toggleMlSimpleMode',
-            'window.toggleMlHarnessExplainer',
+        ):
+            self.assertIn(token, ml_txt, f"Missing Math Lab simple-mode token: {token}")
+        for removed in (
+            'id="ml-btn-harness-explainer"',
             'id="ml-sec-harness-explainer"',
-            'id="ml-plain-dictionary"',
-            'id="ml-harness-verification-matrix"',
             'id="ml-walkthrough-autograph"',
             'id="ml-walkthrough-academy"',
             'id="ml-walkthrough-grobner"',
         ):
-            self.assertIn(token, ml_txt, f"Missing Math Lab harness token: {token}")
-        sec_match = re.search(r'<section\b[^>]*id="ml-sec-harness-explainer"[^>]*>', ml_txt)
-        self.assertIsNotNone(sec_match, "Missing <section id='ml-sec-harness-explainer'>")
-        self.assertNotIn("advanced-only", sec_match.group(0), "#ml-sec-harness-explainer must stay visible in simple-mode")
+            self.assertNotIn(removed, ml_txt, f"Removed Math Lab guide/walkthrough token still present: {removed}")
         for expert_nav in ("nav-btn-hilbert", "nav-btn-spectral", "nav-btn-bridge"):
             btn_match = re.search(rf'<button\b[^>]*id="{expert_nav}"[^>]*>', ml_txt)
             self.assertIsNotNone(btn_match, f"Missing button {expert_nav}")
             self.assertIn("advanced-only", btn_match.group(0), f"{expert_nav} must carry advanced-only in simple-mode")
         self.assertGreaterEqual(
             ml_txt.count("What this means:"),
-            10,
-            "Expected >= 10 plain-English 'What this means:' captions in Math Lab",
+            6,
+            "Expected >= 6 plain-English 'What this means:' captions in Math Lab",
         )
 
     def test_harness_engineered_explanation_in_simple_mode(self):
-        self.assertIn('id="sec-harness-explainer"', self.raw_html)
-        self.assertIn('id="harness-verification-matrix"', self.raw_html)
-        self.assertIn('id="btn-harness-explainer"', self.raw_html)
-        self.assertIn("window.toggleHarnessExplainer", self.raw_html)
-        self.assertIn('id="harness-walkthrough-forecast"', self.raw_html)
-        self.assertIn('id="harness-walkthrough-validation"', self.raw_html)
-        self.assertIn('id="harness-walkthrough-strategy"', self.raw_html)
-        sec_match = re.search(r'<section\b[^>]*id="sec-harness-explainer"[^>]*>', self.raw_html)
-        self.assertIsNotNone(sec_match, "Missing <section id='sec-harness-explainer'>")
-        self.assertNotIn(
-            "advanced-only",
-            sec_match.group(0),
-            "#sec-harness-explainer must be visible in simple-mode (must not carry advanced-only)",
-        )
+        for removed in (
+            'id="sec-harness-explainer"',
+            'id="btn-harness-explainer"',
+            'id="harness-walkthrough-forecast"',
+            'id="harness-walkthrough-validation"',
+            'id="harness-walkthrough-strategy"',
+        ):
+            self.assertNotIn(removed, self.raw_html, f"Removed guide/walkthrough token still present: {removed}")
 
 
 class TestHarness4DOMAndScriptIntegrity(unittest.TestCase):
