@@ -166,14 +166,28 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
 
     def test_ideal_and_grobner_variable_parameter_meanings_present(self):
         ml_txt = (ROOT / "math_lab" / "static" / "index.html").read_text(encoding="utf-8")
+        for token in (
+            'id="btn-model-guide"',
+            'id="btn-toggle-all-pillar-vars"',
+            'window.toggleAllPillarVars',
+            'id="details-vars-groebner"',
+            'id="details-vars-wavelet"',
+            'id="details-vars-hurst"',
+            'id="details-vars-quant"',
+        ):
+            self.assertIn(token, self.raw_html, f"Missing Model Guide roll-down token in index.html: {token}")
         for phrase in (
             "Marginal propensity to consume",
             "Interest-rate sensitivity",
             "Effective energy drag",
             "Income sensitivity of money demand",
             "Elimination ideal",
+            "Maximum Entropy",
+            "Rescaled range",
+            "Volatility Jump Index",
+            "Binary Regime Indicator",
         ):
-            self.assertIn(phrase, self.plain_html, f"Missing Ideal/Gröbner parameter meaning in index.html: {phrase}")
+            self.assertIn(phrase, self.plain_html, f"Missing Pillar variable/parameter meaning in index.html: {phrase}")
         for phrase in (
             "Marginal propensity to consume",
             "Interest-rate sensitivity",
@@ -182,8 +196,22 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
             "Leading Monomial",
             "Leading Term",
             "Elimination ideal",
+            "Maximum Entropy",
+            "Rescaled range",
+            "Volatility Jump Index",
+            "Binary Regime Indicator",
         ):
-            self.assertIn(phrase, ml_txt, f"Missing Ideal/Gröbner parameter meaning in math_lab/static/index.html: {phrase}")
+            self.assertIn(phrase, ml_txt, f"Missing Pillar/Ideal parameter meaning in math_lab/static/index.html: {phrase}")
+        self.assertGreaterEqual(
+            self.raw_html.count("var-rolldown"),
+            6,
+            "Expected >= 6 roll-down variable disclosures in index.html",
+        )
+        self.assertGreaterEqual(
+            ml_txt.count("var-rolldown"),
+            10,
+            "Expected >= 10 roll-down variable disclosures in math_lab/static/index.html",
+        )
 
 
 class TestHarness4DOMAndScriptIntegrity(unittest.TestCase):

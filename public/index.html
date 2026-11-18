@@ -556,6 +556,30 @@
       background-color: var(--snow-well) !important;
       border-color: var(--snow-border) !important;
     }
+    /* Roll-Down Variable & Parameter Disclosures */
+    details.var-rolldown summary {
+      list-style: none;
+    }
+    details.var-rolldown summary::-webkit-details-marker {
+      display: none;
+    }
+    details.var-rolldown .rolldown-arrow {
+      display: inline-block;
+      transition: transform 0.18s ease;
+    }
+    details.var-rolldown:not([open]) .rolldown-arrow {
+      transform: rotate(-90deg);
+    }
+    details.var-rolldown[open] summary {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    body.light-mode details.var-rolldown {
+      background-color: var(--snow-well) !important;
+      border-color: var(--snow-border) !important;
+    }
+    body.light-mode details.var-rolldown[open] summary {
+      border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+    }
     body.light-mode .bg-white\/10 {
       background-color: rgba(15, 23, 42, 0.08) !important;
     }
@@ -941,7 +965,7 @@
         </button>
 
         <!-- Model Architecture Guide Shortcut -->
-        <button onclick="window.toggleAlgoGuide()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition advanced-only" title="Toggle Model Architecture Guide">
+        <button id="btn-model-guide" onclick="window.toggleAlgoGuide()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition cursor-pointer" title="Toggle Model Architecture Guide &amp; Variable Definitions">
           <span>Model Guide</span>
         </button>
 
@@ -976,12 +1000,17 @@
                 <p class="text-xs text-zinc-400 font-medium">How continuous macroeconomic algebra translates into interactive 2D curves, 3D varieties, and quantitative backtests.</p>
               </div>
             </div>
-            <button id="btn-close-algo-guide" onclick="window.toggleAlgoGuide(false)" class="text-xs font-semibold text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full transition cursor-pointer select-none">
-              Hide Guide ✕
-            </button>
+            <div class="flex items-center gap-2 select-none">
+              <button id="btn-toggle-all-pillar-vars" type="button" onclick="window.toggleAllPillarVars()" class="text-xs font-semibold text-sky-300 hover:text-white bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/25 px-3 py-1.5 rounded-full transition cursor-pointer">
+                Roll Down All Variables ▾
+              </button>
+              <button id="btn-close-algo-guide" onclick="window.toggleAlgoGuide(false)" class="text-xs font-semibold text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full transition cursor-pointer">
+                Hide Guide ✕
+              </button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
             <!-- 1. 3D Groebner Variety -->
             <div id="card-pillar-groebner" class="rounded-xl bg-[#242426]/60 p-4 border border-white/5 space-y-3 flex flex-col justify-between transition-all duration-300">
               <div class="space-y-2">
@@ -996,9 +1025,14 @@
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
                   \[ Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1 - c) + a \cdot k} \]
                 </div>
-                <div class="rounded-lg bg-[#18181b] p-2.5 border border-white/5 text-[11px] space-y-1">
-                  <div class="font-bold text-indigo-300 uppercase tracking-wider text-[10px]">Variable &amp; Parameter Meanings</div>
-                  <div class="grid grid-cols-1 gap-0.5 text-zinc-300 leading-snug">
+                <details id="details-vars-groebner" class="var-rolldown rounded-lg bg-[#18181b] border border-white/5 text-[11px]">
+                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-indigo-300 uppercase tracking-wider text-[10px]">
+                    <span>Variable &amp; Parameter Meanings (12 Symbols)</span>
+                    <span class="rolldown-arrow text-xs">▾</span>
+                  </summary>
+                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 gap-1 text-zinc-300 leading-snug">
+                    <div><span class="font-mono text-white font-semibold">\(\mathbb{Q}[r, Y, E, G]\)</span>: Rational polynomial ring over the 4 macro variables</div>
+                    <div><span class="font-mono text-white font-semibold">\(\operatorname{lex}(r \succ Y \succ E \succ G)\)</span>: Lexicographic order eliminating \(r\) first</div>
                     <div><span class="font-mono text-white font-semibold">\(Y^*(E, G)\)</span>: Equilibrium Real GDP (aggregate economic output)</div>
                     <div><span class="font-mono text-white font-semibold">\(r\)</span>: Real interest rate (eliminated first by \(\operatorname{lex}\) order)</div>
                     <div><span class="font-mono text-white font-semibold">\(E\)</span>: Energy price index (oil &amp; natural gas cost input)</div>
@@ -1010,7 +1044,7 @@
                     <div><span class="font-mono text-white font-semibold">\(k\)</span>: Income sensitivity of money demand (cash per unit of \(Y\))</div>
                     <div><span class="font-mono text-white font-semibold">\(a\)</span>: Interest-rate sensitivity of money demand (liquidity preference)</div>
                   </div>
-                </div>
+                </details>
               </div>
 
               <!-- Breakdown -->
@@ -1042,6 +1076,23 @@
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
                   \[ b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)} \]
                 </div>
+                <details id="details-vars-wavelet" class="var-rolldown rounded-lg bg-[#18181b] border border-white/5 text-[11px]">
+                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-emerald-300 uppercase tracking-wider text-[10px]">
+                    <span>Variable &amp; Parameter Meanings (9 Symbols)</span>
+                    <span class="rolldown-arrow text-xs">▾</span>
+                  </summary>
+                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 gap-1 text-zinc-300 leading-snug">
+                    <div><span class="font-mono text-white font-semibold">\(t\)</span>: Time index along the price and output trajectory</div>
+                    <div><span class="font-mono text-white font-semibold">\(b_{\text{eff}}(t)\)</span>: Effective time-varying energy drag coefficient after firm adaptation</div>
+                    <div><span class="font-mono text-white font-semibold">\(b_{\text{base}}\)</span>: Rigid baseline energy sensitivity when no adaptation occurs (\(\lambda = 0\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(\lambda\)</span>: Maximum Entropy (MaxEnt) adaptation elasticity (\(\lambda \ge 0\), speed of fuel substitution)</div>
+                    <div><span class="font-mono text-white font-semibold">\(E(t)\)</span>: Spot energy price at time \(t\) (filtered via Morlet wavelet \(\psi(t)\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(E_0\)</span>: Pre-shock baseline equilibrium energy price level</div>
+                    <div><span class="font-mono text-white font-semibold">\(E(t) / E_0\)</span>: Relative energy price shock multiple vs. baseline</div>
+                    <div><span class="font-mono text-white font-semibold">\(\max(1, E(t)/E_0)\)</span>: Threshold ensuring dampening activates only during price spikes (\(E(t) &gt; E_0\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(\ln(\cdot)\)</span>: Natural logarithm reflecting diminishing marginal damage as shocks compound</div>
+                  </div>
+                </details>
               </div>
 
               <!-- Breakdown -->
@@ -1073,6 +1124,24 @@
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
                   \[ \mathbb{E}\left[\frac{R(n)}{S(n)}\right] = C \cdot n^H \quad \Big| \quad \text{VJI} = \frac{\sigma_{14}}{\sigma_{60}} \]
                 </div>
+                <details id="details-vars-hurst" class="var-rolldown rounded-lg bg-[#18181b] border border-white/5 text-[11px]">
+                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-amber-300 uppercase tracking-wider text-[10px]">
+                    <span>Variable &amp; Parameter Meanings (10 Symbols)</span>
+                    <span class="rolldown-arrow text-xs">▾</span>
+                  </summary>
+                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 gap-1 text-zinc-300 leading-snug">
+                    <div><span class="font-mono text-white font-semibold">\(H\)</span>: Hurst exponent (\(0 &lt; H &lt; 1\)); \(H \ge 0.50\) = smooth trend (Peace), \(H &lt; 0.50\) = chaotic shock</div>
+                    <div><span class="font-mono text-white font-semibold">\(n\)</span>: Rolling observation window length (number of trading days)</div>
+                    <div><span class="font-mono text-white font-semibold">\(R(n)\)</span>: Range (max minus min) of cumulative mean-adjusted deviations over window \(n\)</div>
+                    <div><span class="font-mono text-white font-semibold">\(S(n)\)</span>: Sample standard deviation of daily returns over window \(n\)</div>
+                    <div><span class="font-mono text-white font-semibold">\(R(n) / S(n)\)</span>: Rescaled range ratio measuring price travel normalized by volatility</div>
+                    <div><span class="font-mono text-white font-semibold">\(\mathbb{E}[\cdot]\)</span>: Expected value (mean rescaled range across sub-windows of size \(n\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(C\)</span>: Empirical scaling constant in the power-law slope fit</div>
+                    <div><span class="font-mono text-white font-semibold">\(\text{VJI}\)</span>: Volatility Jump Index (short-term vs. baseline panic circuit breaker)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\sigma_{14}\)</span>: Fast 14-day realized return standard deviation (shock sensor)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\sigma_{60}\)</span>: Slow 60-day realized return standard deviation (calm benchmark)</div>
+                  </div>
+                </details>
               </div>
 
               <!-- Breakdown -->
@@ -1104,6 +1173,21 @@
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
                   \[ \mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix} \]
                 </div>
+                <details id="details-vars-quant" class="var-rolldown rounded-lg bg-[#18181b] border border-white/5 text-[11px]">
+                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-rose-300 uppercase tracking-wider text-[10px]">
+                    <span>Variable &amp; Parameter Meanings (7 Symbols)</span>
+                    <span class="rolldown-arrow text-xs">▾</span>
+                  </summary>
+                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 gap-1 text-zinc-300 leading-snug">
+                    <div><span class="font-mono text-white font-semibold">\(\mathbf{w}_t\)</span>: Portfolio capital weight vector for trading day \(t\) (using \(t-1\) radar signal)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\mathbf{1}_{\text{Trend}} \in \{0, 1\}\)</span>: Binary Regime Indicator for Peace (\(1\) when \(H_{t-1} \ge 0.50\) and calm, \(0\) otherwise)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\mathbf{1}_{\text{Shock}} \in \{0, 1\}\)</span>: Binary Regime Indicator for Shock (\(1 - \mathbf{1}_{\text{Trend}}\), \(1\) when storm detected)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\text{SPY}\)</span>: S&amp;P 500 broad US equity ETF (\(1.0 = 100\%\) weight in Peace)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\text{XLE}\)</span>: S&amp;P 500 Energy Sector ETF (\(0.5 = 50\%\) hedge weight in Shock)</div>
+                    <div><span class="font-mono text-white font-semibold">\(\text{BIL}\)</span>: 1–3 Month US Treasury Bill ETF (\(0.5 = 50\%\) safe yield weight in Shock)</div>
+                    <div><span class="font-mono text-white font-semibold">\(1.0, \; 0.5, \; 0.0\)</span>: Target fraction of portfolio capital allocated per asset (sums to \(1.0\))</div>
+                  </div>
+                </details>
               </div>
 
               <!-- Breakdown -->
@@ -1407,12 +1491,18 @@
                   </button>
                 </div>
               </div>
-              <div class="rounded-xl bg-black/20 border border-white/5 px-3 py-2 text-[11px] text-zinc-300 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mb-2 leading-snug">
-                <div><span class="font-semibold text-white">\(I = \langle f_{\text{IS}}, f_{\text{LM}} \rangle\):</span> Macroeconomic ideal from Goods Market (\(f_{\text{IS}}=0\)) &amp; Money Market (\(f_{\text{LM}}=0\))</div>
-                <div><span class="font-semibold text-white">\(\mathcal{V}(I) \subset \mathbb{R}^3\):</span> 3D equilibrium surface of all balanced points \((E, G, Y)\)</div>
-                <div><span class="font-semibold text-white">\(E\):</span> Energy spot price · <span class="font-semibold text-white">\(G\):</span> Government fiscal spending</div>
-                <div><span class="font-semibold text-white">\(Y\):</span> Equilibrium real GDP output (eliminating interest rate \(r\))</div>
-              </div>
+              <details class="var-rolldown rounded-xl bg-black/20 border border-white/5 mb-2 text-[11px] text-zinc-300 leading-snug">
+                <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-indigo-300 uppercase tracking-wider text-[10px]">
+                  <span>Variable &amp; Symbol Meanings (5 Symbols)</span>
+                  <span class="rolldown-arrow text-xs">▾</span>
+                </summary>
+                <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1">
+                  <div><span class="font-semibold text-white">\(I = \langle f_{\text{IS}}, f_{\text{LM}} \rangle\):</span> Macroeconomic ideal from Goods Market (\(f_{\text{IS}}=0\)) &amp; Money Market (\(f_{\text{LM}}=0\))</div>
+                  <div><span class="font-semibold text-white">\(\mathcal{V}(I) \subset \mathbb{R}^3\):</span> 3D equilibrium surface of all balanced points \((E, G, Y)\)</div>
+                  <div><span class="font-semibold text-white">\(E\):</span> Energy spot price · <span class="font-semibold text-white">\(G\):</span> Government fiscal spending</div>
+                  <div><span class="font-semibold text-white">\(Y\):</span> Equilibrium real GDP output (eliminating interest rate \(r\))</div>
+                </div>
+              </details>
               <div id="chart-fc-variety-3d" class="h-[340px] w-full"></div>
             </div>
 
@@ -1567,14 +1657,19 @@
                   <button type="button" class="btn-card-toggle text-[11px] font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-0.5 rounded-full transition" onclick="window.toggleCard('body-sim-groebner', this)" data-target="body-sim-groebner">Hide</button>
                 </div>
                 <div id="body-sim-groebner" class="collapsible-card-body space-y-2.5">
-                  <div class="rounded-xl bg-black/25 border border-white/5 p-3 text-[11px] text-zinc-300 space-y-1 leading-snug">
-                    <div class="font-bold text-emerald-400 uppercase tracking-wider text-[10px]">Ideal &amp; Gröbner Basis Symbol Key</div>
-                    <div><span class="font-mono text-white font-semibold">\(\mathbb{Q}[r, Y, E, G]\):</span> Polynomial ring over rationals in the 4 macro variables</div>
-                    <div><span class="font-mono text-white font-semibold">\(\mathrm{lex}(r &gt; Y &gt; E &gt; G)\):</span> Lexicographic ordering (eliminates \(r\) first, leaving \(Y\) in terms of \(E, G\))</div>
-                    <div><span class="font-mono text-white font-semibold">\(g_1(r, Y) = 0\):</span> First reduced Gröbner basis generator linking interest rate \(r\) to GDP \(Y\)</div>
-                    <div><span class="font-mono text-white font-semibold">\(g_2(Y, E, G) = 0\):</span> Elimination ideal generator (\(I \cap \mathbb{Q}[Y, E, G]\)) solving \(Y\) directly from \(E\) and \(G\)</div>
-                    <div><span class="font-mono text-white font-semibold">\(r, Y, E, G\):</span> Real interest rate (\(r\)), Real GDP (\(Y\)), Energy price (\(E\)), Fiscal spending (\(G\))</div>
-                  </div>
+                  <details class="var-rolldown rounded-xl bg-black/25 border border-white/5 text-[11px] text-zinc-300 leading-snug">
+                    <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-emerald-400 uppercase tracking-wider text-[10px]">
+                      <span>Ideal &amp; Gröbner Basis Symbol Key (5 Symbols)</span>
+                      <span class="rolldown-arrow text-xs">▾</span>
+                    </summary>
+                    <div class="px-3 pb-2.5 pt-2 space-y-1">
+                      <div><span class="font-mono text-white font-semibold">\(\mathbb{Q}[r, Y, E, G]\):</span> Polynomial ring over rationals in the 4 macro variables</div>
+                      <div><span class="font-mono text-white font-semibold">\(\mathrm{lex}(r &gt; Y &gt; E &gt; G)\):</span> Lexicographic ordering (eliminates \(r\) first, leaving \(Y\) in terms of \(E, G\))</div>
+                      <div><span class="font-mono text-white font-semibold">\(g_1(r, Y) = 0\):</span> First reduced Gröbner basis generator linking interest rate \(r\) to GDP \(Y\)</div>
+                      <div><span class="font-mono text-white font-semibold">\(g_2(Y, E, G) = 0\):</span> Elimination ideal generator (\(I \cap \mathbb{Q}[Y, E, G]\)) solving \(Y\) directly from \(E\) and \(G\)</div>
+                      <div><span class="font-mono text-white font-semibold">\(r, Y, E, G\):</span> Real interest rate (\(r\)), Real GDP (\(Y\)), Energy price (\(E\)), Fiscal spending (\(G\))</div>
+                    </div>
+                  </details>
                   <div id="sim-gb-list" class="space-y-2 text-xs font-mono text-zinc-300"></div>
                 </div>
               </div>
@@ -3500,6 +3595,37 @@
       window.renderMathSafely(sec);
     }, 60);
   };
+
+  window.toggleAllPillarVars = function(forceOpen) {
+    const sec = $("sec-algo-guide");
+    if (!sec) return;
+    const boxes = Array.from(sec.querySelectorAll("details.var-rolldown"));
+    const shouldOpen = typeof forceOpen === "boolean"
+      ? forceOpen
+      : boxes.some(d => !d.open);
+    boxes.forEach(d => { d.open = shouldOpen; });
+    const btn = $("btn-toggle-all-pillar-vars");
+    if (btn) {
+      btn.textContent = shouldOpen ? "Collapse All Variables ▴" : "Roll Down All Variables ▾";
+    }
+    if (shouldOpen && window.renderMathSafely) {
+      window.renderMathSafely(sec);
+    }
+  };
+
+  document.addEventListener("toggle", (e) => {
+    const target = e.target;
+    if (!target || !target.classList || !target.classList.contains("var-rolldown")) return;
+    if (target.open && window.renderMathSafely) {
+      window.renderMathSafely(target);
+    }
+    const sec = $("sec-algo-guide");
+    const btn = $("btn-toggle-all-pillar-vars");
+    if (sec && btn && sec.contains(target)) {
+      const anyClosed = Array.from(sec.querySelectorAll("details.var-rolldown")).some(d => !d.open);
+      btn.textContent = anyClosed ? "Roll Down All Variables ▾" : "Collapse All Variables ▴";
+    }
+  }, true);
 
   window.focusModelPillar = function(key) {
     const sec = $("sec-algo-guide");
