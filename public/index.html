@@ -993,6 +993,21 @@
                 <div class="rounded-lg bg-[#141414] p-2.5 border border-white/5 text-center">
                   \[ Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1 - c) + a \cdot k} \]
                 </div>
+                <div class="rounded-lg bg-[#18181b] p-2.5 border border-white/5 text-[11px] space-y-1">
+                  <div class="font-bold text-indigo-300 uppercase tracking-wider text-[10px]">Variable &amp; Parameter Meanings</div>
+                  <div class="grid grid-cols-1 gap-0.5 text-zinc-300 leading-snug">
+                    <div><span class="font-mono text-white font-semibold">\(Y^*(E, G)\)</span>: Equilibrium Real GDP (aggregate economic output)</div>
+                    <div><span class="font-mono text-white font-semibold">\(r\)</span>: Real interest rate (eliminated first by \(\operatorname{lex}\) order)</div>
+                    <div><span class="font-mono text-white font-semibold">\(E\)</span>: Energy price index (oil &amp; natural gas cost input)</div>
+                    <div><span class="font-mono text-white font-semibold">\(G\)</span>: Government fiscal expenditure (public spending / relief)</div>
+                    <div><span class="font-mono text-white font-semibold">\(M\)</span>: Real money supply (central bank liquidity injection)</div>
+                    <div><span class="font-mono text-white font-semibold">\(c\)</span>: Marginal propensity to consume (\(0 &lt; c &lt; 1\), share of extra income spent)</div>
+                    <div><span class="font-mono text-white font-semibold">\(h\)</span>: Interest-rate sensitivity of private investment</div>
+                    <div><span class="font-mono text-white font-semibold">\(b_{\text{eff}}\)</span>: Effective energy drag coefficient after firm adaptation (\(\lambda\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(k\)</span>: Income sensitivity of money demand (cash per unit of \(Y\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(a\)</span>: Interest-rate sensitivity of money demand (liquidity preference)</div>
+                  </div>
+                </div>
               </div>
 
               <!-- Breakdown -->
@@ -1389,6 +1404,12 @@
                   </button>
                 </div>
               </div>
+              <div class="rounded-xl bg-black/20 border border-white/5 px-3 py-2 text-[11px] text-zinc-300 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mb-2 leading-snug">
+                <div><span class="font-semibold text-white">\(I = \langle f_{\text{IS}}, f_{\text{LM}} \rangle\):</span> Macroeconomic ideal from Goods Market (\(f_{\text{IS}}=0\)) &amp; Money Market (\(f_{\text{LM}}=0\))</div>
+                <div><span class="font-semibold text-white">\(\mathcal{V}(I) \subset \mathbb{R}^3\):</span> 3D equilibrium surface of all balanced points \((E, G, Y)\)</div>
+                <div><span class="font-semibold text-white">\(E\):</span> Energy spot price · <span class="font-semibold text-white">\(G\):</span> Government fiscal spending</div>
+                <div><span class="font-semibold text-white">\(Y\):</span> Equilibrium real GDP output (eliminating interest rate \(r\))</div>
+              </div>
               <div id="chart-fc-variety-3d" class="h-[340px] w-full"></div>
             </div>
 
@@ -1542,7 +1563,15 @@
                   <span class="text-xs font-semibold tracking-wider uppercase text-zinc-400">Reduced Gröbner Basis</span>
                   <button type="button" class="btn-card-toggle text-[11px] font-medium text-zinc-400 hover:text-white bg-white/5 hover:bg-white/10 px-2.5 py-0.5 rounded-full transition" onclick="window.toggleCard('body-sim-groebner', this)" data-target="body-sim-groebner">Hide</button>
                 </div>
-                <div id="body-sim-groebner" class="collapsible-card-body space-y-2">
+                <div id="body-sim-groebner" class="collapsible-card-body space-y-2.5">
+                  <div class="rounded-xl bg-black/25 border border-white/5 p-3 text-[11px] text-zinc-300 space-y-1 leading-snug">
+                    <div class="font-bold text-emerald-400 uppercase tracking-wider text-[10px]">Ideal &amp; Gröbner Basis Symbol Key</div>
+                    <div><span class="font-mono text-white font-semibold">\(\mathbb{Q}[r, Y, E, G]\):</span> Polynomial ring over rationals in the 4 macro variables</div>
+                    <div><span class="font-mono text-white font-semibold">\(\mathrm{lex}(r &gt; Y &gt; E &gt; G)\):</span> Lexicographic ordering (eliminates \(r\) first, leaving \(Y\) in terms of \(E, G\))</div>
+                    <div><span class="font-mono text-white font-semibold">\(g_1(r, Y) = 0\):</span> First reduced Gröbner basis generator linking interest rate \(r\) to GDP \(Y\)</div>
+                    <div><span class="font-mono text-white font-semibold">\(g_2(Y, E, G) = 0\):</span> Elimination ideal generator (\(I \cap \mathbb{Q}[Y, E, G]\)) solving \(Y\) directly from \(E\) and \(G\)</div>
+                    <div><span class="font-mono text-white font-semibold">\(r, Y, E, G\):</span> Real interest rate (\(r\)), Real GDP (\(Y\)), Energy price (\(E\)), Fiscal spending (\(G\))</div>
+                  </div>
                   <div id="sim-gb-list" class="space-y-2 text-xs font-mono text-zinc-300"></div>
                 </div>
               </div>

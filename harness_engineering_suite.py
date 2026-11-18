@@ -164,6 +164,27 @@ class TestHarness3PlainEnglishExplicitness(unittest.TestCase):
         ):
             self.assertNotIn(removed, self.raw_html, f"Removed guide/walkthrough token still present: {removed}")
 
+    def test_ideal_and_grobner_variable_parameter_meanings_present(self):
+        ml_txt = (ROOT / "math_lab" / "static" / "index.html").read_text(encoding="utf-8")
+        for phrase in (
+            "Marginal propensity to consume",
+            "Interest-rate sensitivity",
+            "Effective energy drag",
+            "Income sensitivity of money demand",
+            "Elimination ideal",
+        ):
+            self.assertIn(phrase, self.plain_html, f"Missing Ideal/Gröbner parameter meaning in index.html: {phrase}")
+        for phrase in (
+            "Marginal propensity to consume",
+            "Interest-rate sensitivity",
+            "Income sensitivity of money demand",
+            "S-polynomial",
+            "Leading Monomial",
+            "Leading Term",
+            "Elimination ideal",
+        ):
+            self.assertIn(phrase, ml_txt, f"Missing Ideal/Gröbner parameter meaning in math_lab/static/index.html: {phrase}")
+
 
 class TestHarness4DOMAndScriptIntegrity(unittest.TestCase):
     """Stage 4: Verify JS syntax, index.html <-> public/index.html parity, and existing DOM contracts."""
