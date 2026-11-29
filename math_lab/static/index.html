@@ -566,105 +566,597 @@
     body.light-mode ::-webkit-scrollbar-thumb {
       background: rgba(15, 23, 42, 0.18) !important;
     }
-    /* Harness Simple Mode & Plain-English Helper Styling */
-    body.simple-mode .advanced-only {
-      display: none !important;
+  </style>
+  <style id="statly-design-system">
+    /* =====================================================================
+       STATLY (10AMSTUDIO) INDIGO-SLATE DESIGN SYSTEM (LIGHT & DARK MODES)
+       ===================================================================== */
+    :root {
+      --st-canvas: #0D0F17;
+      --st-sidebar: #131622;
+      --st-header: rgba(19, 22, 34, 0.88);
+      --st-card: #171B26;
+      --st-card-hover: #1D2231;
+      --st-highlight: #1A1F2E;
+      --st-well: #11141E;
+      --st-well-elevated: #1E2434;
+      --st-border: rgba(255, 255, 255, 0.08);
+      --st-border-strong: rgba(255, 255, 255, 0.16);
+      --st-text: #F9FAFB;
+      --st-text-secondary: #D1D5DB;
+      --st-text-muted: #9CA3AF;
+      --st-text-subtle: #6B7280;
+      --st-indigo: #6366F1;
+      --st-indigo-hover: #818CF8;
+      --st-indigo-soft: rgba(99, 102, 241, 0.14);
+      --st-indigo-border: rgba(99, 102, 241, 0.34);
+      --st-indigo-ink: #C7D2FE;
+      --st-bar-soft: rgba(99, 102, 241, 0.14);
+      --st-bar-peak-border: rgba(129, 140, 248, 0.55);
+      --st-pill-up-bg: rgba(99, 102, 241, 0.14);
+      --st-pill-up-border: rgba(129, 140, 248, 0.45);
+      --st-pill-up-text: #C7D2FE;
+      --st-pill-dn-bg: rgba(239, 68, 68, 0.14);
+      --st-pill-dn-border: rgba(248, 113, 113, 0.45);
+      --st-pill-dn-text: #FCA5A5;
+      --st-active-bar: #6366F1;
+      --st-active-bg: rgba(99, 102, 241, 0.12);
+      --st-shadow-card: 0 8px 24px -16px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      --st-shadow-btn: 0 2px 10px rgba(99, 102, 241, 0.36);
     }
-    @media (min-width: 1024px) {
-      body.simple-mode .simple-span-full {
-        grid-column: span 12 / span 12 !important;
-      }
-      body.simple-mode .simple-cols-4 {
-        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      }
+
+    body.light-mode {
+      --st-canvas: #F5F6FA;
+      --st-sidebar: #F8F9FC;
+      --st-header: rgba(255, 255, 255, 0.90);
+      --st-card: #FFFFFF;
+      --st-card-hover: #FCFCFD;
+      --st-highlight: #FFFFFF;
+      --st-well: #F8F9FC;
+      --st-well-elevated: #F1F3F9;
+      --st-border: #EAECF0;
+      --st-border-strong: #D0D5DD;
+      --st-text: #101828;
+      --st-text-secondary: #344054;
+      --st-text-muted: #667085;
+      --st-text-subtle: #98A2B3;
+      --st-indigo: #4F46E5;
+      --st-indigo-hover: #4338CA;
+      --st-indigo-soft: #F4F3FF;
+      --st-indigo-border: #E0E7FF;
+      --st-indigo-ink: #4338CA;
+      --st-bar-soft: rgba(99, 102, 241, 0.10);
+      --st-bar-peak-border: rgba(79, 70, 229, 0.48);
+      --st-pill-up-bg: #F4F3FF;
+      --st-pill-up-border: #C7D2FE;
+      --st-pill-up-text: #4F46E5;
+      --st-pill-dn-bg: #FEF2F2;
+      --st-pill-dn-border: #FECACA;
+      --st-pill-dn-text: #DC2626;
+      --st-active-bar: #101828;
+      --st-active-bg: #FFFFFF;
+      --st-shadow-card: 0 1px 3px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.02);
+      --st-shadow-btn: 0 2px 8px rgba(79, 70, 229, 0.24);
     }
-    .plain-help {
+
+    /* Global Canvas & Typography */
+    body {
+      background: var(--st-canvas) !important;
+      color: var(--st-text) !important;
+      font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    /* Sidebar & Header Chrome */
+    aside#app-sidebar,
+    aside#left-sidebar {
+      background-color: var(--st-sidebar) !important;
+      border-right: 1px solid var(--st-border) !important;
+    }
+    header, header.glass-header {
+      background-color: var(--st-header) !important;
+      border-bottom: 1px solid var(--st-border) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    main, .flex-1.bg-\[\#141414\] {
+      background-color: var(--st-canvas) !important;
+    }
+
+    /* Unified 16px Crisp Cards */
+    .snow-card,
+    .bento-card,
+    .acc-card {
+      background: var(--st-card) !important;
+      border: 1px solid var(--st-border) !important;
+      border-radius: 16px !important;
+      box-shadow: var(--st-shadow-card) !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .snow-card:hover,
+    .bento-card:hover,
+    .acc-card:hover {
+      border-color: var(--st-border-strong) !important;
+    }
+
+    /* Highlight KPI Cards with Subtle Lavender Top Wash + Adaptive Dark Contrast */
+    .snow-card-highlight,
+    .bento-light-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.12) 0%, var(--st-highlight) 58%) !important;
+      border: 1px solid rgba(99, 102, 241, 0.28) !important;
+      border-radius: 16px !important;
+      color: var(--st-text) !important;
+      box-shadow: var(--st-shadow-card) !important;
+    }
+    body.light-mode .snow-card-highlight,
+    body.light-mode .bento-light-card {
+      background: linear-gradient(180deg, rgba(244, 243, 255, 0.55) 0%, #FFFFFF 55%) !important;
+      border: 1px solid var(--st-border) !important;
+      color: #101828 !important;
+    }
+    .snow-card-highlight *,
+    .bento-light-card * {
+      color: inherit;
+    }
+    /* Fix dark-mode readability for utility classes inside highlight cards */
+    body:not(.light-mode) .snow-card-highlight .text-slate-950,
+    body:not(.light-mode) .snow-card-highlight .text-slate-900,
+    body:not(.light-mode) .snow-card-highlight .text-slate-800,
+    body:not(.light-mode) .bento-light-card .text-slate-950,
+    body:not(.light-mode) .bento-light-card .text-slate-900,
+    body:not(.light-mode) .bento-light-card .text-slate-800 {
+      color: #F9FAFB !important;
+    }
+    body:not(.light-mode) .snow-card-highlight .text-slate-700,
+    body:not(.light-mode) .snow-card-highlight .text-zinc-700,
+    body:not(.light-mode) .snow-card-highlight .text-zinc-600,
+    body:not(.light-mode) .snow-card-highlight .text-slate-500,
+    body:not(.light-mode) .bento-light-card .text-slate-700,
+    body:not(.light-mode) .bento-light-card .text-slate-500 {
+      color: #CBD5E1 !important;
+    }
+    body:not(.light-mode) .snow-card-highlight .bg-black\/5,
+    body:not(.light-mode) .bento-light-card .bg-black\/5 {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #E0E7FF !important;
+    }
+    body:not(.light-mode) .snow-card-highlight .katex,
+    body:not(.light-mode) .bento-light-card .katex {
+      color: #F9FAFB !important;
+    }
+    body.light-mode .snow-card-highlight .text-slate-950,
+    body.light-mode .bento-light-card .text-slate-950 {
+      color: #101828 !important;
+    }
+    body.light-mode .snow-card-highlight .text-slate-900,
+    body.light-mode .snow-card-highlight .text-slate-800,
+    body.light-mode .snow-card-highlight .text-slate-700,
+    body.light-mode .bento-light-card .text-slate-900,
+    body.light-mode .bento-light-card .text-slate-700 {
+      color: #344054 !important;
+    }
+    body.light-mode .snow-card-highlight .text-zinc-600,
+    body.light-mode .snow-card-highlight .text-slate-500,
+    body.light-mode .bento-light-card .text-slate-500 {
+      color: #667085 !important;
+    }
+    body.light-mode .snow-card-highlight .katex,
+    body.light-mode .bento-light-card .katex {
+      color: #101828 !important;
+    }
+
+    /* Statly Signature Rising Translucent Bar Silhouette (Bottom-Right of KPI Cards) */
+    .statly-kpi-bars {
+      position: absolute;
+      right: 14px;
+      bottom: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 76px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .statly-kpi-bars span {
+      display: block;
+      width: 14px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--st-bar-soft) 0%, transparent 100%);
+    }
+    .statly-kpi-bars span:nth-child(1) { height: 24px; opacity: 0.55; }
+    .statly-kpi-bars span:nth-child(2) { height: 42px; opacity: 0.72; }
+    .statly-kpi-bars span:nth-child(3) { height: 56px; opacity: 0.85; }
+    .statly-kpi-bars span:nth-child(4) {
+      height: 70px;
+      border: 1.5px solid var(--st-bar-peak-border);
+      border-bottom: none;
+      background: linear-gradient(180deg, var(--st-indigo-soft) 0%, transparent 100%);
+    }
+    .statly-kpi-bars span:nth-child(5) { height: 48px; opacity: 0.7; }
+    .snow-card-highlight > *:not(.statly-kpi-bars),
+    .bento-light-card > *:not(.statly-kpi-bars) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Statly Tag Chips & Outlined Trend Badges */
+    .statly-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--st-well);
+      border: 1px solid var(--st-border);
+      color: var(--st-text-secondary);
+    }
+    .statly-trend-up {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 7px;
       font-size: 11px;
-      line-height: 1.5;
-      color: #a1a1aa;
+      font-weight: 700;
+      background: var(--st-pill-up-bg);
+      border: 1px solid var(--st-pill-up-border);
+      color: var(--st-pill-up-text) !important;
     }
-    .plain-help strong {
-      color: #e4e4e7;
+    .statly-trend-down {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--st-pill-dn-bg);
+      border: 1px solid var(--st-pill-dn-border);
+      color: var(--st-pill-dn-text) !important;
+    }
+
+    /* Statly Sidebar Profile + Embedded Search Card */
+    .statly-profile-card {
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--st-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .statly-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #FFFFFF !important;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+    .statly-sidebar-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--st-well);
+      border: 1px solid var(--st-border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .statly-sidebar-search:focus-within {
+      border-color: var(--st-indigo);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
+    }
+    .statly-sidebar-search input {
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      color: var(--st-text) !important;
+      font-size: 12px;
+      width: 100%;
+      padding: 0 !important;
+    }
+    .statly-sidebar-search input::placeholder {
+      color: var(--st-text-subtle);
+    }
+    .statly-kbd {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      color: var(--st-text-muted);
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    /* Active Sidebar Left-Rail Indicator */
+    .sidebar-pill,
+    .snow-nav-item {
+      position: relative;
+      border-radius: 10px !important;
+      color: var(--st-text-muted) !important;
+      transition: background-color 0.15s ease, color 0.15s ease !important;
+    }
+    .sidebar-pill:hover,
+    .snow-nav-item:hover {
+      background: var(--st-well-elevated) !important;
+      color: var(--st-text) !important;
+    }
+    .sidebar-pill.active,
+    .snow-nav-item.active {
+      background: var(--st-active-bg) !important;
+      color: var(--st-text) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    .sidebar-pill.active::before,
+    .snow-nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3.5px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--st-active-bar) !important;
+    }
+
+    /* Statly Hero Report Card ("December Report" motif with radial dot halo) */
+    .statly-hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      border-radius: 16px;
+      box-shadow: var(--st-shadow-card);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .statly-dot-halo {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .statly-dot-halo::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: -16px;
+      width: 170px;
+      height: 92px;
+      background-image: radial-gradient(var(--st-indigo-border) 1.35px, transparent 1.35px);
+      background-size: 11px 11px;
+      mask-image: radial-gradient(circle at 38px 40px, rgba(0,0,0,0.95) 10%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 38px 40px, rgba(0,0,0,0.95) 10%, transparent 72%);
+      pointer-events: none;
+    }
+    .statly-icon-orb {
+      position: relative;
+      z-index: 1;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: var(--st-card);
+      border: 1px solid var(--st-indigo-border);
+      box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.25);
+      display: grid;
+      place-items: center;
+      color: var(--st-indigo);
+      flex-shrink: 0;
+    }
+
+    /* Primary & Secondary Statly Action Buttons */
+    .statly-btn-primary,
+    body.light-mode #btn-fc-run,
+    body.light-mode #btn-sim-run,
+    body.light-mode #btn-strat-run,
+    body:not(.light-mode) #btn-fc-run,
+    body:not(.light-mode) #btn-sim-run,
+    body:not(.light-mode) #btn-strat-run,
+    body.light-mode button.bg-white.text-black,
+    body.light-mode button.bg-blue-600 {
+      background: var(--st-indigo) !important;
+      color: #FFFFFF !important;
+      border: 1px solid transparent !important;
+      box-shadow: var(--st-shadow-btn) !important;
+      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .statly-btn-primary:hover,
+    body.light-mode #btn-fc-run:hover,
+    body.light-mode #btn-sim-run:hover,
+    body.light-mode #btn-strat-run:hover,
+    body:not(.light-mode) #btn-fc-run:hover,
+    body:not(.light-mode) #btn-sim-run:hover,
+    body:not(.light-mode) #btn-strat-run:hover,
+    body.light-mode button.bg-white.text-black:hover,
+    body.light-mode button.bg-blue-600:hover {
+      background: var(--st-indigo-hover) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-0.5px);
+    }
+    .statly-btn-primary *,
+    #btn-fc-run *,
+    #btn-sim-run *,
+    #btn-strat-run *,
+    body.light-mode button.bg-white.text-black * {
+      color: #FFFFFF !important;
+    }
+
+    .statly-btn-secondary {
+      background: var(--st-indigo-soft) !important;
+      color: var(--st-text) !important;
+      border: 1px solid var(--st-indigo-border) !important;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .statly-btn-secondary:hover {
+      background: var(--st-well-elevated) !important;
+      border-color: var(--st-indigo) !important;
+    }
+
+    /* Export Buttons & Primary Badges */
+    #btn-strat-export-csv {
+      background: var(--st-indigo) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: var(--st-shadow-btn) !important;
+    }
+    #btn-strat-export-csv:hover {
+      background: var(--st-indigo-hover) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Tables: Crisp SaaS Inventory Aesthetic */
+    table thead {
+      background: var(--st-well) !important;
+      border-bottom: 1px solid var(--st-border) !important;
+    }
+    table thead th {
+      color: var(--st-text-subtle) !important;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       font-weight: 700;
     }
-    body.light-mode .plain-help {
-      color: #475569 !important;
+    table tbody tr {
+      border-color: var(--st-border) !important;
+      transition: background-color 0.12s ease;
     }
-    body.light-mode .plain-help strong {
-      color: #0f172a !important;
+    table tbody tr:hover {
+      background-color: var(--st-indigo-soft) !important;
     }
-    body.light-mode #ml-sec-harness-explainer {
-      background: linear-gradient(135deg, rgba(240, 249, 255, 0.96), #ffffff) !important;
-      border-color: rgba(14, 165, 233, 0.35) !important;
+    input[type="checkbox"] {
+      accent-color: var(--st-indigo);
+      border-radius: 5px;
     }
-    body.light-mode #ml-sec-harness-explainer .bg-black\/20,
-    body.light-mode #ml-plain-dictionary,
-    body.light-mode #ml-harness-verification-matrix,
-    body.light-mode .ml-step-strip {
-      background-color: #f8fafc !important;
-      border-color: #e2e8f0 !important;
+
+    /* Sliders & Inputs */
+    input[type="range"]::-webkit-slider-thumb {
+      background: var(--st-indigo) !important;
+      border: 2px solid #FFFFFF !important;
+      box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45) !important;
     }
-    body.light-mode .text-emerald-300,
-    body.light-mode .text-emerald-400 {
-      color: #047857 !important;
+    input[type="range"]::-moz-range-thumb {
+      background: var(--st-indigo) !important;
+      border: 2px solid #FFFFFF !important;
     }
-    body.light-mode .text-amber-300,
-    body.light-mode .text-amber-400 {
-      color: #b45309 !important;
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+      border-color: var(--st-indigo) !important;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.16) !important;
     }
-    body.light-mode #ml-btn-mode-harness,
-    body.light-mode #ml-btn-harness-explainer,
-    body.light-mode #ml-sidebar-mode-action {
-      background-color: #eff6ff !important;
-      border-color: #bfdbfe !important;
-      color: #1d4ed8 !important;
+
+    /* Theme Toggle Pill Consistency */
+    #theme-toggle-btn,
+    #ml-theme-toggle,
+    #eq-theme-toggle {
+      background: var(--st-card) !important;
+      border: 1px solid var(--st-border) !important;
+      color: var(--st-text-secondary) !important;
     }
-    body.light-mode #ml-btn-mode-harness:hover,
-    body.light-mode #ml-btn-harness-explainer:hover,
-    body.light-mode #ml-sidebar-mode-action:hover {
-      background-color: #dbeafe !important;
+    #theme-toggle-btn:hover,
+    #ml-theme-toggle:hover,
+    #eq-theme-toggle:hover {
+      background: var(--st-indigo-soft) !important;
+      border-color: var(--st-indigo-border) !important;
+      color: var(--st-indigo-ink) !important;
     }
-    /* Roll-Down Variable & Parameter Disclosures */
-    details.var-rolldown summary {
-      list-style: none;
+
+    /* Equation Visualizer Dark Mode Support */
+    body.eq-viz-body:not(.light-mode) .panel-header,
+    body.eq-viz-body:not(.light-mode) .bg-slate-50\/70,
+    body.eq-viz-body:not(.light-mode) .bg-white\/60,
+    body.eq-viz-body:not(.light-mode) .bg-white\/80,
+    body.eq-viz-body:not(.light-mode) .bg-slate-50\/80 {
+      background-color: var(--st-well) !important;
+      border-color: var(--st-border) !important;
     }
-    details.var-rolldown summary::-webkit-details-marker {
-      display: none;
+    body.eq-viz-body:not(.light-mode) .text-slate-900,
+    body.eq-viz-body:not(.light-mode) .text-slate-800,
+    body.eq-viz-body:not(.light-mode) .math-formula,
+    body.eq-viz-body:not(.light-mode) .math-formula-lg,
+    body.eq-viz-body:not(.light-mode) .katex {
+      color: #F9FAFB !important;
     }
-    details.var-rolldown .rolldown-arrow {
-      display: inline-block;
-      transition: transform 0.18s ease;
+    body.eq-viz-body:not(.light-mode) .text-slate-700,
+    body.eq-viz-body:not(.light-mode) .text-slate-600 {
+      color: #D1D5DB !important;
     }
-    details.var-rolldown:not([open]) .rolldown-arrow {
-      transform: rotate(-90deg);
+    body.eq-viz-body:not(.light-mode) .text-slate-500,
+    body.eq-viz-body:not(.light-mode) .text-slate-400 {
+      color: #9CA3AF !important;
     }
-    details.var-rolldown[open] summary {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    body.eq-viz-body:not(.light-mode) .ui-input,
+    body.eq-viz-body:not(.light-mode) select,
+    body.eq-viz-body:not(.light-mode) input,
+    body.eq-viz-body:not(.light-mode) textarea {
+      background-color: var(--st-well) !important;
+      border-color: var(--st-border) !important;
+      color: #F9FAFB !important;
     }
-    body.light-mode details.var-rolldown {
-      background-color: #F1F5F9 !important;
-      border-color: rgba(15, 23, 42, 0.1) !important;
+    body.eq-viz-body:not(.light-mode) .panel-toggle-btn {
+      background: var(--st-well-elevated) !important;
+      border-color: var(--st-border) !important;
+      color: #D1D5DB !important;
     }
-    body.light-mode details.var-rolldown[open] summary {
-      border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+    body.eq-viz-body:not(.light-mode) .panel-overview-btn {
+      background: var(--st-indigo-soft) !important;
+      border-color: var(--st-indigo-border) !important;
+      color: #C7D2FE !important;
+    }
+    body.eq-viz-body:not(.light-mode) .step-overview-box {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(17, 20, 30, 0.92) 100%) !important;
+      border-color: var(--st-indigo-border) !important;
+    }
+    body.eq-viz-body:not(.light-mode) .border-slate-200,
+    body.eq-viz-body:not(.light-mode) .border-slate-200\/80,
+    body.eq-viz-body:not(.light-mode) .border-slate-200\/70 {
+      border-color: var(--st-border) !important;
     }
   </style>
 </head>
-<body class="simple-mode h-full flex overflow-hidden bg-[#141414] text-[#f3f4f6]">
+<body class="h-full flex overflow-hidden bg-[#141414] text-[#f3f4f6]">
 
   <!-- ================================================================ 1. LEFT SIDEBAR  -->
   <aside id="left-sidebar" class="w-64 h-full bg-[#181818] border-r border-[#242424] flex flex-col justify-between shrink-0 p-4 select-none transition-all duration-200">
     
     <div class="space-y-6 overflow-y-auto">
       
-      <!-- Brand Profile: I-Engine / Hilbert-Gröbner -->
-      <div class="flex items-center gap-3 px-2 py-1">
-        <div class="h-8 w-8 rounded-full bg-white text-black font-extrabold grid place-items-center text-sm shadow-sm">
-          Ω
+      <!-- Brand Profile: Statly Indigo-Slate Profile + Search -->
+      <div class="statly-profile-card">
+        <div class="flex items-center gap-2.5">
+          <div class="statly-avatar">Ω</div>
+          <div class="min-w-0 flex-1 leading-tight">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-[13px] font-bold text-white tracking-tight truncate">I-Engine</span>
+              <span class="statly-tag text-[9.5px] font-mono">Math</span>
+            </div>
+            <div class="text-[11px] font-medium text-snow-textSubtle truncate">Hilbert-Gröbner Lab</div>
+          </div>
         </div>
-        <div class="leading-tight">
-          <div class="text-xs font-extrabold text-white tracking-wide">I-Engine</div>
-          <div class="text-[11px] font-medium text-snow-textSubtle">Hilbert-Gröbner Lab</div>
+        <div class="statly-sidebar-search">
+          <svg class="h-3.5 w-3.5 text-snow-textMuted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="statly-nav-search" type="text" placeholder="Search" oninput="window.filterSidebarNav && window.filterSidebarNav(this.value)" aria-label="Search navigation" />
+          <span class="statly-kbd">F</span>
         </div>
       </div>
 
@@ -673,61 +1165,55 @@
       <!-- Category: Dashboards -->
       <div class="space-y-1">
         <div class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-snow-textSubtle mb-1.5">
-          Guided Lessons & Tools
+          Dashboards
         </div>
         
         <button id="nav-btn-autograph" onclick="switchWorkstation('autograph')" class="snow-nav-item active w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-          <span>1. Balance Point Finder</span>
+          <span>Default</span>
         </button>
 
         <button id="nav-btn-academy" onclick="switchWorkstation('academy')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          <span>2. Plain-English Academy</span>
+          <span>Gröbner Academy</span>
         </button>
 
         <button id="nav-btn-grobner" onclick="switchWorkstation('grobner')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
-          <span>3. 3D Balance Landscape</span>
+          <span>Gröbner 3D Varieties</span>
         </button>
 
-        <button id="nav-btn-hilbert" onclick="switchWorkstation('hilbert')" class="snow-nav-item advanced-only w-full text-left">
+        <button id="nav-btn-hilbert" onclick="switchWorkstation('hilbert')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
           <span>Hilbert Space \(L^2\)</span>
         </button>
 
-        <button id="nav-btn-spectral" onclick="switchWorkstation('spectral')" class="snow-nav-item advanced-only w-full text-left">
+        <button id="nav-btn-spectral" onclick="switchWorkstation('spectral')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <span>Quantum Spectra</span>
         </button>
 
-        <button id="nav-btn-bridge" onclick="switchWorkstation('bridge')" class="snow-nav-item advanced-only w-full text-left">
+        <button id="nav-btn-bridge" onclick="switchWorkstation('bridge')" class="snow-nav-item w-full text-left">
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="8" height="8" x="3" y="3" rx="2"/><rect width="8" height="8" x="13" y="13" rx="2"/><path d="M7 11v6a2 2 0 0 0 2 2h4"/><path d="M17 13V7a2 2 0 0 0-2-2h-4"/></svg>
           <span>Algebraic Bridge</span>
         </button>
 
         <a href="/" class="snow-nav-item w-full text-left text-emerald-400 hover:text-white mt-2">
           <svg class="h-4 w-4 shrink-0 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          <span class="whitespace-nowrap">Simple Dashboard ↗</span>
+          <span>Macro I-Engine ↗</span>
         </a>
       </div>
 
     </div>
 
-    <!-- Sidebar Bottom: Mode Switch & Legacy Snapshot -->
+    <!-- Sidebar Bottom: Logo -->
     <div class="pt-4 border-t border-[#242424] space-y-2">
-      <button id="ml-sidebar-mode-action" onclick="window.toggleMlSimpleMode()" class="w-full px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sky-500/10 border border-sky-500/30 text-sky-300 hover:bg-sky-500/20 transition text-left cursor-pointer">
-        Show Expert Tabs (6)
-      </button>
-      <a href="/math-lab/full-lab.html" class="block px-2 text-[11px] text-snow-textMuted hover:text-white transition">
-        Full Pre-Simplification Lab Archive ↗
-      </a>
-      <div class="flex items-center gap-2 px-2 text-xs font-bold text-snow-textMuted pt-1">
+      <div class="flex items-center gap-2 px-2 text-xs font-bold text-snow-textMuted">
         <svg class="h-4 w-4 text-snow-blueAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
-        <span>I-Engine v2.2 Harness</span>
+        <span>I-Engine v2.1</span>
       </div>
       <div class="px-2 text-[10px] text-snow-textSubtle">
-        Plain-English Algebraic Lab
+        Algebraic & Hilbert Engine
       </div>
     </div>
 
@@ -737,38 +1223,33 @@
   <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#141414]">
     
     <!-- Top Header: I-Engine Breadcrumb & Action Bar -->
-    <header class="min-h-14 bg-[#181818] border-b border-[#242424] px-4 py-2 flex flex-wrap items-center justify-between gap-2 shrink-0 select-none">
+    <header class="h-14 bg-[#181818] border-b border-[#242424] px-6 flex items-center justify-between shrink-0 select-none">
       
       <!-- Left: Breadcrumbs -->
-      <div class="flex items-center gap-2 text-xs whitespace-nowrap">
+      <div class="flex items-center gap-3 text-xs">
         <button onclick="toggleSidebar('left-sidebar')" class="text-snow-textMuted hover:text-white transition-colors" title="Toggle Left Sidebar">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
         </button>
 
-        <span class="hidden xl:inline text-snow-textSubtle">/</span>
-        <span class="hidden xl:inline text-snow-textMuted font-medium">Math Lab</span>
         <span class="text-snow-textSubtle">/</span>
-        <span id="breadcrumb-current" class="text-white font-bold">1. Balance Point Finder</span>
+        <span class="text-snow-textMuted font-medium">Dashboards</span>
+        <span class="text-snow-textSubtle">/</span>
+        <span id="breadcrumb-current" class="text-white font-bold">Default</span>
       </div>
 
-      <!-- Right: Mode Toggles, Preset Selector & Theme Tools -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button id="ml-btn-mode-harness" onclick="window.toggleMlSimpleMode()" class="h-8 px-2.5 rounded-lg bg-sky-500/15 border border-sky-500/35 text-sky-300 hover:bg-sky-500/25 flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap" title="Switch between Simple Mode (3 guided tools) and Expert Mode (all 6 mathematical workstations)">
-          <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-          <span>Simple Mode · On</span>
-        </button>
-
+      <!-- Right: Preset Selector & Theme Tools -->
+      <div class="flex items-center gap-2.5">
         <!-- Preset Selector Dropdown -->
-        <div class="flex items-center gap-1.5 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2 py-1.5 text-xs">
-          <span class="hidden 2xl:inline text-snow-textMuted font-medium">Example:</span>
-          <select id="auto-preset-selector" onchange="onAutoPresetChanged()" class="bg-transparent text-white font-bold outline-none cursor-pointer max-w-[180px] truncate">
-            <option value="circle_hyperbola_2d" class="bg-[#202020]">2D Example: Two Intersecting Curves</option>
-            <option value="cubic_roots_1d" class="bg-[#202020]">1D Example: Finding Three Crossing Points</option>
-            <option value="folium_descartes_2d" class="bg-[#202020]">2D Example: Looped Curve (Folium)</option>
-            <option value="clebsch_surface_3d" class="bg-[#202020]">3D Example: Curved Surface</option>
-            <option value="sphere_plane_curve_3d" class="bg-[#202020]">3D Example: Sphere Sliced by a Plane</option>
-            <option value="hypersphere_4d" class="bg-[#202020]">4D Example: 3D Slice of a 4D Sphere</option>
-            <option value="macro_islm_4d" class="bg-[#202020]">Economics Example: I-Engine IS-LM Balance</option>
+        <div class="flex items-center gap-2 bg-[#202020] border border-[#2b2b2b] rounded-lg px-2.5 py-1.5 text-xs">
+          <span class="text-snow-textMuted font-medium">Preset:</span>
+          <select id="auto-preset-selector" onchange="onAutoPresetChanged()" class="bg-transparent text-white font-bold outline-none cursor-pointer">
+            <option value="circle_hyperbola_2d" class="bg-[#202020]">2D: Circle & Hyperbola</option>
+            <option value="cubic_roots_1d" class="bg-[#202020]">1D: Cubic Polynomial Roots</option>
+            <option value="folium_descartes_2d" class="bg-[#202020]">2D: Folium of Descartes</option>
+            <option value="clebsch_surface_3d" class="bg-[#202020]">3D: Clebsch Cubic Surface</option>
+            <option value="sphere_plane_curve_3d" class="bg-[#202020]">3D: Sphere & Plane Curve</option>
+            <option value="hypersphere_4d" class="bg-[#202020]">4D: Hypersphere (CAD)</option>
+            <option value="macro_islm_4d" class="bg-[#202020]">4D: Macroeconomic IS-LM</option>
           </select>
         </div>
 
@@ -778,16 +1259,16 @@
           <span id="ml-theme-label">Light Mode</span>
         </button>
 
-        <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recalculate Graph">
+        <button onclick="runAutoGraphNow()" class="h-8 w-8 rounded-lg bg-[#202020] border border-[#2b2b2b] grid place-items-center text-snow-textMuted hover:text-white transition-colors" title="Recompute">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         </button>
-        <a href="https://www.geogebra.org/3d" target="_blank" class="hidden sm:flex advanced-only h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white hover:border-[#383838] transition-colors font-medium text-xs items-center gap-1.5" title="Open GeoGebra 3D Calculator">
+        <a href="https://www.geogebra.org/3d" target="_blank" class="hidden sm:flex h-8 px-2.5 rounded-lg bg-[#202020] border border-[#2b2b2b] text-snow-textMuted hover:text-white hover:border-[#383838] transition-colors font-medium text-xs items-center gap-1.5" title="Open GeoGebra 3D Calculator">
           <svg class="h-3.5 w-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           <span>GeoGebra 3D ↗</span>
         </a>
 
-        <a href="/" class="hidden md:flex h-8 px-3 rounded-lg bg-white text-black hover:bg-slate-200 transition-colors font-bold text-xs items-center gap-1.5 shadow-sm">
-          <span>Simple Dashboard</span>
+        <a href="/" target="_blank" class="hidden md:flex h-8 px-3 rounded-lg bg-white text-black hover:bg-slate-200 transition-colors font-bold text-xs items-center gap-1.5 shadow-sm">
+          <span>I-Engine</span>
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
       </div>
@@ -799,12 +1280,79 @@
 
       <!-- ============================================================ WORKSTATION: DEFAULT  -->
       <div id="pane-autograph" class="workstation-pane space-y-6">
-        
-        <!-- Page Title inside dashboard: Balance Point Finder -->
-        <div class="flex flex-wrap items-center justify-between gap-3 select-none">
+
+        <!-- Statly Hero Report Banner ("December Report" Motif) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-5 statly-hero-card">
+            <div class="space-y-2">
+              <div class="statly-dot-halo">
+                <div class="statly-icon-orb">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                </div>
+                <div class="relative z-10 flex flex-wrap items-center gap-1.5">
+                  <span class="statly-tag"># Buchberger</span>
+                  <span class="statly-tag"># L² Hilbert</span>
+                </div>
+              </div>
+              <h2 class="text-lg font-extrabold tracking-tight text-white">Algebraic &amp; Hilbert Report</h2>
+              <p class="text-xs text-snow-textMuted leading-relaxed">
+                Analyze polynomial ideals, cylindrical algebraic decompositions, and orthonormal Hilbert projections in real time.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="button" onclick="typeof runAutoGraphNow==='function' && runAutoGraphNow()" class="statly-btn-primary rounded-xl px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                <span>Analyze This</span>
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </button>
+              <button type="button" onclick="typeof switchWorkstation==='function' && switchWorkstation('academy')" class="statly-btn-secondary rounded-xl px-4 py-2 text-xs font-semibold cursor-pointer">
+                Gröbner Academy
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bento-light-card p-5 flex flex-col justify-between">
+              <div class="statly-kpi-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700">Symbolic Curriculum</span>
+                <span class="text-xs tracking-widest text-slate-500">•••</span>
+              </div>
+              <div class="my-2">
+                <div class="text-2xl font-extrabold tracking-tight text-slate-950">26 Modules + Treatise</div>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <span class="statly-tag"># Algebra</span>
+                  <span class="statly-tag"># Functional Analysis</span>
+                </div>
+              </div>
+              <div>
+                <button type="button" onclick="typeof switchWorkstation==='function' && switchWorkstation('academy')" class="statly-trend-up cursor-pointer">↗ Explore Curriculum</button>
+              </div>
+            </div>
+            <div class="bento-light-card p-5 flex flex-col justify-between">
+              <div class="statly-kpi-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-700">Spectral &amp; Variety Bridge</span>
+                <span class="text-xs tracking-widest text-slate-500">•••</span>
+              </div>
+              <div class="my-2">
+                <div class="text-2xl font-extrabold tracking-tight text-slate-950">6 Workstations</div>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <span class="statly-tag"># Stickelberger</span>
+                  <span class="statly-tag"># Schrödinger</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="typeof switchWorkstation==='function' && switchWorkstation('hilbert')" class="statly-trend-up cursor-pointer">↗ Hilbert Space</button>
+                <a href="/" class="statly-trend-up">↗ Macro App</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Page Title inside dashboard: Autograph Workspace -->
+        <div class="flex items-center justify-between select-none">
           <div>
-            <h1 class="text-lg font-bold text-white tracking-tight">1. Balance Point Finder</h1>
-            <p class="text-xs text-snow-textSubtle">Draws your rules visually and pinpoints where everything balances together</p>
+            <h1 class="text-lg font-bold text-white tracking-tight">Autograph Workspace</h1>
+            <p class="text-xs text-snow-textSubtle">Polynomial Ideal Operations & Hilbert Space Analysis</p>
           </div>
           <div id="header-status-badge" class="flex items-center gap-2 rounded-lg bg-[#202020] border border-[#2b2b2b] px-3 py-1 text-xs font-mono font-semibold text-snow-blueAccent">
             <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
@@ -812,32 +1360,32 @@
           </div>
         </div>
 
-        <!-- ============================================================ TOP ROW: 4 METRIC CARDS + PROJECTIONS VS ACTUALS (EXPERT) -->
+        <!-- ============================================================ TOP ROW: 2x2 METRIC CARDS + PROJECTIONS VS ACTUALS -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
-          <!-- Left 2 Columns (Expands to 4 across in Simple Mode) -->
-          <div class="lg:col-span-7 simple-span-full grid grid-cols-1 sm:grid-cols-2 simple-cols-4 gap-4 select-none">
+          <!-- Left 2 Columns: 2x2 Bento Metric Grid (Matches exact pattern from I-Engine image!) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 select-none">
             
-            <!-- Metric 1: Variables Tracked (LIGHT CARD) -->
-            <div class="bento-light-card p-5 flex flex-col justify-between min-h-[10rem]">
+            <!-- Metric 1: Affine Dimension (LIGHT CARD in screenshot) -->
+                <div class="statly-kpi-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="bento-light-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Variables Tracked</span>
+                <span class="text-xs font-semibold text-slate-700">Affine Dimension</span>
                 <span class="text-[10px] font-mono text-slate-500 font-bold">\(N = 2\)</span>
               </div>
               <div>
                 <div id="metric-dim-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">\(\dim = 2\)</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>Unknown Quantities</span>
+                  <span>\(\mathbb{R}[x, y]\) Ring</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
-                <p class="text-[11px] leading-snug text-slate-700 mt-2"><strong>What this means:</strong> Number of adjustable knobs (such as x and y) tracked together.</p>
               </div>
             </div>
 
-            <!-- Metric 2: Active Rules (DARK CARD) -->
-            <div class="bento-card p-5 flex flex-col justify-between min-h-[10rem]">
+            <!-- Metric 2: Generating Ideal (DARK CARD in screenshot) -->
+            <div class="bento-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-snow-textMuted">Active Rules</span>
+                <span class="text-xs font-medium text-snow-textMuted">Generating Ideal</span>
                 <span class="text-[10px] font-mono text-snow-textSubtle">Ideal \(I\)</span>
               </div>
               <div>
@@ -846,15 +1394,14 @@
                   <span>Order: \(\operatorname{lex}\)</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
-                <p class="plain-help mt-2"><strong>What this means:</strong> Each equation adds one boundary that every valid answer must obey.</p>
               </div>
             </div>
 
-            <!-- Metric 3: Exact Balance Check (DARK CARD) -->
-            <div class="bento-card p-5 flex flex-col justify-between min-h-[10rem]">
+            <!-- Metric 3: Quotient Ring Dim (DARK CARD in screenshot) -->
+            <div class="bento-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-medium text-snow-textMuted">Exact Balance Check</span>
-                <span class="text-[10px] font-mono text-snow-textSubtle">Quotient Dim</span>
+                <span class="text-xs font-medium text-snow-textMuted">Quotient Ring Dim</span>
+                <span class="text-[10px] font-mono text-snow-textSubtle">Stickelberger</span>
               </div>
               <div>
                 <div id="metric-quotient-val" class="text-3xl font-extrabold text-white tracking-tight">\(\dim = 4\)</div>
@@ -862,30 +1409,29 @@
                   <span>Finite Spectrum</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
-                <p class="plain-help mt-2"><strong>What this means:</strong> Confirms there is a finite list of crossing points rather than a blur.</p>
               </div>
             </div>
 
-            <!-- Metric 4: Crossing Points Found (LIGHT CARD) -->
-            <div class="bento-light-card p-5 flex flex-col justify-between min-h-[10rem]">
+            <!-- Metric 4: Real Zero Locus (LIGHT CARD in screenshot) -->
+                <div class="statly-kpi-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="bento-light-card p-5 flex flex-col justify-between h-36">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-700">Crossing Points Found</span>
+                <span class="text-xs font-semibold text-slate-700">Real Zero Locus</span>
                 <span class="text-[10px] font-mono text-slate-500 font-bold">\(V(I)\)</span>
               </div>
               <div>
                 <div id="metric-roots-val" class="text-3xl font-extrabold text-slate-950 tracking-tight">\(4\) Roots</div>
                 <div class="flex items-center gap-1.5 text-xs font-bold text-slate-900 mt-1">
-                  <span>Balanced Points</span>
+                  <span>Isolated Witness</span>
                   <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
                 </div>
-                <p class="text-[11px] leading-snug text-slate-700 mt-2"><strong>What this means:</strong> Exact combinations where every equation agrees at the same time.</p>
               </div>
             </div>
 
           </div>
 
-          <!-- Right Column: Projections vs Actuals Stacked Bar Chart Card (Expert Mode) -->
-          <div class="lg:col-span-5 advanced-only bento-card p-5 flex flex-col justify-between h-[304px] overflow-hidden">
+          <!-- Right Column: Projections vs Actuals Stacked Bar Chart Card -->
+          <div class="lg:col-span-5 bento-card p-5 flex flex-col justify-between h-[304px] overflow-hidden">
             <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
               <h3 class="text-xs font-bold text-white">Projections vs Actuals</h3>
               <div class="flex items-center gap-3 text-[10px] font-medium text-snow-textMuted">
@@ -898,50 +1444,34 @@
 
         </div>
 
-        <!-- ============================================================ MIDDLE ROW: WIDE BALANCE LANDSCAPE CHART + CRITICAL ROOT WITNESSES (EXPERT) -->
+        <!-- ============================================================ MIDDLE ROW: WIDE ZERO LOCUS CHART + CRITICAL ROOT WITNESSES -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           
           <!-- Wide Chart Card: Zero Locus Manifold Viewport -->
-          <div class="lg:col-span-8 simple-span-full bento-card p-5 space-y-3">
+          <div class="lg:col-span-8 bento-card p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2b2b] pb-2.5">
               <div>
-                <h3 id="viewport-title" class="text-sm font-bold text-white">Balance Landscape Graph</h3>
-                <p id="viewport-subtitle" class="text-xs text-snow-textMuted">Visual plot of each rule and the simplified balance points</p>
+                <h3 id="viewport-title" class="text-sm font-bold text-white">Zero Locus Manifold</h3>
+                <p id="viewport-subtitle" class="text-xs text-snow-textMuted">Adaptive Zero Locus & Elimination Ideal</p>
               </div>
               <div class="flex items-center gap-4 text-xs">
                 <div class="flex items-center gap-1.5 font-medium text-white">
                   <span class="h-2 w-2 rounded-full bg-white"></span>
-                  <span>Rule Curve <b id="legend-current-val">\(f_1(x) = 0\)</b></span>
+                  <span>Generator <b id="legend-current-val">\(f_1(x) = 0\)</b></span>
                 </div>
                 <div class="flex items-center gap-1.5 font-medium text-snow-textMuted">
                   <span class="h-2 w-2 rounded-full bg-[#80b3ff]"></span>
-                  <span>Simplified Rule <b id="legend-prev-val">\(I_1 = \langle g_1 \rangle\)</b></span>
+                  <span>Elimination <b id="legend-prev-val">\(I_1 = \langle g_1 \rangle\)</b></span>
                 </div>
               </div>
             </div>
 
             <!-- Plotly Canvas for 2D/3D Variety and Curves -->
             <div id="plot-autograph-main" class="w-full h-[400px] rounded-xl overflow-hidden bg-[#181818]"></div>
-            <p class="plain-help"><strong>What this means:</strong> Wherever the white rule curve and the blue simplified curve intersect, both rules are balanced simultaneously — zero shortage, zero excess.</p>
-            <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-xs">
-              <summary class="px-3.5 py-2.5 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-snow-blueAccent">
-                <span>Ideal &amp; Gröbner Symbol Legend (Every Variable &amp; Parameter · 7 Entries)</span>
-                <span class="rolldown-arrow text-xs">▾</span>
-              </summary>
-              <div class="px-3.5 pb-3 pt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 text-[11px] text-snow-textMuted leading-snug">
-                <div><span class="font-bold text-white">\(x, y, z, w\):</span> Active system variables (adjustable coordinates or economic forces)</div>
-                <div><span class="font-bold text-white">\(N\), \(\dim\):</span> Ambient affine dimension (total variables tracked together)</div>
-                <div><span class="font-bold text-white">\(I = \langle f_1, \dots, f_s \rangle\):</span> Generating polynomial ideal (full rulebook of equations \(f_i = 0\))</div>
-                <div><span class="font-bold text-white">\(f_1(x) = 0\):</span> Primary input generator curve or surface from ideal \(I\)</div>
-                <div><span class="font-bold text-white">\(I_1 = \langle g_1 \rangle\):</span> Elimination ideal generated by reduced Gröbner polynomial \(g_1\) (eliminates earlier variables under \(\operatorname{lex}\))</div>
-                <div><span class="font-bold text-white">\(\dim(\mathbb{R}[x]/I)\):</span> Quotient ring vector-space dimension (finite count of isolated solutions)</div>
-                <div class="sm:col-span-2 lg:col-span-3"><span class="font-bold text-white">\(V(I)\):</span> Real zero locus / algebraic variety (all real points where every equation \(f_i \in I\) equals \(0\))</div>
-              </div>
-            </details>
           </div>
 
-          <!-- Side Card: Critical Root Witnesses (Expert Mode) -->
-          <div class="lg:col-span-4 advanced-only bento-card p-5 flex flex-col justify-between space-y-3">
+          <!-- Side Card: Critical Root Witnesses -->
+          <div class="lg:col-span-4 bento-card p-5 flex flex-col justify-between space-y-3">
             <div>
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
                 <h3 class="text-xs font-bold text-white">Critical Root Witnesses</h3>
@@ -1003,12 +1533,11 @@
           
           <div class="lg:col-span-7 bento-card p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Rule &amp; Equation Builder</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Equation Specification</span>
               <span id="var-count-badge" class="rounded-lg bg-[#181818] border border-[#2b2b2b] px-2.5 py-1 text-xs font-mono font-bold text-white">
                 \(N = 2\) Variables
               </span>
             </div>
-            <p class="plain-help"><strong>What this means:</strong> Each line is one rule that has to hold true. Want to test what happens if variables move? Edit any rule below and click <b>Generate Graph</b>.</p>
 
             <!-- Variables Input -->
             <div class="space-y-1.5">
@@ -1069,10 +1598,9 @@
           <div class="lg:col-span-5 space-y-5">
             <div class="bento-card p-5 space-y-2.5">
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Plain-English Solver Summary</h3>
-                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">Auto Engine</span>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Variety Diagnostics</h3>
+                <span class="text-[10px] font-mono text-snow-blueAccent font-bold">SymPy Engine</span>
               </div>
-              <p class="plain-help"><strong>What this means:</strong> Lists the simplified equations and exact coordinates of every crossing point found.</p>
               <div id="autograph-diagnostics" class="text-xs text-snow-textMuted space-y-2 font-medium">
                 <p>Generating graph...</p>
               </div>
@@ -1240,20 +1768,12 @@
                   </p>
                 </div>
 
-                <details class="var-rolldown rounded-xl bg-[#181818] text-xs border border-[#282828] text-snow-textMuted">
-                  <summary class="px-3.5 py-2.5 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-snow-blueAccent">
-                    <span>System Variables (Ring \(\mathbb{Q}[r, Y, E, G]\)) &amp; Structural Parameters (6 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3.5 pb-3 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    <div class="flex items-start gap-2"><span class="font-bold text-snow-blueAccent shrink-0">\(r\):</span> <span>Real interest rate (endogenous borrowing cost eliminated first by \(\operatorname{lex}\))</span></div>
-                    <div class="flex items-start gap-2"><span class="font-bold text-snow-blueAccent shrink-0">\(Y, Y^*(E, G)\):</span> <span>Real GDP / solved closed-form equilibrium economic output</span></div>
-                    <div class="flex items-start gap-2"><span class="font-bold text-snow-blueAccent shrink-0">\(E\):</span> <span>Energy price index (exogenous oil / natural gas shock variable)</span></div>
-                    <div class="flex items-start gap-2"><span class="font-bold text-snow-blueAccent shrink-0">\(G\):</span> <span>Government fiscal expenditure (public spending policy variable)</span></div>
-                    <div class="flex items-start gap-2"><span class="font-bold text-snow-blueAccent shrink-0">\(f_1, f_2\):</span> <span>Goods Market (IS) &amp; Money Market (LM) generator polynomials</span></div>
-                    <div class="flex items-start gap-2"><span class="font-bold text-snow-blueAccent shrink-0">\(I_1\):</span> <span>First elimination ideal (\(\langle f_1, f_2 \rangle \cap \mathbb{Q}[Y, E, G]\), purged of \(r\))</span></div>
-                  </div>
-                </details>
+                <div class="rounded-xl bg-[#181818] p-3.5 text-xs border border-[#282828] grid grid-cols-1 sm:grid-cols-2 gap-2 text-snow-textMuted">
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(r\):</span> <span>Real Interest Rate</span></div>
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(Y\):</span> <span>Real GDP / Aggregate Output</span></div>
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(E\):</span> <span>Energy Price Index</span></div>
+                  <div class="flex items-center gap-2"><span class="font-bold text-snow-blueAccent">\(G\):</span> <span>Government Expenditure</span></div>
+                </div>
 
                 <div class="text-xs text-snow-textMuted space-y-2 leading-relaxed pt-1">
                   <div class="font-bold text-white text-xs">Algebraic Formulation of the IS-LM Equilibrium:</div>
@@ -1267,21 +1787,9 @@
                       \[ f_2 = M - (k \cdot Y - a \cdot r) = 0 \]
                     </div>
                   </div>
-                  <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-[11px] text-snow-textMuted">
-                    <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-snow-blueAccent">
-                      <span>IS-LM Parameter Meanings (7 Parameters)</span>
-                      <span class="rolldown-arrow text-xs">▾</span>
-                    </summary>
-                    <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 leading-snug">
-                      <div><span class="font-bold text-white">\(c\):</span> Marginal propensity to consume (\(0 &lt; c &lt; 1\), household spending share of income)</div>
-                      <div><span class="font-bold text-white">\(I_0\):</span> Autonomous baseline private investment (constant baseline)</div>
-                      <div><span class="font-bold text-white">\(d \equiv h\):</span> Interest-rate sensitivity (elasticity) of private investment</div>
-                      <div><span class="font-bold text-white">\(b\):</span> Energy cost sensitivity parameter (GDP drag per unit of \(E\))</div>
-                      <div><span class="font-bold text-white">\(M\):</span> Real money supply fixed by central bank policy</div>
-                      <div><span class="font-bold text-white">\(k\):</span> Income sensitivity of money demand (cash per unit of \(Y\))</div>
-                      <div class="sm:col-span-2"><span class="font-bold text-white">\(a\):</span> Interest-rate sensitivity of money demand (liquidity preference parameter)</div>
-                    </div>
-                  </details>
+                  <p class="text-[11px] text-snow-textSubtle">
+                    (where \(c\) = MPC, \(b\) = energy sensitivity, \(d\) = interest elasticity of investment, \(M\) = money supply, \(k, a\) = liquidity sensitivities).
+                  </p>
                 </div>
 
                 <div class="text-xs text-snow-textMuted space-y-1.5 leading-relaxed pt-1">
@@ -1387,25 +1895,10 @@
                   \[ b_{\text{eff}}(t) = \frac{b_{\text{base}}}{1 + \lambda \cdot \ln\!\left(\max\left(1, \frac{E(t)}{E_0}\right)\right)} \]
                 </div>
                 <div class="text-[11px] text-snow-textSubtle leading-relaxed space-y-1">
+                  <div>\(\frac{E(t)}{E_0}\): Relative magnitude of the energy price shock.</div>
+                  <div>\(\lambda\): Structural adaptation / economic elasticity coefficient.</div>
                   <div><strong class="text-white">Mechanics:</strong> As prices surge (\(E(t) > E_0\)), the logarithmic denominator expands monotonically, continuously reducing effective sensitivity \(b_{\text{eff}}(t)\) and shielding the macroeconomy from linear collapse.</div>
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-[11px] text-snow-textMuted">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-sky-400">
-                    <span>Variable &amp; Parameter Meanings (11 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 leading-snug">
-                    <div><span class="font-bold text-white">\(L^2(\mathbb{R})\):</span> Hilbert space of finite-energy square-integrable continuous price paths</div>
-                    <div><span class="font-bold text-white">\(\langle f, g \rangle\):</span> Functional inner product comparing price trajectory \(f(t)\) against kernel \(g(t)\)</div>
-                    <div><span class="font-bold text-white">\(\delta(t - t_0)\):</span> Dirac delta distribution selecting the exact instantaneous value at time \(t_0\)</div>
-                    <div><span class="font-bold text-white">\(\psi(t)\):</span> Localized Morlet wavelet envelope (\(\pi^{-1/4}\) normalization, frequency \(\omega_0\), imaginary unit \(i\))</div>
-                    <div><span class="font-bold text-white">\(b_{\text{eff}}(t)\):</span> Time-varying adaptive energy drag coefficient at time \(t\)</div>
-                    <div><span class="font-bold text-white">\(b_{\text{base}}\):</span> Rigid unadapted baseline energy sensitivity (\(\lambda = 0\))</div>
-                    <div><span class="font-bold text-white">\(\lambda\):</span> Maximum Entropy (MaxEnt) structural adaptation elasticity</div>
-                    <div><span class="font-bold text-white">\(E(t), E_0\):</span> Spot energy price at time \(t\) vs. pre-shock baseline price \(E_0\)</div>
-                    <div class="sm:col-span-2"><span class="font-bold text-white">\(\max(1, E(t)/E_0)\):</span> One-sided shock threshold ensuring dampening activates only above baseline</div>
-                  </div>
-                </details>
               </div>
 
               <button onclick="switchWorkstation('hilbert');" class="w-full rounded-xl bg-[#2a2a2a] hover:bg-white hover:text-black text-white font-bold text-xs py-2.5 transition-all text-center">
@@ -1484,23 +1977,6 @@
                     If short-term realized volatility spikes beyond historical baseline levels (\(\Delta \sigma > \sigma_{\text{thresh}}\)), the system overrides the Hurst calculation and immediately triggers the defensive crisis regime.
                   </p>
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-[11px] text-snow-textMuted">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-amber-400">
-                    <span>Variable &amp; Parameter Meanings (10 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 leading-snug">
-                    <div><span class="font-bold text-white">\(H\):</span> Hurst exponent (\(0 &lt; H &lt; 1\)); \(H \ge 0.50\) signals smooth trend, \(H &lt; 0.50\) signals storm</div>
-                    <div><span class="font-bold text-white">\(n\):</span> Rolling trading-day window length</div>
-                    <div><span class="font-bold text-white">\(R(n)\):</span> Range of cumulative mean-adjusted return deviations over \(n\) days</div>
-                    <div><span class="font-bold text-white">\(S(n)\):</span> Empirical return standard deviation over \(n\) days</div>
-                    <div><span class="font-bold text-white">\(R(n)/S(n)\):</span> Rescaled range ratio measuring path persistence</div>
-                    <div><span class="font-bold text-white">\(\mathbb{E}[\cdot], \; C\):</span> Expected value across windows and scaling constant</div>
-                    <div><span class="font-bold text-white">\(\mathrm{VJI}\):</span> Volatility Jump Index ratio comparing fast vs. slow turbulence</div>
-                    <div><span class="font-bold text-white">\(\sigma_5, \; \sigma_{20}\):</span> Fast 5-day vs. 20-day baseline realized volatility</div>
-                    <div class="sm:col-span-2"><span class="font-bold text-white">\(\Delta\sigma &gt; \sigma_{\text{thresh}}\):</span> Volatility surge exceeding circuit-breaker threshold</div>
-                  </div>
-                </details>
               </div>
 
               <div class="pt-2 border-t border-[#282828] flex items-center justify-between text-[11px] text-snow-textSubtle">
@@ -1539,22 +2015,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-emerald-400 border border-[#282828] overflow-x-auto">
                   \[ \mathbf{w}_t = \mathbf{1}_{\text{Trend}} \begin{bmatrix} 1.0_{\text{SPY}} \\ 0.0_{\text{XLE}} \\ 0.0_{\text{BIL}} \end{bmatrix} + \mathbf{1}_{\text{Shock}} \begin{bmatrix} 0.0_{\text{SPY}} \\ 0.5_{\text{XLE}} \\ 0.5_{\text{BIL}} \end{bmatrix} \]
                 </div>
-
-                <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-[11px] text-snow-textMuted">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                    <span>Variable &amp; Parameter Meanings (7 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 leading-snug">
-                    <div><span class="font-bold text-white">\(\mathbf{w}_t\):</span> Portfolio allocation weight vector at day \(t\) (zero-lookahead signal from \(t-1\))</div>
-                    <div><span class="font-bold text-white">\(\mathbf{1}_{\text{Trend}}\):</span> Binary Regime Indicator (Heaviside Peace switch: \(1\) if \(H \ge 0.50\); else \(0\))</div>
-                    <div><span class="font-bold text-white">\(\mathbf{1}_{\text{Shock}}\):</span> Binary Regime Indicator (Heaviside Shock switch: \(1\) if \(H &lt; 0.50\); else \(0\))</div>
-                    <div><span class="font-bold text-white">\(\text{SPY}\):</span> S&amp;P 500 equity ETF (\(100\%\) weight during smooth Peace trends)</div>
-                    <div><span class="font-bold text-white">\(\text{XLE}\):</span> Energy Sector ETF (\(50\%\) inflation-hedge allocation during Shocks)</div>
-                    <div><span class="font-bold text-white">\(\text{BIL}\):</span> 1–3 Month US T-Bill ETF (\(50\%\) capital preservation shield during Shocks)</div>
-                    <div class="sm:col-span-2"><span class="font-bold text-white">\(Y^*(E, G)\):</span> Underlying stationary 3D Gröbner macro equilibrium manifold</div>
-                  </div>
-                </details>
 
                 <!-- Tactical Regime Allocation Flowchart -->
                 <div class="rounded-xl bg-[#141414] p-4 border border-[#282828] space-y-3">
@@ -1652,19 +2112,6 @@
                     </div>
                   </div>
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-[11px] text-snow-textMuted">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-snow-blueAccent">
-                    <span>Extension Variable &amp; Parameter Meanings (6 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 leading-snug">
-                    <div><span class="font-bold text-white">\(\lambda(t), \; \lambda_0\):</span> Dynamic time-varying adaptation rate vs. baseline calibration \(\lambda_0\)</div>
-                    <div><span class="font-bold text-white">\(\alpha\):</span> Shock-velocity accelerator sensitivity coefficient</div>
-                    <div><span class="font-bold text-white">\(\left|\frac{dE}{dt}\right|\):</span> Instantaneous speed (magnitude derivative) of energy price change</div>
-                    <div><span class="font-bold text-white">\(\gamma &gt; 1\):</span> Super-logarithmic exponent steepening dampening during tail crises</div>
-                    <div class="sm:col-span-2"><span class="font-bold text-white">\(1.5\):</span> Structural contract deadband threshold (\(50\%\) price jump required to trigger adaptation)</div>
-                  </div>
-                </details>
               </div>
 
               <div class="pt-2 border-t border-[#282828] flex items-center justify-between text-[11px] text-snow-textSubtle">
@@ -1779,18 +2226,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \[ f \in k[x_1, \dots, x_n] \implies f = \sum_{\alpha} c_\alpha \cdot x_1^{\alpha_1} \cdots x_n^{\alpha_n} \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-snow-blueAccent uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (4 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(k\):</span> Base number field (\(\mathbb{Q}, \mathbb{R}, \mathbb{C}\)) where division is valid</div>
-                    <div><span class="font-bold text-white">\(x_1, \dots, x_n\):</span> Independent unknown variables spanning \(n\) dimensions</div>
-                    <div><span class="font-bold text-white">\(\alpha = (\alpha_1, \dots, \alpha_n) \in \mathbb{Z}_{\ge 0}^n\):</span> Non-negative integer exponent tuple for each monomial term</div>
-                    <div><span class="font-bold text-white">\(c_\alpha \in k\):</span> Scalar coefficient weighting monomial \(x_1^{\alpha_1}\cdots x_n^{\alpha_n}\) in polynomial \(f\)</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Harvard Course:</div>
                   <a href="https://projects.iq.harvard.edu/algebra" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
@@ -1817,19 +2252,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \[ I = \langle f_1, \dots, f_s \rangle = \left\{ \sum_{i=1}^s h_i \cdot f_i \;\middle|\; h_i \in R \right\} \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-snow-blueAccent uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (7 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(R = k[x_1, \dots, x_n]\):</span> Ambient polynomial ring enclosing the rules</div>
-                    <div><span class="font-bold text-white">\(I\):</span> Polynomial ideal (complete set of all algebraic consequences of the rules)</div>
-                    <div><span class="font-bold text-white">\(f_1, \dots, f_s\):</span> Input generator polynomials defining equations \(f_i = 0\)</div>
-                    <div><span class="font-bold text-white">\(s\):</span> Total number of generating polynomials · <span class="font-bold text-white">\(r \in R, \; i \in I\):</span> Absorbing ring multiplier &amp; ideal element</div>
-                    <div><span class="font-bold text-white">\(h_1, \dots, h_s \in R\):</span> Arbitrary polynomial multipliers combined linearly with generators \(f_i\)</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Classic Reference:</div>
                   <a href="https://link.springer.com/book/10.1007/978-3-319-16721-3" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
@@ -1856,19 +2278,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \[ \operatorname{LM}(f) = x^\alpha \succ x^\beta \iff \text{first non-zero } (\alpha_i - \beta_i) > 0 \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-snow-blueAccent uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (5 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(f\):</span> Multivariate polynomial being sorted and divided</div>
-                    <div><span class="font-bold text-white">\(\operatorname{LM}(f)\):</span> Leading Monomial of \(f\) (highest-ranked variable power product)</div>
-                    <div><span class="font-bold text-white">\(x^\alpha, x^\beta\):</span> Two monomials with exponent tuples \(\alpha, \beta \in \mathbb{Z}_{\ge 0}^n\)</div>
-                    <div><span class="font-bold text-white">\(\succ\):</span> Monomial ordering relation (\(\operatorname{lex}\), \(\operatorname{grlex}\), or \(\operatorname{grevlex}\))</div>
-                    <div><span class="font-bold text-white">\(\alpha_i - \beta_i\):</span> Exponent difference on the \(i\)-th coordinate variable \(x_i\)</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Theory Guide:</div>
                   <a href="https://link.springer.com/book/10.1007/978-3-319-16721-3" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
@@ -1895,18 +2304,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \[ I_1 \subseteq I_2 \subseteq \dots \implies \exists N : I_N = I_{N+1} = \dots \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-snow-blueAccent uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (4 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(R\):</span> Base Noetherian coefficient ring (every ideal in \(R\) is finitely generated)</div>
-                    <div><span class="font-bold text-white">\(R[x_1, \dots, x_n]\):</span> Polynomial extension ring over \(R\) in \(n\) variables</div>
-                    <div><span class="font-bold text-white">\(I_1 \subseteq I_2 \subseteq \dots\):</span> Nested ascending chain of growing polynomial ideals</div>
-                    <div><span class="font-bold text-white">\(N\):</span> Finite stabilization step index where the chain stops growing (finite Gröbner termination)</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Graduate Algebra:</div>
                   <a href="https://link.springer.com/book/10.1007/978-1-4612-5350-1" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
@@ -1933,18 +2330,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \[ V(I) = \left\{ p \in \mathbb{R}^n \;\middle|\; f(p) = 0, \; \forall f \in I \right\} \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-snow-blueAccent uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (4 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(V(I)\):</span> Real algebraic variety (geometric curve, surface, or discrete point set of solutions)</div>
-                    <div><span class="font-bold text-white">\(p = (x_1, \dots, x_n) \in \mathbb{R}^n\):</span> Coordinate point in real \(n\)-dimensional space</div>
-                    <div><span class="font-bold text-white">\(n\):</span> Dimension of ambient real coordinate space (\(\mathbb{R}^2, \mathbb{R}^3, \dots\))</div>
-                    <div><span class="font-bold text-white">\(f \in I, \; f(p) = 0\):</span> Every rule polynomial \(f\) in ideal \(I\) evaluates to zero at point \(p\)</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Algebraic Geometry:</div>
                   <a href="https://link.springer.com/book/10.1007/978-3-642-37956-7" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
@@ -1974,21 +2359,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-snow-blueAccent border border-[#282828] overflow-x-auto">
                   \[ S(f_i, f_j) = \frac{\operatorname{lcm}(\operatorname{LM}(f_i), \operatorname{LM}(f_j))}{\operatorname{LT}(f_i)} f_i - \frac{\operatorname{lcm}(\operatorname{LM}(f_i), \operatorname{LM}(f_j))}{\operatorname{LT}(f_j)} f_j, \qquad \overline{S(f_i, f_j)}^G = 0 \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-snow-blueAccent uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (7 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(G = \{g_1, \dots, g_t\}\):</span> Canonical Gröbner basis of ideal \(I\)</div>
-                    <div><span class="font-bold text-white">\(f_i, f_j\):</span> Any pair of generator polynomials tested for leading-term overlap</div>
-                    <div><span class="font-bold text-white">\(S(f_i, f_j)\):</span> S-polynomial (syzygy pair subtracting scaled \(f_i, f_j\) to cancel leading terms)</div>
-                    <div><span class="font-bold text-white">\(\operatorname{LM}(f_i)\):</span> Leading Monomial of \(f_i\) (monomial without scalar coefficient)</div>
-                    <div><span class="font-bold text-white">\(\operatorname{LT}(f_i)\):</span> Leading Term of \(f_i\) (\(\operatorname{LC}(f_i) \cdot \operatorname{LM}(f_i)\), coefficient times monomial)</div>
-                    <div><span class="font-bold text-white">\(\operatorname{lcm}(\cdot, \cdot)\):</span> Least common multiple of two leading monomials</div>
-                    <div><span class="font-bold text-white">\(\overline{S(f_i, f_j)}^G\):</span> Remainder after multivariate polynomial division by basis \(G\) (\(0\) proves completion)</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Original Paper:</div>
                   <a href="https://link.springer.com/article/10.1007/BF01201886" target="_blank" class="text-snow-blueAccent hover:underline flex items-center gap-1">
@@ -2465,18 +2835,6 @@
                 <div class="rounded-xl bg-[#181818] p-3.5 text-xs text-amber-400 border border-[#282828] overflow-x-auto">
                   \[ Y^*(E, G) = \frac{a \cdot M + h \cdot G - h \cdot b_{\text{eff}} \cdot E}{h(1-c) + a \cdot k}, \qquad \text{IS-LM Gröbner Elimination} \]
                 </div>
-                <details class="var-rolldown rounded-xl bg-[#181818] text-[11px] text-snow-textMuted border border-[#282828]">
-                  <summary class="px-3 py-2 cursor-pointer select-none flex items-center justify-between font-bold text-amber-400 uppercase tracking-wider text-[10px]">
-                    <span>Variable &amp; Parameter Meanings (10 Symbols)</span>
-                    <span class="rolldown-arrow text-xs">▾</span>
-                  </summary>
-                  <div class="px-3 pb-2.5 pt-2 space-y-1 leading-snug">
-                    <div><span class="font-bold text-white">\(Y^*(E, G)\):</span> Solved equilibrium Real GDP output · <span class="font-bold text-white">\(r\):</span> Real interest rate (eliminated via Gröbner ordering)</div>
-                    <div><span class="font-bold text-white">\(E\):</span> Energy price index · <span class="font-bold text-white">\(G\):</span> Government fiscal spending · <span class="font-bold text-white">\(M\):</span> Real money supply</div>
-                    <div><span class="font-bold text-white">\(c\):</span> Marginal propensity to consume · <span class="font-bold text-white">\(h\):</span> Interest-rate sensitivity of investment</div>
-                    <div><span class="font-bold text-white">\(b_{\text{eff}}\):</span> Effective energy drag after firm adaptation · <span class="font-bold text-white">\(k, a\):</span> Income &amp; interest-rate sensitivities of money demand</div>
-                  </div>
-                </details>
                 <div class="pt-1 text-[11px] text-snow-textSubtle space-y-1">
                   <div class="font-bold text-white">Curated Free Resources:</div>
                   <a href="https://www.youtube.com/playlist?list=PL6zzGYGhbWrPaI-op1UfNl0uDglxdkaOB" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1">
@@ -2504,16 +2862,14 @@
 
       <!-- ============================================================ WORKSTATION 2: GRÖBNER & 3D VARIETIES -->
       <div id="pane-grobner" class="workstation-pane hidden space-y-6">
-
-        <div class="bento-card p-6 space-y-3">
+        <div class="bento-card p-6">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-snow-textSubtle">3. 3D Balance Landscape · Step-by-Step Rule Simplifier</span>
-              <h2 class="text-xl font-extrabold text-white">Untangling Equations &amp; Exploring 3D Solution Surfaces</h2>
-              <p class="plain-help mt-1"><strong>What this means:</strong> Shows how the solver simplifies complicated equations without changing the answers, while drawing the 3D surface of valid solutions.</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-snow-textSubtle">Monomial Orderings &amp; Elimination Theory</span>
+              <h2 class="text-xl font-extrabold text-white">Interactive Buchberger Algorithm &amp; Real Variety</h2>
             </div>
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-snow-textMuted">Sort Rule:</span>
+              <span class="text-xs font-bold text-snow-textMuted">Order:</span>
               <div class="inline-flex rounded-lg bg-[#181818] border border-[#282828] p-0.5 text-xs">
                 <button id="order-lex" onclick="setOrder('lex')" class="px-3 py-1 rounded-md bg-[#2a2a2a] font-bold text-white shadow-sm">lex</button>
                 <button id="order-grlex" onclick="setOrder('grlex')" class="px-3 py-1 rounded-md font-medium text-snow-textMuted">grlex</button>
@@ -2524,28 +2880,12 @@
               </button>
             </div>
           </div>
-          <details class="var-rolldown rounded-xl bg-[#181818] border border-[#282828] text-[11px] text-snow-textMuted">
-            <summary class="px-3.5 py-2.5 cursor-pointer select-none flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-snow-blueAccent">
-              <span>Meaning of Every Variable, Parameter &amp; Symbol Below (7 Entries)</span>
-              <span class="rolldown-arrow text-xs">▾</span>
-            </summary>
-            <div class="px-3.5 pb-3 pt-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-1.5 leading-snug">
-              <div><span class="font-bold text-white">\(x, y, z\):</span> Active 3D system variables (coordinates or economic factors such as \(E, G, Y\))</div>
-              <div><span class="font-bold text-white">\(I = \langle f_1, \dots, f_s \rangle\):</span> Input polynomial ideal generated by setting every equation \(f_i = 0\)</div>
-              <div><span class="font-bold text-white">Sort Rule (\(\operatorname{lex} / \operatorname{grlex} / \operatorname{grevlex}\)):</span> Monomial ordering deciding variable elimination priority (\(\operatorname{lex}\): alphabetical \(x \succ y \succ z\); \(\operatorname{grlex}\): total degree then \(\operatorname{lex}\); \(\operatorname{grevlex}\): total degree then reverse last power)</div>
-              <div><span class="font-bold text-white">\(S(f_i, f_j)\):</span> Buchberger S-polynomial cancelling the leading terms of pair \((f_i, f_j)\)</div>
-              <div><span class="font-bold text-white">\(\overline{S}^G\):</span> Remainder of dividing \(S(f_i, f_j)\) by current basis \(G\) (\(\overline{S}^G = 0\) confirms redundancy)</div>
-              <div><span class="font-bold text-white">\(G = \{g_1, g_2, \dots\}\):</span> Reduced Gröbner basis (unique, minimal, monic sorted form of \(I\))</div>
-              <div class="md:col-span-2 lg:col-span-3"><span class="font-bold text-white">\(V(I) \subset \mathbb{R}^3\):</span> 3D real algebraic variety — every \((x, y, z)\) coordinate solving all polynomials in \(I\) (and \(G\)) equal to zero</div>
-            </div>
-          </details>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 space-y-5">
             <div class="bento-card p-5 space-y-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Input Rules (Polynomial Ideal \(I\))</h3>
-              <p class="plain-help"><strong>What this means:</strong> List the knobs (<code class="font-mono">x, y, z</code>) and equations whose zero-surface you want to visualize.</p>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">Generators of Ideal \(I\)</h3>
               <div class="space-y-2">
                 <label class="text-xs font-medium text-snow-textMuted">Variables:</label>
                 <input id="input-variables" type="text" value="x, y, z" class="snow-input w-full font-mono font-bold" />
@@ -2575,11 +2915,10 @@
                 </div>
               </div>
               <div class="pt-2 border-t border-[#2b2b2b]">
-                <h4 class="text-[11px] font-bold uppercase text-snow-textMuted mb-1.5">Sorted Rulebook (Reduced Gröbner Basis \(G\)):</h4>
+                <h4 class="text-[11px] font-bold uppercase text-snow-textMuted mb-1.5">Reduced Gröbner Basis \(G\):</h4>
                 <div id="reduced-basis-list" class="rounded-lg bg-[#181818] text-emerald-400 p-3 font-mono text-xs overflow-x-auto border border-[#282828]">
                   Computing basis...
                 </div>
-                <p class="plain-help mt-2"><strong>What this means:</strong> The green equations give the cleanest equivalent form of your original rulebook.</p>
               </div>
             </div>
           </div>
@@ -2587,11 +2926,10 @@
           <div class="lg:col-span-7 space-y-5">
             <div class="bento-card p-5 space-y-3">
               <div class="flex items-center justify-between border-b border-[#2b2b2b] pb-2">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">3D Balance Surface \(V(I) \subset \mathbb{R}^3\)</h3>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-snow-textMuted">3D Real Variety \(V(I) \subset \mathbb{R}^3\)</h3>
                 <button onclick="loadVariety3D()" class="rounded-lg bg-white text-black px-3 py-1 text-xs font-bold">Refresh 3D</button>
               </div>
               <div id="plot-variety-3d" class="w-full h-[480px] rounded-xl overflow-hidden bg-[#181818]"></div>
-              <p class="plain-help"><strong>What this means:</strong> Every shaded point on this 3D shape is a triple <code class="font-mono">(x, y, z)</code> that solves all input polynomials equal to zero. Drag to rotate or scroll to zoom.</p>
             </div>
           </div>
         </div>
@@ -2884,20 +3222,13 @@
     let currentSliceValues = {};
 
     const WORKSTATION_NAMES = {
-      'autograph': '1. Balance Point Finder',
-      'academy': '2. Plain-English Academy',
-      'grobner': '3. 3D Balance Landscape',
+      'autograph': 'Default',
+      'academy': 'Gröbner Academy',
+      'grobner': 'Gröbner 3D Varieties',
       'hilbert': 'Hilbert Space L²',
       'spectral': 'Quantum Spectra',
       'bridge': 'Algebraic Bridge'
     };
-
-    document.addEventListener("toggle", (e) => {
-      const target = e.target;
-      if (target && target.classList && target.classList.contains("var-rolldown") && target.open && window.renderMathSafely) {
-        window.renderMathSafely(target);
-      }
-    }, true);
 
     function updateMlThemeUI(isLight) {
       const icon = document.getElementById("ml-theme-icon");
@@ -2935,17 +3266,17 @@
         zeroCol: isLight ? "rgba(15, 23, 42, 0.16)" : "rgba(255, 255, 255, 0.14)",
         textCol: isLight ? "#475569" : "#8E8E93",
         primaryLine: isLight ? "#0F172A" : "#FFFFFF",
-        accentLine: isLight ? "#0284C7" : "#A8C5DA",
-        accentSoft: isLight ? "rgba(2, 132, 199, 0.14)" : "rgba(168, 197, 218, 0.16)",
-        barActual: isLight ? "#CBD5E1" : "#334155",
-        barProj: isLight ? "#0284C7" : "#A8C5DA",
+        accentLine: isLight ? "#4F46E5" : "#818CF8",
+        accentSoft: isLight ? "rgba(79, 70, 229, 0.14)" : "rgba(99, 102, 241, 0.18)",
+        barActual: isLight ? "#E2E8F0" : "#2A3142",
+        barProj: isLight ? "#4F46E5" : "#6366F1",
         mintLine: isLight ? "#059669" : "#34D399",
         mintSoft: isLight ? "rgba(5, 150, 105, 0.14)" : "rgba(52, 211, 153, 0.16)",
-        roseLine: isLight ? "#E11D48" : "#FF6B6B",
-        roseSoft: isLight ? "rgba(225, 29, 72, 0.12)" : "rgba(255, 107, 107, 0.12)",
-        dotFill: isLight ? "#0284C7" : "#EBF5FA",
-        dotBorder: isLight ? "#FFFFFF" : "#A8C5DA",
-        sceneBg: isLight ? "#EEF2F6" : "#161618",
+        roseLine: isLight ? "#DC2626" : "#F87171",
+        roseSoft: isLight ? "rgba(220, 38, 38, 0.12)" : "rgba(248, 113, 113, 0.14)",
+        dotFill: isLight ? "#4F46E5" : "#818CF8",
+        dotBorder: isLight ? "#FFFFFF" : "#C7D2FE",
+        sceneBg: isLight ? "#F5F6FA" : "#131622",
         sceneGrid: isLight ? "rgba(15, 23, 42, 0.09)" : "rgba(255, 255, 255, 0.08)",
         font: { family: '"Plus Jakarta Sans", Inter, sans-serif', size: 11, color: isLight ? "#475569" : "#8E8E93" },
         hoverlabel: {
@@ -2980,66 +3311,46 @@
       refreshAllMlChartsTheme();
     };
 
-    window.toggleMlSimpleMode = function() {
-      const isSimple = document.body.classList.toggle("simple-mode");
-      const headerBtn = document.getElementById("ml-btn-mode-harness");
-      const sidebarBtn = document.getElementById("ml-sidebar-mode-action");
-      if (headerBtn) {
-        headerBtn.innerHTML = isSimple
-          ? '<span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span><span>Simple Mode · On</span>'
-          : '<span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span><span>Expert Mode · All 6 Tabs</span>';
-      }
-      if (sidebarBtn) {
-        sidebarBtn.textContent = isSimple ? "Show Expert Tabs (6)" : "Return to Simple Mode (3)";
-      }
-      if (isSimple) {
-        const activeExpert = ["hilbert", "spectral", "bridge"].some(t => {
-          const p = document.getElementById("pane-" + t);
-          return p && !p.classList.contains("hidden");
-        });
-        if (activeExpert) switchWorkstation("autograph");
-      }
-      const vt = document.getElementById("viewport-title");
-      const vs = document.getElementById("viewport-subtitle");
-      if (vt && vs && mlPlotCache.auto) {
-        vt.textContent = isSimple ? "Balance Landscape Graph" : "Zero Locus Manifold";
-        vs.textContent = isSimple
-          ? `${mlPlotCache.auto.dimension || 2}D Balance Map · Curves meet where all rules agree`
-          : `${mlPlotCache.auto.dimension || 2}D Viewport: ${mlPlotCache.auto.mode || ""}`;
-      }
-      setTimeout(() => {
-        ["plot-autograph-main", "plot-projections-bar", "plot-mini-location", "plot-variety-3d"].forEach(id => {
-          const el = document.getElementById(id);
-          if (el && el.data && window.Plotly) {
-            try { Plotly.Plots.resize(el); } catch (e) {}
-          }
-        });
-      }, 60);
-    };
-
-    window.toggleMlHarnessExplainer = function() {
-      const body = document.getElementById("ml-body-harness-explainer");
-      const headerBtn = document.getElementById("ml-btn-harness-explainer");
-      const cardBtn = document.getElementById("ml-btn-toggle-explainer-card");
-      if (!body) return;
-      const isHidden = body.classList.toggle("hidden");
-      if (headerBtn) {
-        headerBtn.textContent = isHidden ? "Show Plain-English Guide" : "Hide Plain-English Guide";
-      }
-      if (cardBtn) {
-        cardBtn.textContent = isHidden ? "Expand Guide ▼" : "Hide Guide ▲";
-      }
-    };
-
     (function initMlTheme() {
       try {
         const saved = localStorage.getItem("iengine_theme");
-        if (saved === "light") {
+        const isLight = saved !== "dark";
+        if (isLight) {
           document.body.classList.add("light-mode");
-          window.addEventListener("DOMContentLoaded", () => updateMlThemeUI(true));
+        } else {
+          document.body.classList.remove("light-mode");
         }
+        window.addEventListener("DOMContentLoaded", () => updateMlThemeUI(isLight));
       } catch (e) {}
     })();
+
+  // Statly Sidebar Instant Filter & '/' or 'F' Shortcut
+  window.filterSidebarNav = function(query) {
+    const q = (query || "").trim().toLowerCase();
+    const items = document.querySelectorAll("aside .sidebar-pill, aside .snow-nav-item");
+    items.forEach(el => {
+      const txt = (el.textContent || "").toLowerCase();
+      if (!q || txt.includes(q)) {
+        el.style.display = "";
+      } else {
+        el.style.display = "none";
+      }
+    });
+  };
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    const isTyping = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
+    if (isTyping) return;
+    if ((e.key === "/" || e.key.toLowerCase() === "f") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const inp = document.getElementById("statly-nav-search");
+      if (inp) {
+        e.preventDefault();
+        inp.focus();
+        inp.select();
+      }
+    }
+  });
+
 
     
     // ================================================================ CLIENT-SIDE ANALYTICAL EDGE SIMULATION ENGINE
@@ -3990,12 +4301,9 @@
     function renderAutoGraphResult(data) {
       mlPlotCache.auto = data;
       const t = getMlPlotTheme();
-      const isSimple = document.body.classList.contains("simple-mode");
       document.getElementById("header-badge-text").textContent = data.badge_text || "Graph Active";
-      document.getElementById("viewport-title").textContent = isSimple ? "Balance Landscape Graph" : "Zero Locus Manifold";
-      document.getElementById("viewport-subtitle").textContent = isSimple
-        ? `${data.dimension}D Balance Map · Curves meet where all rules agree`
-        : `${data.dimension}D Viewport: ${data.mode}`;
+      document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
+      document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Viewport: ${data.mode}`;
 
       const diagBox = document.getElementById("autograph-diagnostics");
       const cadPanel = document.getElementById("cad-results-panel");
@@ -4183,10 +4491,8 @@
         rootsMetric.textContent = `${data.dimension}D Slice`;
         quotientMetric.textContent = `dim ${data.dimension * 2}`;
 
-        document.getElementById("viewport-title").textContent = isSimple ? "Balance Landscape Graph" : "Zero Locus Manifold";
-        document.getElementById("viewport-subtitle").textContent = isSimple
-          ? `${data.dimension}D Balance Slice · Curves meet where all rules agree`
-          : `${data.dimension}D Cross-Section`;
+        document.getElementById("viewport-title").textContent = "Zero Locus Manifold";
+        document.getElementById("viewport-subtitle").textContent = `${data.dimension}D Cross-Section`;
 
         diagBox.innerHTML = `
           <p><b>Total Dimensions:</b> <span class="font-bold text-white">${data.dimension}D</span></p>

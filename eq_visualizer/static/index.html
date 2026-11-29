@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Equation Visual Engine · Lexicographic &amp; GeoGebra 3D Studio</title>
+
+  <!-- Core Stack: Tailwind CSS, Plotly WebGL, GeoGebra Embed API, KaTeX, Inter/Jakarta -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script src="https://www.geogebra.org/apps/deployggb.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.__onKatexReady && window.__onKatexReady()"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            brand: {
+              blue: '#2563eb',
+              blueHover: '#1d4ed8',
+              ink: '#0f172a',
+              muted: '#64748b',
+              line: '#e2e8f0',
+              canvas: '#f4f6f9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 12% 0%, #eef4ff 0%, #f5f7fa 45%, #f8fafc 100%);
+      color: #0f172a;
+      margin: 0;
+    }
+
+    /* See-Through Glass Cards & Accordion Bars */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .acc-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.92);
+      border-radius: 0.6rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .acc-card:hover {
+      border-color: #cbd5e1;
+    }
+    .acc-card.is-collapsed {
+      background: rgba(255, 255, 255, 0.68);
+      box-shadow: none;
+    }
+    .acc-card.is-collapsed > .panel-header {
+      border-bottom-color: transparent !important;
+    }
+
+    .ui-input {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid #cbd5e1;
+      border-radius: 0.4rem;
+      color: #0f172a;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ui-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+    }
+
+    /* Normal Standard Textbook Mathematics Typography */
+    .math-formula {
+      font-family: "KaTeX_Main", "Cambria Math", "Times New Roman", serif;
+      font-size: 1.03rem;
+      line-height: 1.5;
+      color: #0f172a;
+    }
+    .math-formula-lg {
+      font-family: "KaTeX_Main", "Cambria Math", "Times New Roman", serif;
+      font-size: 1.1rem;
+      line-height: 1.55;
+      color: #0f172a;
+    }
+    .katex {
+      font-size: 1.04em !important;
+      color: #0f172a;
+    }
+    .katex-display {
+      margin: 0.25rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.1rem 0;
+    }
+
+    /* Step Overview Banner */
+    .step-overview-box {
+      background: linear-gradient(90deg, rgba(239, 246, 255, 0.92) 0%, rgba(248, 250, 252, 0.92) 100%);
+      border-top: 1px solid #dbeafe;
+      border-bottom: 1px solid #dbeafe;
+    }
+
+    /* Compact Soft Pills */
+    .pill-green {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #047857;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-blue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    /* Status Dots */
+    .status-dot-pass {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: #dcfce7; color: #059669; font-weight: 700; font-size: 11px;
+    }
+    .status-dot-solid-pass {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: #10b981; color: #ffffff; font-weight: 700; font-size: 11px;
+    }
+    .status-dot-warn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: #f59e0b; color: #ffffff; font-weight: 700; font-size: 11px;
+    }
+    .status-dot-fail {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: #ef4444; color: #ffffff; font-weight: 700; font-size: 10px;
+    }
+    .status-dot-neutral {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 9999px;
+      background: #e2e8f0; color: #64748b; font-weight: 700; font-size: 11px;
+    }
+
+    .panel-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 0.35rem;
+      border: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.9);
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .panel-toggle-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .panel-overview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 0.35rem;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .panel-overview-btn:hover,
+    .panel-overview-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 9999px;
+      background: #2563eb;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+      cursor: grab;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+  </style>
+  <style id="statly-design-system">
+    /* =====================================================================
+       STATLY (10AMSTUDIO) INDIGO-SLATE DESIGN SYSTEM (LIGHT & DARK MODES)
+       ===================================================================== */
+    :root {
+      --st-canvas: #0D0F17;
+      --st-sidebar: #131622;
+      --st-header: rgba(19, 22, 34, 0.88);
+      --st-card: #171B26;
+      --st-card-hover: #1D2231;
+      --st-highlight: #1A1F2E;
+      --st-well: #11141E;
+      --st-well-elevated: #1E2434;
+      --st-border: rgba(255, 255, 255, 0.08);
+      --st-border-strong: rgba(255, 255, 255, 0.16);
+      --st-text: #F9FAFB;
+      --st-text-secondary: #D1D5DB;
+      --st-text-muted: #9CA3AF;
+      --st-text-subtle: #6B7280;
+      --st-indigo: #6366F1;
+      --st-indigo-hover: #818CF8;
+      --st-indigo-soft: rgba(99, 102, 241, 0.14);
+      --st-indigo-border: rgba(99, 102, 241, 0.34);
+      --st-indigo-ink: #C7D2FE;
+      --st-bar-soft: rgba(99, 102, 241, 0.14);
+      --st-bar-peak-border: rgba(129, 140, 248, 0.55);
+      --st-pill-up-bg: rgba(99, 102, 241, 0.14);
+      --st-pill-up-border: rgba(129, 140, 248, 0.45);
+      --st-pill-up-text: #C7D2FE;
+      --st-pill-dn-bg: rgba(239, 68, 68, 0.14);
+      --st-pill-dn-border: rgba(248, 113, 113, 0.45);
+      --st-pill-dn-text: #FCA5A5;
+      --st-active-bar: #6366F1;
+      --st-active-bg: rgba(99, 102, 241, 0.12);
+      --st-shadow-card: 0 8px 24px -16px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      --st-shadow-btn: 0 2px 10px rgba(99, 102, 241, 0.36);
+    }
+
+    body.light-mode {
+      --st-canvas: #F5F6FA;
+      --st-sidebar: #F8F9FC;
+      --st-header: rgba(255, 255, 255, 0.90);
+      --st-card: #FFFFFF;
+      --st-card-hover: #FCFCFD;
+      --st-highlight: #FFFFFF;
+      --st-well: #F8F9FC;
+      --st-well-elevated: #F1F3F9;
+      --st-border: #EAECF0;
+      --st-border-strong: #D0D5DD;
+      --st-text: #101828;
+      --st-text-secondary: #344054;
+      --st-text-muted: #667085;
+      --st-text-subtle: #98A2B3;
+      --st-indigo: #4F46E5;
+      --st-indigo-hover: #4338CA;
+      --st-indigo-soft: #F4F3FF;
+      --st-indigo-border: #E0E7FF;
+      --st-indigo-ink: #4338CA;
+      --st-bar-soft: rgba(99, 102, 241, 0.10);
+      --st-bar-peak-border: rgba(79, 70, 229, 0.48);
+      --st-pill-up-bg: #F4F3FF;
+      --st-pill-up-border: #C7D2FE;
+      --st-pill-up-text: #4F46E5;
+      --st-pill-dn-bg: #FEF2F2;
+      --st-pill-dn-border: #FECACA;
+      --st-pill-dn-text: #DC2626;
+      --st-active-bar: #101828;
+      --st-active-bg: #FFFFFF;
+      --st-shadow-card: 0 1px 3px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.02);
+      --st-shadow-btn: 0 2px 8px rgba(79, 70, 229, 0.24);
+    }
+
+    /* Global Canvas & Typography */
+    body {
+      background: var(--st-canvas) !important;
+      color: var(--st-text) !important;
+      font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    /* Sidebar & Header Chrome */
+    aside#app-sidebar,
+    aside#left-sidebar {
+      background-color: var(--st-sidebar) !important;
+      border-right: 1px solid var(--st-border) !important;
+    }
+    header, header.glass-header {
+      background-color: var(--st-header) !important;
+      border-bottom: 1px solid var(--st-border) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    main, .flex-1.bg-\[\#141414\] {
+      background-color: var(--st-canvas) !important;
+    }
+
+    /* Unified 16px Crisp Cards */
+    .snow-card,
+    .bento-card,
+    .acc-card {
+      background: var(--st-card) !important;
+      border: 1px solid var(--st-border) !important;
+      border-radius: 16px !important;
+      box-shadow: var(--st-shadow-card) !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .snow-card:hover,
+    .bento-card:hover,
+    .acc-card:hover {
+      border-color: var(--st-border-strong) !important;
+    }
+
+    /* Highlight KPI Cards with Subtle Lavender Top Wash + Adaptive Dark Contrast */
+    .snow-card-highlight,
+    .bento-light-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.12) 0%, var(--st-highlight) 58%) !important;
+      border: 1px solid rgba(99, 102, 241, 0.28) !important;
+      border-radius: 16px !important;
+      color: var(--st-text) !important;
+      box-shadow: var(--st-shadow-card) !important;
+    }
+    body.light-mode .snow-card-highlight,
+    body.light-mode .bento-light-card {
+      background: linear-gradient(180deg, rgba(244, 243, 255, 0.55) 0%, #FFFFFF 55%) !important;
+      border: 1px solid var(--st-border) !important;
+      color: #101828 !important;
+    }
+    .snow-card-highlight *,
+    .bento-light-card * {
+      color: inherit;
+    }
+    /* Fix dark-mode readability for utility classes inside highlight cards */
+    body:not(.light-mode) .snow-card-highlight .text-slate-950,
+    body:not(.light-mode) .snow-card-highlight .text-slate-900,
+    body:not(.light-mode) .snow-card-highlight .text-slate-800,
+    body:not(.light-mode) .bento-light-card .text-slate-950,
+    body:not(.light-mode) .bento-light-card .text-slate-900,
+    body:not(.light-mode) .bento-light-card .text-slate-800 {
+      color: #F9FAFB !important;
+    }
+    body:not(.light-mode) .snow-card-highlight .text-slate-700,
+    body:not(.light-mode) .snow-card-highlight .text-zinc-700,
+    body:not(.light-mode) .snow-card-highlight .text-zinc-600,
+    body:not(.light-mode) .snow-card-highlight .text-slate-500,
+    body:not(.light-mode) .bento-light-card .text-slate-700,
+    body:not(.light-mode) .bento-light-card .text-slate-500 {
+      color: #CBD5E1 !important;
+    }
+    body:not(.light-mode) .snow-card-highlight .bg-black\/5,
+    body:not(.light-mode) .bento-light-card .bg-black\/5 {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      color: #E0E7FF !important;
+    }
+    body:not(.light-mode) .snow-card-highlight .katex,
+    body:not(.light-mode) .bento-light-card .katex {
+      color: #F9FAFB !important;
+    }
+    body.light-mode .snow-card-highlight .text-slate-950,
+    body.light-mode .bento-light-card .text-slate-950 {
+      color: #101828 !important;
+    }
+    body.light-mode .snow-card-highlight .text-slate-900,
+    body.light-mode .snow-card-highlight .text-slate-800,
+    body.light-mode .snow-card-highlight .text-slate-700,
+    body.light-mode .bento-light-card .text-slate-900,
+    body.light-mode .bento-light-card .text-slate-700 {
+      color: #344054 !important;
+    }
+    body.light-mode .snow-card-highlight .text-zinc-600,
+    body.light-mode .snow-card-highlight .text-slate-500,
+    body.light-mode .bento-light-card .text-slate-500 {
+      color: #667085 !important;
+    }
+    body.light-mode .snow-card-highlight .katex,
+    body.light-mode .bento-light-card .katex {
+      color: #101828 !important;
+    }
+
+    /* Statly Signature Rising Translucent Bar Silhouette (Bottom-Right of KPI Cards) */
+    .statly-kpi-bars {
+      position: absolute;
+      right: 14px;
+      bottom: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 76px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .statly-kpi-bars span {
+      display: block;
+      width: 14px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--st-bar-soft) 0%, transparent 100%);
+    }
+    .statly-kpi-bars span:nth-child(1) { height: 24px; opacity: 0.55; }
+    .statly-kpi-bars span:nth-child(2) { height: 42px; opacity: 0.72; }
+    .statly-kpi-bars span:nth-child(3) { height: 56px; opacity: 0.85; }
+    .statly-kpi-bars span:nth-child(4) {
+      height: 70px;
+      border: 1.5px solid var(--st-bar-peak-border);
+      border-bottom: none;
+      background: linear-gradient(180deg, var(--st-indigo-soft) 0%, transparent 100%);
+    }
+    .statly-kpi-bars span:nth-child(5) { height: 48px; opacity: 0.7; }
+    .snow-card-highlight > *:not(.statly-kpi-bars),
+    .bento-light-card > *:not(.statly-kpi-bars) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Statly Tag Chips & Outlined Trend Badges */
+    .statly-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--st-well);
+      border: 1px solid var(--st-border);
+      color: var(--st-text-secondary);
+    }
+    .statly-trend-up {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--st-pill-up-bg);
+      border: 1px solid var(--st-pill-up-border);
+      color: var(--st-pill-up-text) !important;
+    }
+    .statly-trend-down {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--st-pill-dn-bg);
+      border: 1px solid var(--st-pill-dn-border);
+      color: var(--st-pill-dn-text) !important;
+    }
+
+    /* Statly Sidebar Profile + Embedded Search Card */
+    .statly-profile-card {
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--st-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .statly-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      color: #FFFFFF !important;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+    }
+    .statly-sidebar-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--st-well);
+      border: 1px solid var(--st-border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .statly-sidebar-search:focus-within {
+      border-color: var(--st-indigo);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.14);
+    }
+    .statly-sidebar-search input {
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      color: var(--st-text) !important;
+      font-size: 12px;
+      width: 100%;
+      padding: 0 !important;
+    }
+    .statly-sidebar-search input::placeholder {
+      color: var(--st-text-subtle);
+    }
+    .statly-kbd {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      color: var(--st-text-muted);
+      line-height: 1.4;
+      flex-shrink: 0;
+    }
+
+    /* Active Sidebar Left-Rail Indicator */
+    .sidebar-pill,
+    .snow-nav-item {
+      position: relative;
+      border-radius: 10px !important;
+      color: var(--st-text-muted) !important;
+      transition: background-color 0.15s ease, color 0.15s ease !important;
+    }
+    .sidebar-pill:hover,
+    .snow-nav-item:hover {
+      background: var(--st-well-elevated) !important;
+      color: var(--st-text) !important;
+    }
+    .sidebar-pill.active,
+    .snow-nav-item.active {
+      background: var(--st-active-bg) !important;
+      color: var(--st-text) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+    }
+    .sidebar-pill.active::before,
+    .snow-nav-item.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3.5px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--st-active-bar) !important;
+    }
+
+    /* Statly Hero Report Card ("December Report" motif with radial dot halo) */
+    .statly-hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--st-card);
+      border: 1px solid var(--st-border);
+      border-radius: 16px;
+      box-shadow: var(--st-shadow-card);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .statly-dot-halo {
+      position: relative;
+      width: 100%;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .statly-dot-halo::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: -16px;
+      width: 170px;
+      height: 92px;
+      background-image: radial-gradient(var(--st-indigo-border) 1.35px, transparent 1.35px);
+      background-size: 11px 11px;
+      mask-image: radial-gradient(circle at 38px 40px, rgba(0,0,0,0.95) 10%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at 38px 40px, rgba(0,0,0,0.95) 10%, transparent 72%);
+      pointer-events: none;
+    }
+    .statly-icon-orb {
+      position: relative;
+      z-index: 1;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: var(--st-card);
+      border: 1px solid var(--st-indigo-border);
+      box-shadow: 0 4px 14px -4px rgba(79, 70, 229, 0.25);
+      display: grid;
+      place-items: center;
+      color: var(--st-indigo);
+      flex-shrink: 0;
+    }
+
+    /* Primary & Secondary Statly Action Buttons */
+    .statly-btn-primary,
+    body.light-mode #btn-fc-run,
+    body.light-mode #btn-sim-run,
+    body.light-mode #btn-strat-run,
+    body:not(.light-mode) #btn-fc-run,
+    body:not(.light-mode) #btn-sim-run,
+    body:not(.light-mode) #btn-strat-run,
+    body.light-mode button.bg-white.text-black,
+    body.light-mode button.bg-blue-600 {
+      background: var(--st-indigo) !important;
+      color: #FFFFFF !important;
+      border: 1px solid transparent !important;
+      box-shadow: var(--st-shadow-btn) !important;
+      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .statly-btn-primary:hover,
+    body.light-mode #btn-fc-run:hover,
+    body.light-mode #btn-sim-run:hover,
+    body.light-mode #btn-strat-run:hover,
+    body:not(.light-mode) #btn-fc-run:hover,
+    body:not(.light-mode) #btn-sim-run:hover,
+    body:not(.light-mode) #btn-strat-run:hover,
+    body.light-mode button.bg-white.text-black:hover,
+    body.light-mode button.bg-blue-600:hover {
+      background: var(--st-indigo-hover) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-0.5px);
+    }
+    .statly-btn-primary *,
+    #btn-fc-run *,
+    #btn-sim-run *,
+    #btn-strat-run *,
+    body.light-mode button.bg-white.text-black * {
+      color: #FFFFFF !important;
+    }
+
+    .statly-btn-secondary {
+      background: var(--st-indigo-soft) !important;
+      color: var(--st-text) !important;
+      border: 1px solid var(--st-indigo-border) !important;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .statly-btn-secondary:hover {
+      background: var(--st-well-elevated) !important;
+      border-color: var(--st-indigo) !important;
+    }
+
+    /* Export Buttons & Primary Badges */
+    #btn-strat-export-csv {
+      background: var(--st-indigo) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+      box-shadow: var(--st-shadow-btn) !important;
+    }
+    #btn-strat-export-csv:hover {
+      background: var(--st-indigo-hover) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Tables: Crisp SaaS Inventory Aesthetic */
+    table thead {
+      background: var(--st-well) !important;
+      border-bottom: 1px solid var(--st-border) !important;
+    }
+    table thead th {
+      color: var(--st-text-subtle) !important;
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    table tbody tr {
+      border-color: var(--st-border) !important;
+      transition: background-color 0.12s ease;
+    }
+    table tbody tr:hover {
+      background-color: var(--st-indigo-soft) !important;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--st-indigo);
+      border-radius: 5px;
+    }
+
+    /* Sliders & Inputs */
+    input[type="range"]::-webkit-slider-thumb {
+      background: var(--st-indigo) !important;
+      border: 2px solid #FFFFFF !important;
+      box-shadow: 0 1px 4px rgba(79, 70, 229, 0.45) !important;
+    }
+    input[type="range"]::-moz-range-thumb {
+      background: var(--st-indigo) !important;
+      border: 2px solid #FFFFFF !important;
+    }
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+      border-color: var(--st-indigo) !important;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.16) !important;
+    }
+
+    /* Theme Toggle Pill Consistency */
+    #theme-toggle-btn,
+    #ml-theme-toggle,
+    #eq-theme-toggle {
+      background: var(--st-card) !important;
+      border: 1px solid var(--st-border) !important;
+      color: var(--st-text-secondary) !important;
+    }
+    #theme-toggle-btn:hover,
+    #ml-theme-toggle:hover,
+    #eq-theme-toggle:hover {
+      background: var(--st-indigo-soft) !important;
+      border-color: var(--st-indigo-border) !important;
+      color: var(--st-indigo-ink) !important;
+    }
+
+    /* Equation Visualizer Dark Mode Support */
+    body.eq-viz-body:not(.light-mode) .panel-header,
+    body.eq-viz-body:not(.light-mode) .bg-slate-50\/70,
+    body.eq-viz-body:not(.light-mode) .bg-white\/60,
+    body.eq-viz-body:not(.light-mode) .bg-white\/80,
+    body.eq-viz-body:not(.light-mode) .bg-slate-50\/80 {
+      background-color: var(--st-well) !important;
+      border-color: var(--st-border) !important;
+    }
+    body.eq-viz-body:not(.light-mode) .text-slate-900,
+    body.eq-viz-body:not(.light-mode) .text-slate-800,
+    body.eq-viz-body:not(.light-mode) .math-formula,
+    body.eq-viz-body:not(.light-mode) .math-formula-lg,
+    body.eq-viz-body:not(.light-mode) .katex {
+      color: #F9FAFB !important;
+    }
+    body.eq-viz-body:not(.light-mode) .text-slate-700,
+    body.eq-viz-body:not(.light-mode) .text-slate-600 {
+      color: #D1D5DB !important;
+    }
+    body.eq-viz-body:not(.light-mode) .text-slate-500,
+    body.eq-viz-body:not(.light-mode) .text-slate-400 {
+      color: #9CA3AF !important;
+    }
+    body.eq-viz-body:not(.light-mode) .ui-input,
+    body.eq-viz-body:not(.light-mode) select,
+    body.eq-viz-body:not(.light-mode) input,
+    body.eq-viz-body:not(.light-mode) textarea {
+      background-color: var(--st-well) !important;
+      border-color: var(--st-border) !important;
+      color: #F9FAFB !important;
+    }
+    body.eq-viz-body:not(.light-mode) .panel-toggle-btn {
+      background: var(--st-well-elevated) !important;
+      border-color: var(--st-border) !important;
+      color: #D1D5DB !important;
+    }
+    body.eq-viz-body:not(.light-mode) .panel-overview-btn {
+      background: var(--st-indigo-soft) !important;
+      border-color: var(--st-indigo-border) !important;
+      color: #C7D2FE !important;
+    }
+    body.eq-viz-body:not(.light-mode) .step-overview-box {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.14) 0%, rgba(17, 20, 30, 0.92) 100%) !important;
+      border-color: var(--st-indigo-border) !important;
+    }
+    body.eq-viz-body:not(.light-mode) .border-slate-200,
+    body.eq-viz-body:not(.light-mode) .border-slate-200\/80,
+    body.eq-viz-body:not(.light-mode) .border-slate-200\/70 {
+      border-color: var(--st-border) !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================================================================ SLIM SEE-THROUGH HEADER BAR -->
+  <header class="glass-header sticky top-0 z-50 px-4 sm:px-6 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand + Preset Selector -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <div class="h-7 w-7 rounded-lg bg-gradient-to-tr from-blue-600 to-indigo-500 shadow-sm grid place-items-center text-white shrink-0">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-6"/></svg>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 tracking-tight font-display">Equation Visual Engine</h1>
+        </div>
+
+        <div class="h-4 w-px bg-slate-200 hidden sm:block"></div>
+
+        <select
+          id="preset-select"
+          onchange="window.loadPreset(this.value)"
+          title="Select a preset to visualize immediately"
+          class="ui-input px-2.5 py-1 text-xs font-medium text-slate-800 cursor-pointer max-w-[290px]"
+        >
+          <option value="islm_macro">Macroeconomics: 4D IS-LM (r &gt; Y &gt; E &gt; G)</option>
+          <option value="sphere_plane_3d">3D Geometry: Sphere &amp; Plane Curve</option>
+          <option value="twisted_cubic">Algebraic Curve: Twisted Cubic Projection</option>
+          <option value="circle_hyperbola_2d">0D System: Circle &amp; Hyperbola (4 Roots)</option>
+          <option value="whitney_umbrella">Singularity: Whitney Umbrella</option>
+          <option value="rational_clearing">Rational Guard: Paraboloid Ratio</option>
+          <option value="wavelet_transcendental">Transcendental: Damped Wave Surface</option>
+        </select>
+
+        <span id="topbar-status" class="hidden lg:inline text-[11px] text-slate-500">Ready</span>
+      </div>
+
+      <!-- Compact Audit Pill + See-Through Controls -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          id="btn-audit-pill"
+          onclick="window.toggleAuditDrawer()"
+          class="pill-green cursor-pointer hover:brightness-95 transition"
+          title="Open or close Bars, Donut & Critical Mathematician Audit drawer"
+        >
+          <span id="audit-pill-dot" class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          <span id="audit-pill-label">Exact ℚ · Audit</span>
+          <span id="audit-pill-caret">▸</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.toggleAllOverviews()"
+          id="btn-toggle-overviews"
+          class="panel-overview-btn"
+          title="Show or hide brief step overviews across all steps"
+        >
+          <span>Overviews</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.collapseAllPanels()"
+          class="panel-toggle-btn"
+          title="Collapse all accordion sections"
+        >
+          <span>Collapse</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.expandAllPanels()"
+          class="panel-toggle-btn"
+          title="Expand all accordion sections"
+        >
+          <span>Expand</span>
+        </button>
+
+        <button
+          type="button"
+          id="eq-theme-toggle"
+          onclick="window.toggleTheme()"
+          class="panel-toggle-btn inline-flex items-center gap-1.5"
+          title="Switch between Light and Dark Mode"
+        >
+          <svg id="eq-theme-icon" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span id="eq-theme-label">Dark Mode</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.askMeaning('lex')"
+          title="Open Interactive Meaning Inspector"
+          class="panel-toggle-btn h-7 w-7 !px-0 grid place-items-center font-bold text-xs"
+        >?</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================ SINGLE-COLUMN ACCORDION WORKSPACE -->
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="hidden rounded-lg bg-red-50 border border-red-300 px-4 py-2 text-xs text-red-800 flex items-center justify-between gap-3">
+      <div><b class="uppercase mr-1.5">Error:</b> <span id="error-banner-text"></span></div>
+      <button onclick="document.getElementById('error-banner').classList.add('hidden')" class="text-red-600 hover:text-red-900 font-bold">✕</button>
+    </div>
+
+    <!-- Statly Symbolic Variety Hero Report Strip -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+      <div class="lg:col-span-6 statly-hero-card !p-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="statly-icon-orb !w-10 !h-10">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m7 16 4-4 4 4 5-6"/></svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <h2 class="text-sm font-extrabold tracking-tight">Symbolic Variety Report</h2>
+                <span class="statly-tag"># Exact ℚ-Lex</span>
+              </div>
+              <p class="text-[11px] text-slate-500">Real-time Gröbner elimination, Jacobian audit, and synchronized WebGL + GeoGebra 3D rendering.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="window.runFullAnalysis && window.runFullAnalysis()" class="statly-btn-primary rounded-lg px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+              <span>Analyze This</span>
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </button>
+            <button type="button" onclick="window.toggleAuditDrawer && window.toggleAuditDrawer()" class="statly-btn-secondary rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer">
+              Audit Drawer
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-6 grid grid-cols-2 gap-3.5">
+        <div class="snow-card-highlight p-3.5 flex flex-col justify-between">
+          <div class="statly-kpi-bars" style="height:54px;" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="text-[11px] font-semibold text-slate-500">Reduction Pipeline</span>
+          <div class="text-sm font-extrabold mt-0.5">Buchberger + S-Poly</div>
+          <span class="statly-trend-up mt-1.5 w-fit">↗ Zero Approximation</span>
+        </div>
+        <div class="snow-card-highlight p-3.5 flex flex-col justify-between">
+          <div class="statly-kpi-bars" style="height:54px;" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="text-[11px] font-semibold text-slate-500">Navigation Shortcuts</span>
+          <div class="flex flex-wrap gap-1.5 mt-1">
+            <a href="/" class="statly-tag hover:border-indigo-400 transition"># Macro App ↗</a>
+            <a href="/math-lab" class="statly-tag hover:border-indigo-400 transition"># Math Lab ↗</a>
+          </div>
+          <span class="statly-trend-up mt-1.5 w-fit">↗ Theme Synced</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== TUCKED AUDIT DRAWER (Hidden until Audit Pill clicked) -->
+    <section id="drawer-audit" class="hidden acc-card overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-800">System Health &amp; Critical Mathematician Audit</h2>
+          <span id="summary-ring-badge" class="math-formula text-xs text-blue-700"></span>
+          <span id="audit-class-pill" class="pill-green">Exact ℚ Polynomial</span>
+        </div>
+        <button type="button" onclick="window.toggleAuditDrawer()" class="panel-toggle-btn">Close ✕</button>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left: Horizontal Breakdown Bars -->
+          <div class="lg:col-span-7 rounded-lg border border-slate-200/80 bg-white/80 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-600">Algebraic System Breakdown</h3>
+              <button onclick="window.askMeaning('lex')" class="text-[11px] text-blue-600 hover:underline font-medium">Explain ordering ↗</button>
+            </div>
+            <div id="horizontal-bars-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Right: Donut Audit -->
+          <div class="lg:col-span-5 rounded-lg border border-slate-200/80 bg-white/80 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-slate-600">Critical Mathematician Audit</h3>
+              <button onclick="window.askMeaning('jacobian')" class="text-[11px] text-blue-600 hover:underline font-medium">Explain audit ↗</button>
+            </div>
+            <div class="grid grid-cols-12 items-center gap-3 py-1">
+              <div class="col-span-5 flex justify-center">
+                <svg id="audit-donut-svg" viewBox="0 0 42 42" class="w-24 h-24 -rotate-90">
+                  <circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#e2e8f0" stroke-width="5"></circle>
+                </svg>
+              </div>
+              <div id="audit-donut-legend" class="col-span-7 space-y-1 text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Critical Mathematician Notes -->
+        <div id="critical-notes-strip" class="rounded-lg border border-slate-200/80 bg-slate-50/80 px-4 py-3 text-xs text-slate-600 space-y-1.5 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================== COMPACT EQUATION & LEX SUMMARY STRIP (OPEN on preset load) -->
+    <section id="panel-summary-strip" class="acc-card overflow-hidden">
+      <div class="panel-header px-4 py-2 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 bg-white/60">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Active System</span>
+          <span id="summary-context-pill" class="pill-slate">Economics</span>
+          <span id="summary-order-chip" class="pill-blue math-formula text-xs"></span>
+          <span id="summary-geom-chip" class="hidden md:inline text-[11px] text-slate-500"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.openAndScroll('panel-step1')" class="panel-toggle-btn">Edit Equations</button>
+          <button type="button" onclick="window.openAndScroll('panel-step2-lex')" class="panel-toggle-btn">Full Lex Table</button>
+          <button type="button" onclick="window.togglePanel('panel-summary-strip')" class="panel-toggle-btn" data-toggle-for="panel-summary-strip">
+            <span>Close</span><span>▾</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-body px-4 py-2.5 grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+        <!-- Compact Formatted Equations -->
+        <div class="lg:col-span-5 flex items-center gap-2.5 overflow-x-auto">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">System</span>
+          <div id="compact-eqs-math" class="math-formula text-sm whitespace-nowrap"></div>
+        </div>
+
+        <!-- Compact Reduced Lex Formula + Sensitivities -->
+        <div class="lg:col-span-7 flex flex-wrap items-center justify-between gap-2 lg:border-l lg:border-slate-200/80 lg:pl-3.5">
+          <div class="flex items-center gap-2 overflow-x-auto">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 shrink-0">Lex Result</span>
+            <div id="compact-lex-math" class="math-formula text-sm"></div>
+          </div>
+          <div id="compact-sens-chips" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== STEP 1: EQUATIONS & SYMBOL GUESSES (COLLAPSED on preset load) -->
+    <section id="panel-step1" class="acc-card is-collapsed overflow-hidden">
+      <div class="panel-header px-4 py-2.5 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 bg-white/60 cursor-pointer" onclick="if(!event.target.closest('button')) window.togglePanel('panel-step1')">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="h-5 w-5 rounded-md bg-blue-600 text-white text-[11px] font-bold grid place-items-center shrink-0">1</span>
+          <h3 class="text-xs sm:text-sm font-semibold text-slate-800">Equations, Domain &amp; Symbol Guesses</h3>
+          <span id="eq-summary-chip" class="pill-blue">2 Equations</span>
+          <span id="symbol-count-badge" class="pill-slate">4 Symbols</span>
+          <span id="domain-context-badge" class="hidden sm:inline-flex pill-slate">Economics</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.toggleStepOverview('overview-step1')" data-ov-btn="overview-step1" class="panel-overview-btn">Overview</button>
+          <button type="button" onclick="window.togglePanel('panel-step1')" class="panel-toggle-btn" data-toggle-for="panel-step1">
+            <span>Open</span><span>▸</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1 Brief Overview Banner -->
+      <div id="overview-step1" class="hidden step-overview-box px-4 py-2.5 text-xs text-slate-700 flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="font-bold text-blue-700">Step 1 Overview · Equations &amp; Symbol Semantics</div>
+          <p id="overview-step1-text" class="leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="window.toggleStepOverview('overview-step1')" class="text-slate-400 hover:text-slate-800 font-bold px-1">✕</button>
+      </div>
+
+      <div class="panel-body hidden p-4 space-y-4">
+        <!-- 1A: Equation Input + Live Textbook Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-6 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold text-slate-700">Equations (1 per line)</span>
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+                <span>Domain:</span>
+                <input id="domain-min" type="number" step="0.5" value="5.0" class="ui-input w-16 px-1.5 py-0.5 text-xs text-center" />
+                <span>to</span>
+                <input id="domain-max" type="number" step="0.5" value="60.0" class="ui-input w-16 px-1.5 py-0.5 text-xs text-center" />
+                <select id="grid-res" class="ui-input px-1.5 py-0.5 text-xs">
+                  <option value="22">22³</option>
+                  <option value="28" selected>28³</option>
+                  <option value="36">36³</option>
+                </select>
+              </div>
+            </div>
+            <textarea
+              id="equations-input"
+              rows="3"
+              spellcheck="false"
+              placeholder="Enter one equation per line, e.g.&#10;x^2 + y^2 + z^2 = R^2&#10;x + y + z = 1"
+              class="ui-input w-full p-2.5 font-mono text-xs leading-relaxed"
+            >0.5*r + 0.4*Y + 1.2*E - G = 0
+-r + 0.5*Y - 50 = 0</textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="window.detectAndGuessSymbols()"
+                class="px-3 py-1.5 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition"
+              >
+                ↻ Guess Symbol Meanings
+              </button>
+              <button
+                type="button"
+                onclick="window.runFullAnalysis()"
+                class="flex-1 px-4 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition"
+              >
+                Compute Lex Description &amp; Visualize &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 rounded-lg border border-slate-200/90 bg-white/90 p-3.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+              <span class="text-xs font-semibold text-slate-700">Formatted Mathematical System</span>
+              <span class="text-[11px] text-slate-400">Standard Textbook Notation</span>
+            </div>
+            <div id="equations-math-preview" class="math-formula-lg py-2 px-2 overflow-x-auto text-center flex-1 flex items-center justify-center"></div>
+            <div class="text-[11px] text-slate-500 border-t border-slate-100 pt-1.5">
+              Decimals convert to exact fractions in \(\mathbb{Q}\) before elimination; fractions \(\frac{P}{Q}\) enforce \(Q \neq 0\).
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B: Symbol Meanings & Pre-Integrated Guesses Table (Independently Closeable!) -->
+        <div id="panel-step1-symbols" class="rounded-lg border border-slate-200/90 bg-white/90 overflow-hidden">
+          <div class="panel-header px-3.5 py-2 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+            <div class="flex items-center gap-2">
+              <h4 class="text-xs font-bold text-slate-700">Symbol Meanings &amp; Pre-Integrated Guesses</h4>
+              <span class="text-[11px] text-slate-500 hidden sm:inline">Use ▲ ▼ to set \(\operatorname{lex}\) elimination priority</span>
+            </div>
+            <button type="button" onclick="window.togglePanel('panel-step1-symbols')" class="panel-toggle-btn" data-toggle-for="panel-step1-symbols">
+              <span>Close</span><span>▾</span>
+            </button>
+          </div>
+
+          <div class="panel-body overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200/80 text-[11px] font-semibold text-slate-600 bg-slate-50/50">
+                  <th class="py-2 px-3 w-14 text-center">#</th>
+                  <th class="py-2 px-3 w-36">Symbol &amp; Order</th>
+                  <th class="py-2 px-3">Confirmed Meaning (with Pre-Integrated Guesses)</th>
+                  <th class="py-2 px-3 w-32 text-center">Role</th>
+                  <th class="py-2 px-3 w-24 text-center">Value / Slice</th>
+                  <th class="py-2 px-3 w-40">3D Binding</th>
+                </tr>
+              </thead>
+              <tbody id="symbols-table-body" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== STEP 2: LEXICOGRAPHIC DESCRIPTION (COLLAPSED on preset load) -->
+    <section id="panel-step2-lex" class="acc-card is-collapsed overflow-hidden">
+      <div class="panel-header px-4 py-2.5 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 bg-white/60 cursor-pointer" onclick="if(!event.target.closest('button') && !event.target.closest('select')) window.togglePanel('panel-step2-lex')">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="h-5 w-5 rounded-md bg-emerald-600 text-white text-[11px] font-bold grid place-items-center shrink-0">2</span>
+          <h3 class="text-xs sm:text-sm font-semibold text-slate-800">Lexicographic (\(\operatorname{lex}\)) Description &amp; Elimination Chain</h3>
+          <span id="lex-order-chip" class="pill-green math-formula text-xs"></span>
+          <span id="lex-count-chip" class="pill-slate"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <select id="lex-filter-select" onchange="window.filterLexTable(this.value)" class="ui-input px-2 py-0.5 text-xs font-medium">
+            <option value="all">All Stages</option>
+            <option value="solution">Solved Variables</option>
+            <option value="groebner">Gröbner Basis</option>
+            <option value="elimination">Elimination Chain</option>
+          </select>
+          <button type="button" onclick="window.toggleStepOverview('overview-step2')" data-ov-btn="overview-step2" class="panel-overview-btn">Overview</button>
+          <button type="button" onclick="window.togglePanel('panel-step2-lex')" class="panel-toggle-btn" data-toggle-for="panel-step2-lex">
+            <span>Open</span><span>▸</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2 Brief Overview Banner -->
+      <div id="overview-step2" class="hidden step-overview-box px-4 py-2.5 text-xs text-slate-700 flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="font-bold text-blue-700">Step 2 Overview · Lexicographic (\(\operatorname{lex}\)) Reduction</div>
+          <p id="overview-step2-text" class="leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="window.toggleStepOverview('overview-step2')" class="text-slate-400 hover:text-slate-800 font-bold px-1">✕</button>
+      </div>
+
+      <div class="panel-body hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200/80 text-[11px] font-semibold text-slate-600 bg-slate-50/70">
+                <th class="py-2 px-3 w-14 text-center">#</th>
+                <th class="py-2 px-3">Mathematical Formula &amp; Domain Meaning</th>
+                <th class="py-2 px-2 w-20 text-center">Exact \(\mathbb{Q}\)</th>
+                <th class="py-2 px-2 w-20 text-center">Guard</th>
+                <th class="py-2 px-2 w-20 text-center">Elim.</th>
+                <th class="py-2 px-3 w-64">Sensitivities &amp; Explain</th>
+              </tr>
+            </thead>
+            <tbody id="lex-table-body" class="divide-y divide-slate-200/70 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== STEP 3: LIVE 3D VISUALIZATION STUDIO (OPEN on preset load!) -->
+    <section id="panel-step3-viz" class="acc-card overflow-hidden">
+      <div class="panel-header px-4 py-2.5 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 bg-white/60">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="h-5 w-5 rounded-md bg-indigo-600 text-white text-[11px] font-bold grid place-items-center shrink-0">3</span>
+          <h3 class="text-xs sm:text-sm font-semibold text-slate-800">3D Visualization Studio</h3>
+          <span id="viz-axes-chip" class="pill-blue">(E, G, Y)</span>
+          <span id="plotted-eqs-pill" class="hidden md:inline math-formula text-xs text-slate-700 overflow-x-auto"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex rounded-md border border-slate-200 bg-white/90 p-0.5 text-xs">
+            <button id="layout-btn-dual" onclick="window.setVizLayout('dual')" class="px-2 py-0.5 rounded font-semibold bg-blue-600 text-white">Dual</button>
+            <button id="layout-btn-ggb" onclick="window.setVizLayout('ggb')" class="px-2 py-0.5 rounded font-medium text-slate-500 hover:text-slate-900">GeoGebra</button>
+            <button id="layout-btn-plotly" onclick="window.setVizLayout('plotly')" class="px-2 py-0.5 rounded font-medium text-slate-500 hover:text-slate-900">Plotly</button>
+          </div>
+          <button type="button" onclick="window.toggleStepOverview('overview-step3')" data-ov-btn="overview-step3" class="panel-overview-btn">Overview</button>
+          <button type="button" onclick="window.togglePanel('panel-step3-viz')" class="panel-toggle-btn" data-toggle-for="panel-step3-viz">
+            <span>Close</span><span>▾</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3 Brief Overview Banner -->
+      <div id="overview-step3" class="hidden step-overview-box px-4 py-2.5 text-xs text-slate-700 flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="font-bold text-blue-700">Step 3 Overview · Integrated GeoGebra 3D &amp; Plotly Visualization</div>
+          <p id="overview-step3-text" class="leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="window.toggleStepOverview('overview-step3')" class="text-slate-400 hover:text-slate-800 font-bold px-1">✕</button>
+      </div>
+
+      <div class="panel-body p-3 space-y-2.5 bg-slate-50/40">
+        <!-- Compact Axis Mapping + Parameter Sliders Bar -->
+        <div class="rounded-lg border border-slate-200/80 bg-white/85 px-3 py-2 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-semibold text-slate-500 text-[11px] uppercase tracking-wider">Axes</span>
+              <label class="flex items-center gap-1">
+                <b class="text-red-600">\(x\):</b>
+                <select id="axis-select-x" onchange="window.onAxisMappingChanged()" class="ui-input px-1.5 py-0.5 text-xs"></select>
+              </label>
+              <label class="flex items-center gap-1">
+                <b class="text-emerald-600">\(y\):</b>
+                <select id="axis-select-y" onchange="window.onAxisMappingChanged()" class="ui-input px-1.5 py-0.5 text-xs"></select>
+              </label>
+              <label class="flex items-center gap-1">
+                <b class="text-blue-600">\(z\):</b>
+                <select id="axis-select-z" onchange="window.onAxisMappingChanged()" class="ui-input px-1.5 py-0.5 text-xs"></select>
+              </label>
+            </div>
+            <div id="axis-legend-strip" class="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-0.5"></div>
+          </div>
+
+          <div id="sliders-bar" class="hidden pt-2 border-t border-slate-100">
+            <div id="sliders-grid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Dual Canvas Grid (Each Canvas Individually Closeable!) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-3 items-start">
+
+          <!-- GeoGebra 3D Studio Card -->
+          <div id="card-geogebra" class="xl:col-span-7 acc-card overflow-hidden bg-white">
+            <div class="panel-header px-3.5 py-2 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-1.5 bg-white">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-xs text-slate-800">GeoGebra 3D</span>
+                <span id="ggb-engine-badge" class="pill-green">Live 3D Sync</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 text-[11px]">
+                <button id="ggb-tab-3d" onclick="window.switchGeoGebraMode('3d', false)" class="px-2 py-0.5 rounded bg-blue-600 text-white font-semibold">3D</button>
+                <button id="ggb-tab-cas" onclick="window.switchGeoGebraMode('cas', false)" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:text-slate-900">CAS</button>
+                <button id="ggb-tab-graphing" onclick="window.switchGeoGebraMode('graphing', false)" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:text-slate-900">2D</button>
+                <button id="ggb-tab-web" onclick="window.switchGeoGebraMode('3d', true)" class="px-2 py-0.5 rounded bg-slate-100 text-blue-700 font-semibold">geogebra.org/3d</button>
+                <span class="h-3.5 w-px bg-slate-200 mx-0.5"></span>
+                <button
+                  type="button"
+                  id="btn-ggb-algebra"
+                  onclick="window.toggleGeoGebraAlgebra()"
+                  title="Show or hide GeoGebra Algebra sidebar (hidden by default for clean 3D view)"
+                  class="px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-600 hover:text-slate-900 font-medium"
+                >Algebra: Off</button>
+                <button
+                  type="button"
+                  onclick="window.reframeGeoGebra()"
+                  title="Auto-frame 3D bounding box"
+                  class="px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-600 hover:text-slate-900 font-medium"
+                >⊞ Reframe</button>
+                <a href="https://www.geogebra.org/3d" target="_blank" rel="noopener" class="px-1.5 py-0.5 rounded border border-slate-200 text-slate-500 hover:text-slate-900" title="Open geogebra.org/3d in new tab">↗</a>
+                <button type="button" onclick="window.togglePanel('card-geogebra')" class="panel-toggle-btn ml-0.5" data-toggle-for="card-geogebra">
+                  <span>Close</span><span>▾</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div id="geogebra-container" class="w-full h-[540px] bg-slate-50 flex items-center justify-center overflow-hidden">
+                <div class="text-center p-6 space-y-2">
+                  <div class="h-7 w-7 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                  <div class="text-xs font-semibold text-slate-500">Loading Clean GeoGebra 3D Viewport...</div>
+                </div>
+              </div>
+
+              <div class="px-3 py-2 bg-slate-50/90 border-t border-slate-200/80 space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <input
+                    id="ggb-custom-cmd"
+                    type="text"
+                    placeholder="GeoGebra command, e.g. Derivative(eq1, x) or IntersectPath(eq1, eq2)"
+                    onkeydown="if(event.key==='Enter') window.runCustomGgbCommand()"
+                    class="ui-input flex-1 px-2.5 py-1 text-xs font-mono"
+                  />
+                  <button onclick="window.runCustomGgbCommand()" class="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Run</button>
+                  <button onclick="window.resyncGeoGebra()" class="px-2 py-1 rounded-md border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50">↻ Sync</button>
+                </div>
+                <details class="text-xs">
+                  <summary class="cursor-pointer text-[11px] font-medium text-slate-500 hover:text-slate-800 select-none">
+                    Compiled GeoGebra 3D Script &amp; Auto-Frame Bounds
+                  </summary>
+                  <pre id="ggb-script-preview" class="mt-1.5 p-2 rounded-md bg-white border border-slate-200 font-mono text-[11px] text-blue-700 whitespace-pre-wrap overflow-x-auto"></pre>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plotly Companion Card -->
+          <div id="card-plotly" class="xl:col-span-5 acc-card overflow-hidden bg-white">
+            <div class="panel-header px-3.5 py-2 border-b border-slate-200/80 flex items-center justify-between bg-white">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-xs text-slate-800">Plotly Zero-Locus</span>
+                <span id="plotly-mode-badge" class="pill-blue">3D WebGL</span>
+              </div>
+              <button type="button" onclick="window.togglePanel('card-plotly')" class="panel-toggle-btn" data-toggle-for="card-plotly">
+                <span>Close</span><span>▾</span>
+              </button>
+            </div>
+
+            <div class="panel-body">
+              <div id="plotly-canvas" class="w-full h-[540px] bg-white"></div>
+              <div id="witness-roots-footer" class="px-3.5 py-2 bg-slate-50/90 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+                Verified real witness intersections appear here.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== STEP 4: MEANING INSPECTOR (COLLAPSED on preset load) -->
+    <section id="panel-step4-explain" class="acc-card is-collapsed overflow-hidden">
+      <div class="panel-header px-4 py-2.5 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2 bg-white/60 cursor-pointer" onclick="if(!event.target.closest('button')) window.togglePanel('panel-step4-explain')">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="h-5 w-5 rounded-md bg-amber-500 text-white text-[11px] font-bold grid place-items-center shrink-0">4</span>
+          <h3 class="text-xs sm:text-sm font-semibold text-slate-800">Meaning Inspector</h3>
+          <span class="text-[11px] text-slate-500 hidden sm:inline">Explain any symbol, equation, generator, derivative, or concept on demand</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="window.toggleStepOverview('overview-step4')" data-ov-btn="overview-step4" class="panel-overview-btn">Overview</button>
+          <button type="button" onclick="window.togglePanel('panel-step4-explain')" class="panel-toggle-btn" data-toggle-for="panel-step4-explain">
+            <span>Open</span><span>▸</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4 Brief Overview Banner -->
+      <div id="overview-step4" class="hidden step-overview-box px-4 py-2.5 text-xs text-slate-700 flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="font-bold text-blue-700">Step 4 Overview · On-Demand Mathematical &amp; Domain Meaning</div>
+          <p id="overview-step4-text" class="leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="window.toggleStepOverview('overview-step4')" class="text-slate-400 hover:text-slate-800 font-bold px-1">✕</button>
+      </div>
+
+      <div class="panel-body hidden p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <input
+              id="explain-query-input"
+              type="text"
+              placeholder="Ask e.g. Y, r, g1, I_1, dY/dE, lex, Jacobian..."
+              onkeydown="if(event.key==='Enter') window.submitExplainQuery()"
+              class="ui-input flex-1 px-3 py-1.5 text-xs"
+            />
+            <button
+              type="button"
+              onclick="window.submitExplainQuery()"
+              class="px-3.5 py-1.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition"
+            >Explain</button>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Click any item in your current system:</div>
+            <div id="explain-quick-chips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="explain-card-body" class="lg:col-span-7 rounded-lg border border-blue-200/80 bg-blue-50/40 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="exp-category" class="pill-blue">Selected Element</span>
+          </div>
+          <h4 id="exp-title" class="text-sm font-bold text-slate-900">Click or search any element to inspect</h4>
+          <div id="exp-latex" class="math-formula-lg bg-white border border-slate-200 rounded-md px-3 py-2.5 text-center hidden overflow-x-auto"></div>
+          <div class="space-y-2 text-xs leading-relaxed">
+            <div>
+              <b class="text-emerald-700 uppercase text-[10px] tracking-wider block">Domain Meaning (Using Your Symbol Definitions)</b>
+              <p id="exp-domain" class="text-slate-800 mt-0.5"></p>
+            </div>
+            <div class="pt-1.5 border-t border-blue-100">
+              <b class="text-blue-700 uppercase text-[10px] tracking-wider block">Rigorous Mathematical Role</b>
+              <p id="exp-math" class="text-slate-700 mt-0.5"></p>
+            </div>
+          </div>
+          <ul id="exp-details" class="space-y-1 text-xs text-slate-700 pt-1"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================ CONTROLLER SCRIPT -->
+  <script>
+    const state = {
+      presets: {},
+      symbols: [],
+      lastAnalysis: null,
+      axisOverride: null,
+      sliceValues: {},
+      lexFilter: "all",
+      allOverviewsShown: false,
+      auditOpen: false,
+      vizLayout: "dual",
+      ggbApp: "3d",
+      ggbWebIframeMode: false,
+      ggbShowAlgebra: false,
+      ggbApi: null,
+      ggbBooted: false,
+      ggbSyncGeneration: 0,
+      pendingGgbPayload: null,
+      sliderTimer: null,
+      resizeTimer: null,
+    };
+
+    const ALL_PANEL_IDS = [
+      "panel-summary-strip",
+      "panel-step1",
+      "panel-step1-symbols",
+      "panel-step2-lex",
+      "panel-step3-viz",
+      "card-geogebra",
+      "card-plotly",
+      "panel-step4-explain",
+    ];
+
+    const ALL_OVERVIEW_IDS = [
+      "overview-step1",
+      "overview-step2",
+      "overview-step3",
+      "overview-step4",
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    function renderLatexIn(el) {
+      if (!el || typeof window.renderMathInElement !== "function") return;
+      try {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false },
+          ],
+          throwOnError: false,
+        });
+      } catch (e) {}
+    }
+
+    window.__onKatexReady = function() {
+      renderLatexIn(document.body);
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showError(msg) {
+      const b = $("error-banner");
+      const t = $("error-banner-text");
+      if (b && t) {
+        t.textContent = msg;
+        b.classList.remove("hidden");
+      }
+    }
+
+    function clearError() {
+      $("error-banner")?.classList.add("hidden");
+    }
+
+    function getEquationsList() {
+      return ($("equations-input")?.value || "")
+        .split("\n")
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function getDomainBounds() {
+      const dMin = parseFloat($("domain-min")?.value ?? "-4");
+      const dMax = parseFloat($("domain-max")?.value ?? "4");
+      return (Number.isFinite(dMin) && Number.isFinite(dMax) && dMin < dMax)
+        ? [dMin, dMax]
+        : [-4.0, 4.0];
+    }
+
+    // ---------------------------------------------------------------- ACCORDION & AUDIT DRAWER CONTROLS
+    function setPanelCollapsed(panelId, shouldCollapse) {
+      const card = $(panelId);
+      if (!card) return;
+      const body = card.querySelector(":scope > .panel-body");
+      if (!body) return;
+      body.classList.toggle("hidden", shouldCollapse);
+      card.classList.toggle("is-collapsed", shouldCollapse);
+
+      const btn = card.querySelector(`[data-toggle-for="${panelId}"]`);
+      if (btn) {
+        btn.innerHTML = shouldCollapse
+          ? `<span>Open</span><span>▸</span>`
+          : `<span>Close</span><span>▾</span>`;
+      }
+
+      if (!shouldCollapse && (panelId === "panel-step3-viz" || panelId === "card-plotly" || panelId === "card-geogebra")) {
+        setTimeout(() => {
+          resizeVisualCanvases();
+        }, 80);
+      }
+    }
+
+    function applyDefaultPresetAccordionState() {
+      // Open on preset load: Compact Equation/Lex summary + Live 3D Visualization Studio
+      setPanelCollapsed("panel-summary-strip", false);
+      setPanelCollapsed("panel-step3-viz", false);
+      setPanelCollapsed("card-geogebra", false);
+      setPanelCollapsed("card-plotly", false);
+
+      // Collapsed on preset load: Equations/Symbol Guesses, Detailed Lex Table, Meaning Inspector, Audit Drawer
+      setPanelCollapsed("panel-step1", true);
+      setPanelCollapsed("panel-step1-symbols", false); // ready inside Step 1 when Step 1 opens
+      setPanelCollapsed("panel-step2-lex", true);
+      setPanelCollapsed("panel-step4-explain", true);
+
+      if (state.auditOpen) {
+        state.auditOpen = false;
+        $("drawer-audit")?.classList.add("hidden");
+        const caret = $("audit-pill-caret");
+        if (caret) caret.textContent = "▸";
+      }
+    }
+
+    window.togglePanel = function(panelId) {
+      const card = $(panelId);
+      if (!card) return;
+      const body = card.querySelector(":scope > .panel-body");
+      if (!body) return;
+      setPanelCollapsed(panelId, !body.classList.contains("hidden"));
+    };
+
+    window.openAndScroll = function(panelId) {
+      setPanelCollapsed(panelId, false);
+      $(panelId)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.collapseAllPanels = function() {
+      ALL_PANEL_IDS.forEach(id => setPanelCollapsed(id, true));
+      state.auditOpen = false;
+      $("drawer-audit")?.classList.add("hidden");
+      const caret = $("audit-pill-caret");
+      if (caret) caret.textContent = "▸";
+    };
+
+    window.expandAllPanels = function() {
+      ALL_PANEL_IDS.forEach(id => setPanelCollapsed(id, false));
+      setTimeout(resizeVisualCanvases, 90);
+    };
+
+    window.toggleAuditDrawer = function() {
+      state.auditOpen = !state.auditOpen;
+      const drawer = $("drawer-audit");
+      if (drawer) {
+        drawer.classList.toggle("hidden", !state.auditOpen);
+        if (state.auditOpen) renderLatexIn(drawer);
+      }
+      const caret = $("audit-pill-caret");
+      if (caret) caret.textContent = state.auditOpen ? "▾" : "▸";
+    };
+
+    window.toggleStepOverview = function(overviewId) {
+      const box = $(overviewId);
+      if (!box) return;
+      const willShow = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willShow);
+      const btn = document.querySelector(`[data-ov-btn="${overviewId}"]`);
+      if (btn) btn.classList.toggle("active", willShow);
+      if (willShow) renderLatexIn(box);
+    };
+
+    window.toggleAllOverviews = function() {
+      state.allOverviewsShown = !state.allOverviewsShown;
+      ALL_OVERVIEW_IDS.forEach(id => {
+        const box = $(id);
+        if (box) {
+          box.classList.toggle("hidden", !state.allOverviewsShown);
+          if (state.allOverviewsShown) renderLatexIn(box);
+        }
+        const btn = document.querySelector(`[data-ov-btn="${id}"]`);
+        if (btn) btn.classList.toggle("active", state.allOverviewsShown);
+      });
+      const topBtn = $("btn-toggle-overviews");
+      if (topBtn) topBtn.classList.toggle("active", state.allOverviewsShown);
+    };
+
+    function resizeVisualCanvases() {
+      if (window.Plotly && $("plotly-canvas")?.data) {
+        try { Plotly.Plots.resize($("plotly-canvas")); } catch (e) {}
+      }
+      if (state.ggbApi && !state.ggbWebIframeMode && typeof state.ggbApi.setSize === "function") {
+        const c = $("geogebra-container");
+        if (c && c.clientWidth > 180) {
+          try { state.ggbApi.setSize(c.clientWidth, 540); } catch (e) {}
+        }
+      }
+    }
+
+    // ---------------------------------------------------------------- RENDER STEP OVERVIEWS
+    function renderStepOverviews(data) {
+      const ov = data.step_overviews || {};
+      const mapIds = [
+        { key: "step1", banner: "overview-step1-text" },
+        { key: "step2", banner: "overview-step2-text" },
+        { key: "step3", banner: "overview-step3-text" },
+        { key: "step4", banner: "overview-step4-text" },
+      ];
+      mapIds.forEach(item => {
+        const el = $(item.banner);
+        if (el && ov[item.key]) {
+          el.innerHTML = ov[item.key].brief;
+          renderLatexIn(el);
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------- COMPACT SUMMARY STRIP + AUDIT DRAWER
+    function renderSummaryAndAudit(data) {
+      const lex = data.lex_description;
+      const audit = data.critical_audit;
+      const syms = data.symbols || [];
+      const nVars = syms.filter(s => s.role === "variable").length;
+      const nParams = syms.filter(s => s.role === "parameter").length;
+      const nTotalSyms = Math.max(1, syms.length);
+      const nEqs = (data.parsed_equations || []).length;
+      const nBasis = (lex.reduced_groebner_basis || []).length;
+      const nSolved = (lex.explicit_solutions || []).length;
+      const nGuards = (audit.domain_guards || []).length;
+
+      const ctx = (syms[0]?.domain_context || "geometry");
+      const ctxLabel = ctx.charAt(0).toUpperCase() + ctx.slice(1);
+      $("domain-context-badge").textContent = ctxLabel;
+      $("summary-context-pill").textContent = ctxLabel;
+      $("eq-summary-chip").textContent = `${nEqs} Equation${nEqs === 1 ? "" : "s"}`;
+      $("lex-count-chip").textContent = `${nSolved} Solved · ${nBasis || nEqs} Gen`;
+      $("summary-geom-chip").textContent = lex.geometry_summary || "";
+
+      $("summary-ring-badge").innerHTML = `\\(${lex.ordering_latex}\\)`;
+      $("summary-order-chip").innerHTML = `\\(${lex.ordering_latex}\\)`;
+      $("lex-order-chip").innerHTML = `\\(${lex.ordering_latex}\\)`;
+      renderLatexIn($("summary-ring-badge"));
+      renderLatexIn($("summary-order-chip"));
+      renderLatexIn($("lex-order-chip"));
+
+      // Compact Equations Preview + Step 1 Full Math Preview
+      if ((data.parsed_equations || []).length) {
+        const casesBody = data.parsed_equations.map(pe => pe.latex).join(" \\\\[4pt] ");
+        const compactBody = data.parsed_equations.map(pe => pe.latex).join(", \\quad ");
+        const eqPreview = $("equations-math-preview");
+        if (eqPreview) {
+          eqPreview.innerHTML = data.parsed_equations.length > 1
+            ? `\\[\\begin{cases} ${casesBody} \\end{cases}\\]`
+            : `\\[${casesBody}\\]`;
+          renderLatexIn(eqPreview);
+        }
+        const compactEqs = $("compact-eqs-math");
+        if (compactEqs) {
+          compactEqs.innerHTML = `\\(${compactBody}\\)`;
+          renderLatexIn(compactEqs);
+        }
+      }
+
+      // Compact Lex Result + Sensitivities
+      const symLatexMap = {};
+      for (const s of syms) symLatexMap[s.name] = s.latex || s.name;
+
+      const compactLex = $("compact-lex-math");
+      const compactSens = $("compact-sens-chips");
+      let headlineLatex = "";
+      let sensHtml = "";
+
+      if ((lex.explicit_solutions || []).length > 0) {
+        // Prefer the surface/dependent solution (e.g. Y = ... in IS-LM, or first explicit solution)
+        const primarySol = lex.explicit_solutions.find(s => (s.depends_on || []).length >= 2)
+          || lex.explicit_solutions[0];
+        headlineLatex = primarySol.latex;
+        sensHtml = Object.entries(primarySol.sensitivities || {}).slice(0, 3).map(([dep, sInfo]) => {
+          const cls = sInfo.numeric >= 0 ? "pill-green" : "pill-amber";
+          const sign = sInfo.numeric >= 0 ? "+" : "";
+          const tLtx = primarySol.target_latex || primarySol.target;
+          const dLtx = symLatexMap[dep] || dep;
+          return `<button type="button" onclick="window.askMeaning('d${primarySol.target}/d${dep}')" class="${cls} cursor-pointer hover:brightness-95" title="Click to explain this sensitivity">
+            \\(\\frac{\\partial ${tLtx}}{\\partial ${dLtx}} = ${sign}${sInfo.numeric.toFixed(2)}\\)
+          </button>`;
+        }).join("");
+      } else if ((lex.reduced_groebner_basis || []).length > 0) {
+        const gLast = lex.reduced_groebner_basis[lex.reduced_groebner_basis.length - 1];
+        headlineLatex = `${gLast.latex} = 0`;
+        sensHtml = `<button type="button" onclick="window.askMeaning('${gLast.id}')" class="pill-blue cursor-pointer">Explain \\(g_{${gLast.index}}\\) ↗</button>`;
+      } else if ((data.visualization?.plotted_equations_latex || []).length > 0) {
+        headlineLatex = data.visualization.plotted_equations_latex[0];
+      }
+
+      if (compactLex) {
+        compactLex.innerHTML = headlineLatex ? `\\(${headlineLatex}\\)` : "";
+        renderLatexIn(compactLex);
+      }
+      if (compactSens) {
+        compactSens.innerHTML = sensHtml;
+        renderLatexIn(compactSens);
+      }
+
+      // Audit Status Pill + Donut + Bars
+      const hasSingularity = (audit.jacobian_summary || "").toLowerCase().includes("singular");
+      const isInconsistent = Boolean(lex.is_inconsistent);
+      const zeroReal = (typeof lex.quotient_dimension === "number") && (lex.real_roots || []).length === 0;
+
+      let passCount = 0, partialCount = 0, failCount = 0;
+      if (lex.is_polynomial_ideal) passCount++; else partialCount++;
+      if (nGuards === 0) passCount++; else partialCount++;
+      if (!isInconsistent) passCount++; else failCount++;
+      if (!hasSingularity) passCount++; else partialCount++;
+      if (!isInconsistent && !zeroReal) passCount++; else failCount++;
+      const infoCount = (lex.elimination_chain || []).length;
+
+      const auditPill = $("btn-audit-pill");
+      const auditDot = $("audit-pill-dot");
+      const auditLbl = $("audit-pill-label");
+      const classShort = lex.is_polynomial_ideal
+        ? (nGuards > 0 ? "Rational ℚ" : "Exact ℚ")
+        : "Analytic";
+
+      if (failCount > 0) {
+        auditPill.className = "pill-red cursor-pointer hover:brightness-95 transition";
+        auditDot.className = "h-2 w-2 rounded-full bg-red-500";
+      } else if (partialCount > 0) {
+        auditPill.className = "pill-amber cursor-pointer hover:brightness-95 transition";
+        auditDot.className = "h-2 w-2 rounded-full bg-amber-500";
+      } else {
+        auditPill.className = "pill-green cursor-pointer hover:brightness-95 transition";
+        auditDot.className = "h-2 w-2 rounded-full bg-emerald-500";
+      }
+      auditLbl.textContent = `${classShort} · ${passCount}/5`;
+
+      $("audit-class-pill").textContent = lex.is_polynomial_ideal
+        ? (nGuards > 0 ? "Rational ℚ (Guarded)" : "Exact ℚ Polynomial")
+        : "Analytic Fallback";
+      $("audit-class-pill").className = lex.is_polynomial_ideal
+        ? (nGuards > 0 ? "pill-amber" : "pill-green")
+        : "pill-blue";
+
+      const bars = [
+        { label: "Active Variables in Lexicographic Order", pct: Math.round((nVars / nTotalSyms) * 100), count: nVars, color: "#2563eb" },
+        { label: "Tunable Parameters (Interactive Sliders)", pct: Math.round((nParams / nTotalSyms) * 100), count: nParams, color: "#06b6d4" },
+        { label: "Reduced Lex Gröbner Generators / Rules", pct: Math.min(100, Math.round(((nBasis || nEqs) / Math.max(1, nVars + 1)) * 100)), count: lex.is_polynomial_ideal ? nBasis : nEqs, color: "#ec4899" },
+        { label: "Denominator Guards (Q ≠ 0) & Slices", pct: Math.min(100, (nGuards + (data.visualization.non_axis_variables || []).length) * 25), count: nGuards + (data.visualization.non_axis_variables || []).length, color: "#f59e0b" },
+      ];
+
+      $("horizontal-bars-list").innerHTML = bars.map(b => `
+        <div class="space-y-1">
+          <div class="text-xs font-medium text-slate-700">${escapeHtml(b.label)}</div>
+          <div class="flex items-center gap-2.5">
+            <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${Math.max(b.count > 0 ? 8 : 0, b.pct)}%; background-color: ${b.color};"></div>
+            </div>
+            <span class="w-9 text-right text-[11px] text-slate-500">${b.pct}%</span>
+            <span class="w-5 text-right text-xs font-bold text-slate-800">${b.count}</span>
+          </div>
+        </div>
+      `).join("");
+
+      const segments = [
+        { label: "Pass (Verified)", count: passCount, color: "#10b981" },
+        { label: "Guarded / Analytic", count: partialCount, color: "#f59e0b" },
+        { label: "Singular / Empty ℝ", count: failCount, color: "#ef4444" },
+        { label: "Elimination Steps", count: infoCount, color: "#94a3b8" },
+      ];
+
+      const totalChart = Math.max(1, segments.reduce((acc, s) => acc + s.count, 0));
+      let offset = 0;
+      const circlesHtml = segments.filter(s => s.count > 0).map(s => {
+        const dash = (s.count / totalChart) * 100;
+        const c = `<circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="${s.color}" stroke-width="5.2" stroke-dasharray="${Math.max(0.5, dash - 0.8)} ${100 - Math.max(0.5, dash - 0.8)}" stroke-dashoffset="${-offset}"></circle>`;
+        offset += dash;
+        return c;
+      }).join("");
+
+      $("audit-donut-svg").innerHTML = `<circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#f1f5f9" stroke-width="5.2"></circle>${circlesHtml}`;
+      $("audit-donut-legend").innerHTML = segments.map(s => `
+        <div class="flex items-center justify-between border-b border-slate-100 pb-1 last:border-0">
+          <span class="flex items-center gap-1.5 text-slate-600">
+            <span class="h-2 w-2 rounded-sm inline-block" style="background-color: ${s.color}"></span>
+            <span>${escapeHtml(s.label)}</span>
+          </span>
+          <span class="font-semibold text-slate-800">${s.count}</span>
+        </div>
+      `).join("");
+
+      // Critical Mathematician Notes
+      const notesStrip = $("critical-notes-strip");
+      const guardBadges = (audit.domain_guards || []).map(g =>
+        `<span class="pill-amber mr-1">Guard (\\(f_{${g.equation_id.replace('f', '')}}\\)): \\(${g.latex}\\)</span>`
+      ).join("");
+      const notesItems = (audit.mathematician_notes || []).map(n => `<div>• ${n}</div>`).join("");
+      notesStrip.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <b class="text-slate-800">Dimensional Balance:</b>
+          <span>${escapeHtml(audit.structural_balance)}</span>
+          ${guardBadges}
+        </div>
+        <div><b class="text-slate-800">Jacobian Check:</b> ${escapeHtml(audit.jacobian_summary)}</div>
+        <div><b class="text-slate-800">Real \\(V_{\\mathbb{R}}(I)\\) vs. Complex \\(V_{\\mathbb{C}}(I)\\):</b> ${escapeHtml(audit.real_vs_complex_note)}</div>
+        ${notesItems}
+      `;
+      renderLatexIn(notesStrip);
+    }
+
+    // ---------------------------------------------------------------- STEP 1: SYMBOLS TABLE
+    function renderSymbolsTable() {
+      const tbody = $("symbols-table-body");
+      if (!tbody) return;
+      $("symbol-count-badge").textContent = `${state.symbols.length} Symbol${state.symbols.length === 1 ? "" : "s"}`;
+
+      const axesMap = state.lastAnalysis?.visualization?.geogebra?.axes_mapping || {};
+      const invAxes = {};
+      Object.entries(axesMap).forEach(([ax, vName]) => {
+        if (vName) invAxes[vName] = ax;
+      });
+
+      let varRank = 0;
+      const totalVars = state.symbols.filter(s => s.role === "variable").length;
+
+      tbody.innerHTML = state.symbols.map((sym, idx) => {
+        const isVar = sym.role === "variable";
+        if (isVar) varRank += 1;
+
+        const bindingBadge = !isVar
+          ? `<span class="pill-amber">Slider = ${Number(sym.value ?? 1).toFixed(2)}</span>`
+          : (invAxes[sym.name]
+              ? `<span class="pill-green">GeoGebra \\(${invAxes[sym.name]}\\)-axis</span>`
+              : `<span class="pill-blue">Eliminated (#${varRank})</span>`);
+
+        const altPills = (sym.alternatives || []).map(alt => {
+          const isSelected = alt === sym.meaning;
+          return `<button
+            type="button"
+            onclick="window.pickGuessAlternative(${idx}, '${escapeHtml(alt).replace(/'/g, "\\'")}')"
+            class="px-2 py-0.5 rounded text-[11px] border transition ${
+              isSelected
+                ? "bg-blue-50 border-blue-300 text-blue-700 font-semibold"
+                : "bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-900"
+            }"
+          >${escapeHtml(alt)}</button>`;
+        }).join("");
+
+        return `
+          <tr class="bg-white hover:bg-slate-50/70 transition">
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-400 align-top">
+              <div>${idx + 1}</div>
+              <div class="flex items-center justify-center gap-0.5 mt-1">
+                <button type="button" onclick="window.moveSymbol(${idx}, -1)" class="px-1 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[9px] text-slate-700" title="Eliminate earlier">▲</button>
+                <button type="button" onclick="window.moveSymbol(${idx}, 1)" class="px-1 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[9px] text-slate-700" title="Eliminate later">▼</button>
+              </div>
+            </td>
+
+            <td class="py-2.5 px-3 align-top">
+              <button type="button" onclick="window.askMeaning('${escapeHtml(sym.name)}')" class="math-formula text-base font-bold text-slate-900 hover:text-blue-600 flex items-center gap-1.5">
+                <span>\\(${sym.latex || sym.name}\\)</span>
+              </button>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                ${isVar ? `Order #${varRank} of ${totalVars}` : "Parameter"}
+              </div>
+            </td>
+
+            <td class="py-2.5 px-3 align-top space-y-1.5">
+              <input
+                type="text"
+                value="${escapeHtml(sym.meaning)}"
+                oninput="window.updateSymbolMeaning(${idx}, this.value)"
+                placeholder="What does ${escapeHtml(sym.name)} represent?"
+                class="ui-input w-full px-2.5 py-1 text-xs"
+              />
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="text-[10px] font-semibold text-slate-400 mr-0.5">Guesses:</span>
+                ${altPills}
+              </div>
+            </td>
+
+            <td class="py-2.5 px-3 text-center align-top">
+              <select onchange="window.updateSymbolRole(${idx}, this.value)" class="ui-input px-2 py-1 text-xs font-medium">
+                <option value="variable" ${isVar ? "selected" : ""}>Variable (lex)</option>
+                <option value="parameter" ${!isVar ? "selected" : ""}>Parameter</option>
+              </select>
+            </td>
+
+            <td class="py-2.5 px-3 text-center align-top">
+              <input type="number" step="0.25" value="${Number(sym.value ?? 1).toString()}" onchange="window.updateSymbolValue(${idx}, this.value)" class="ui-input w-20 px-2 py-1 text-xs text-right" />
+            </td>
+
+            <td class="py-2.5 px-3 align-top space-y-1">
+              <div>${bindingBadge}</div>
+              <button type="button" onclick="window.askMeaning('${escapeHtml(sym.name)}')" class="text-[11px] text-blue-600 hover:underline font-medium">
+                Explain role &rarr;
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      renderLatexIn(tbody);
+    }
+
+    window.moveSymbol = function(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.symbols.length) return;
+      const tmp = state.symbols[idx];
+      state.symbols[idx] = state.symbols[target];
+      state.symbols[target] = tmp;
+      state.axisOverride = null;
+      renderSymbolsTable();
+      window.runFullAnalysis();
+    };
+
+    window.updateSymbolRole = function(idx, role) {
+      if (!state.symbols[idx]) return;
+      state.symbols[idx].role = role;
+      state.axisOverride = null;
+      renderSymbolsTable();
+      window.runFullAnalysis();
+    };
+
+    window.updateSymbolValue = function(idx, val) {
+      if (!state.symbols[idx]) return;
+      const num = parseFloat(val);
+      if (Number.isFinite(num)) {
+        state.symbols[idx].value = num;
+        state.sliceValues[state.symbols[idx].name] = num;
+        window.runFullAnalysis();
+      }
+    };
+
+    window.updateSymbolMeaning = function(idx, text) {
+      if (!state.symbols[idx]) return;
+      state.symbols[idx].meaning = text;
+    };
+
+    window.pickGuessAlternative = function(idx, text) {
+      if (!state.symbols[idx]) return;
+      state.symbols[idx].meaning = text;
+      renderSymbolsTable();
+      window.runFullAnalysis();
+    };
+
+    window.detectAndGuessSymbols = async function() {
+      clearError();
+      const equations = getEquationsList();
+      if (!equations.length) {
+        showError("Enter at least one equation first.");
+        return;
+      }
+      try {
+        const resp = await fetch("/api/symbols/guess", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ equations, existing_symbols: state.symbols }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Failed to parse symbols.");
+        state.symbols = data.symbols || [];
+        const ctx = data.domain_detected || "geometry";
+        $("domain-context-badge").textContent = ctx.charAt(0).toUpperCase() + ctx.slice(1);
+        if ((data.parsed_preview || []).length) {
+          const casesBody = data.parsed_preview.map(p => p.latex).join(" \\\\[4pt] ");
+          $("equations-math-preview").innerHTML = data.parsed_preview.length > 1
+            ? `\\[\\begin{cases} ${casesBody} \\end{cases}\\]`
+            : `\\[${casesBody}\\]`;
+          renderLatexIn($("equations-math-preview"));
+        }
+        renderSymbolsTable();
+      } catch (err) {
+        showError(err.message);
+      }
+    };
+
+    // ---------------------------------------------------------------- STEP 2: LEX TABLE
+    window.filterLexTable = function(filterVal) {
+      state.lexFilter = filterVal;
+      if (state.lastAnalysis) renderLexStage(state.lastAnalysis, true);
+    };
+
+    function renderLexStage(data, preserveSpotlight = false) {
+      const lex = data.lex_description;
+      const audit = data.critical_audit;
+      const tbody = $("lex-table-body");
+      const hasGuards = (audit.domain_guards || []).length > 0;
+      const exactQ = Boolean(lex.is_polynomial_ideal);
+
+      const symLatexMap = {};
+      for (const s of data.symbols || []) symLatexMap[s.name] = s.latex || s.name;
+
+      const rows = [];
+
+      if (state.lexFilter === "all" || state.lexFilter === "solution") {
+        for (const sol of lex.explicit_solutions || []) {
+          const tLtx = sol.target_latex || sol.target;
+          const sensTags = Object.entries(sol.sensitivities || {}).slice(0, 3).map(([dep, sInfo]) => {
+            const cls = sInfo.numeric >= 0 ? "pill-green" : "pill-amber";
+            const sign = sInfo.numeric >= 0 ? "+" : "";
+            const dLtx = symLatexMap[dep] || dep;
+            return `<button type="button" onclick="window.askMeaning('d${sol.target}/d${dep}')" class="${cls} hover:brightness-95 cursor-pointer py-0.5">
+              \\(\\frac{\\partial ${tLtx}}{\\partial ${dLtx}} = ${sign}${sInfo.numeric.toFixed(2)}\\)
+            </button>`;
+          }).join(" ");
+
+          rows.push({
+            badgeLatex: tLtx,
+            titleHtml: `<b>Closed-Form Solution for \\(${tLtx}\\)</b>`,
+            formulaLatex: sol.latex,
+            exactStatus: exactQ ? "solid-pass" : "warn",
+            guardStatus: hasGuards ? "warn" : "pass",
+            elimStatus: "pass",
+            tagsHtml: `${sensTags} <button type="button" onclick="window.askMeaning('${escapeHtml(sol.target)}')" class="pill-blue cursor-pointer">Explain \\(${tLtx}\\) ↗</button>`,
+            metaLeft: sol.domain_explanation,
+            metaRight: `Depends on: ${(sol.depends_on || []).map(d => `\\(${symLatexMap[d] || d}\\)`).join(", ") || "Constant"}`,
+            clickQuery: sol.target,
+          });
+        }
+      }
+
+      if (state.lexFilter === "all" || state.lexFilter === "groebner") {
+        for (const g of lex.reduced_groebner_basis || []) {
+          const eliminatedCount = (lex.ordered_variables || []).length - (g.variables_present || []).length;
+          rows.push({
+            badgeLatex: `g_{${g.index}}`,
+            titleHtml: `<b>Reduced \\(\\operatorname{lex}\\) Generator \\(g_{${g.index}}\\)</b> <span class="text-slate-500 font-normal">(deg ${g.total_degree}, \\(\\operatorname{LT} = ${g.leading_term_latex}\\))</span>`,
+            formulaLatex: `${g.latex} = 0`,
+            exactStatus: "solid-pass",
+            guardStatus: hasGuards ? "warn" : "pass",
+            elimStatus: eliminatedCount > 0 ? "solid-pass" : "neutral",
+            tagsHtml: `<button type="button" onclick="window.askMeaning('${g.id}')" class="pill-green cursor-pointer">Explain \\(g_{${g.index}}\\) ↗</button>`,
+            metaLeft: g.domain_explanation,
+            metaRight: `Active: ${(g.variables_present || []).map(v => `\\(${symLatexMap[v] || v}\\)`).join(", ") || "Constant"}`,
+            clickQuery: g.id,
+          });
+        }
+      }
+
+      if (state.lexFilter === "all" || state.lexFilter === "elimination") {
+        for (const st of (lex.elimination_chain || []).filter(s => s.step > 0)) {
+          rows.push({
+            badgeLatex: `I_{${st.step}}`,
+            titleHtml: `<b>Elimination Ideal \\(${st.ring_latex}\\)</b>`,
+            formulaLatex: (st.generators_latex || []).join(", \\quad "),
+            exactStatus: exactQ ? "pass" : "warn",
+            guardStatus: hasGuards ? "warn" : "pass",
+            elimStatus: "solid-pass",
+            tagsHtml: `<button type="button" onclick="window.askMeaning('${st.id}')" class="pill-blue cursor-pointer">Explain \\(I_{${st.step}}\\) ↗</button>`,
+            metaLeft: st.domain_explanation,
+            metaRight: `Eliminated: ${st.eliminated_variables.map(v => `\\(${symLatexMap[v] || v}\\)`).join(", ")}`,
+            clickQuery: st.id,
+          });
+        }
+      }
+
+      function statusIcon(kind) {
+        if (kind === "solid-pass") return `<span class="status-dot-solid-pass">✓</span>`;
+        if (kind === "pass") return `<span class="status-dot-pass">✓</span>`;
+        if (kind === "warn") return `<span class="status-dot-warn">−</span>`;
+        if (kind === "fail") return `<span class="status-dot-fail">✕</span>`;
+        return `<span class="status-dot-neutral">−</span>`;
+      }
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-5 px-4 text-center text-slate-400">No items match the current filter.</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map((r, i) => `
+          <tr class="bg-white">
+            <td colspan="6" class="p-0">
+              <div class="grid grid-cols-12 items-center py-3 px-3.5 gap-2 hover:bg-slate-50/70 transition">
+                <div class="col-span-1 text-center font-semibold text-slate-400">
+                  <div>${i + 1}</div>
+                  <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-slate-100 text-[11px] text-slate-700">\\(${r.badgeLatex}\\)</span>
+                </div>
+                <div class="col-span-11 lg:col-span-5 space-y-1 cursor-pointer" onclick="window.askMeaning('${escapeHtml(r.clickQuery)}')">
+                  <div class="text-xs text-slate-800">${r.titleHtml}</div>
+                  <div class="math-formula overflow-x-auto py-0.5">\\(${r.formulaLatex}\\)</div>
+                </div>
+                <div class="col-span-4 lg:col-span-1 text-center">${statusIcon(r.exactStatus)}</div>
+                <div class="col-span-4 lg:col-span-1 text-center">${statusIcon(r.guardStatus)}</div>
+                <div class="col-span-4 lg:col-span-1 text-center">${statusIcon(r.elimStatus)}</div>
+                <div class="col-span-12 lg:col-span-3 flex flex-wrap gap-1.5 items-center">${r.tagsHtml}</div>
+              </div>
+              <div class="px-4 py-1.5 bg-slate-50/70 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span>${escapeHtml(r.metaLeft)}</span>
+                <span class="font-medium text-slate-700">${r.metaRight}</span>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+        renderLatexIn(tbody);
+      }
+
+      renderQuickExplainChips(data);
+      if (!preserveSpotlight && data.spotlight_explanation) {
+        renderExplanationCard(data.spotlight_explanation);
+      }
+    }
+
+    // ---------------------------------------------------------------- STEP 4: MEANING INSPECTOR
+    function renderQuickExplainChips(data) {
+      const box = $("explain-quick-chips");
+      if (!box) return;
+      const symLtx = {};
+      for (const s of data.symbols || []) symLtx[s.name] = s.latex || s.name;
+      const chips = [];
+
+      for (const s of data.symbols || []) {
+        chips.push({ html: `\\(${s.latex || s.name}\\)`, query: s.name, cls: "pill-blue" });
+      }
+      for (const eq of data.parsed_equations || []) {
+        chips.push({ html: `\\(f_{${eq.index}}\\)`, query: eq.id, cls: "pill-green" });
+      }
+      for (const g of data.lex_description?.reduced_groebner_basis || []) {
+        chips.push({ html: `\\(g_{${g.index}}\\)`, query: g.id, cls: "pill-green" });
+      }
+      for (const sol of (data.lex_description?.explicit_solutions || []).slice(0, 2)) {
+        const tL = sol.target_latex || sol.target;
+        for (const dep of (sol.depends_on || []).slice(0, 2)) {
+          const dL = symLtx[dep] || dep;
+          chips.push({ html: `\\(\\frac{\\partial ${tL}}{\\partial ${dL}}\\)`, query: `d${sol.target}/d${dep}`, cls: "pill-amber" });
+        }
+      }
+      for (const c of ["lex", "groebner", "elimination", "domain guard", "jacobian"]) {
+        chips.push({ html: escapeHtml(c), query: c, cls: "pill-slate" });
+      }
+
+      box.innerHTML = chips.map(ch => `
+        <button type="button" onclick="window.askMeaning('${escapeHtml(ch.query)}')" class="${ch.cls} hover:brightness-95 cursor-pointer transition">
+          ${ch.html}
+        </button>
+      `).join("");
+      renderLatexIn(box);
+    }
+
+    function renderExplanationCard(exp) {
+      $("exp-category").textContent = exp.category || "Explanation";
+      $("exp-title").innerHTML = exp.title || "";
+      $("exp-domain").innerHTML = exp.domain_meaning || "";
+      $("exp-math").innerHTML = exp.mathematical_meaning || "";
+
+      const ltxBox = $("exp-latex");
+      if (exp.latex) {
+        ltxBox.classList.remove("hidden");
+        ltxBox.innerHTML = `\\[${exp.latex}\\]`;
+      } else {
+        ltxBox.classList.add("hidden");
+      }
+
+      $("exp-details").innerHTML = (exp.details || []).map(d => `<li class="leading-relaxed">• ${d}</li>`).join("");
+      renderLatexIn($("explain-card-body"));
+    }
+
+    window.askMeaning = async function(queryStr) {
+      $("explain-query-input").value = queryStr;
+      setPanelCollapsed("panel-step4-explain", false);
+      await window.submitExplainQuery();
+      $("panel-step4-explain")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    window.submitExplainQuery = async function() {
+      const q = ($("explain-query-input")?.value || "").trim();
+      if (!q) return;
+      try {
+        const resp = await fetch("/api/explain", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query: q,
+            equations: getEquationsList(),
+            symbols: state.symbols,
+            domain: getDomainBounds(),
+            axis_vars: state.axisOverride,
+            slice_values: state.sliceValues,
+          }),
+        });
+        const exp = await resp.json();
+        if (!resp.ok) throw new Error(exp.detail || "Could not explain query.");
+        renderExplanationCard(exp);
+      } catch (err) {
+        showError(err.message);
+      }
+    };
+
+    // ---------------------------------------------------------------- STEP 3: DUAL VISUALIZATION
+    window.setVizLayout = function(mode) {
+      state.vizLayout = mode;
+      const ggbCard = $("card-geogebra");
+      const pltCard = $("card-plotly");
+      ["dual", "ggb", "plotly"].forEach(k => {
+        const b = $(`layout-btn-${k}`);
+        if (b) {
+          b.className = k === mode
+            ? "px-2 py-0.5 rounded font-semibold bg-blue-600 text-white"
+            : "px-2 py-0.5 rounded font-medium text-slate-500 hover:text-slate-900";
+        }
+      });
+
+      if (mode === "dual") {
+        ggbCard.className = "xl:col-span-7 acc-card overflow-hidden bg-white";
+        pltCard.className = "xl:col-span-5 acc-card overflow-hidden bg-white";
+      } else if (mode === "ggb") {
+        ggbCard.className = "xl:col-span-12 acc-card overflow-hidden bg-white";
+        pltCard.className = "hidden";
+      } else {
+        ggbCard.className = "hidden";
+        pltCard.className = "xl:col-span-12 acc-card overflow-hidden bg-white";
+      }
+      setTimeout(resizeVisualCanvases, 90);
+    };
+
+    function renderVisualizationStage(data) {
+      const viz = data.visualization;
+      const ggb = viz.geogebra;
+      const orderedVars = data.lex_description.ordered_variables || [];
+
+      $("viz-axes-chip").textContent = `(${viz.chosen_axes_variables.join(", ")})`;
+
+      const pill = $("plotted-eqs-pill");
+      pill.innerHTML = (viz.plotted_equations_latex || []).map(l => `\\(${l}\\)`).join(" \\(\\cap\\) ");
+      renderLatexIn(pill);
+
+      ["x", "y", "z"].forEach(ax => {
+        const sel = $(`axis-select-${ax}`);
+        if (!sel) return;
+        const cur = ggb.axes_mapping[ax] || "";
+        const opts = orderedVars.map(v => `<option value="${escapeHtml(v)}" ${v === cur ? "selected" : ""}>${escapeHtml(v)}</option>`);
+        opts.push(`<option value="" ${!cur ? "selected" : ""}>(none)</option>`);
+        sel.innerHTML = opts.join("");
+      });
+
+      // Short-axis full-meaning micro-legend so 3D canvas stays uncluttered
+      const fullLbls = ggb.axis_full_labels || {};
+      const axColors = { x: "text-red-600", y: "text-emerald-600", z: "text-blue-600" };
+      const legendParts = ["x", "y", "z"]
+        .filter(ax => ggb.axes_mapping[ax])
+        .map(ax => `<span><b class="${axColors[ax]}">${ax}</b>: ${escapeHtml(fullLbls[ax] || ggb.axes_mapping[ax])}</span>`);
+      $("axis-legend-strip").innerHTML = legendParts.join("");
+
+      renderSlidersBar(data);
+
+      const b = ggb.bounds || {};
+      const boundsNote = Number.isFinite(b.xmin)
+        ? `\n# Auto-frame bounds: x∈[${b.xmin}, ${b.xmax}], y∈[${b.ymin}, ${b.ymax}], z∈[${b.zmin}, ${b.zmax}]`
+        : "";
+      $("ggb-script-preview").textContent = (ggb.script_text || "// No commands") + boundsNote;
+
+      syncGeoGebraScene(ggb);
+      renderPlotlyViewport(viz.plotly);
+
+      const roots = data.lex_description.real_roots || [];
+      const excl = data.lex_description.excluded_by_domain_guards || [];
+      const footer = $("witness-roots-footer");
+      if (roots.length > 0) {
+        const rootStrs = roots.map(pt => `\\((${pt.map(v => v.toFixed(3)).join(", ")})\\)`).join(", \\; ");
+        footer.innerHTML = `<b class="text-emerald-700">Verified Real Witness Solutions (${roots.length}):</b> ${rootStrs}` +
+          (excl.length ? ` <span class="pill-amber ml-1.5">Filtered ${excl.length} division-by-zero root(s)</span>` : "");
+        renderLatexIn(footer);
+      } else {
+        footer.innerHTML = `<b class="text-slate-700">Geometry:</b> ${escapeHtml(data.lex_description.geometry_summary)}`;
+      }
+    }
+
+    window.onAxisMappingChanged = function() {
+      const chosen = ["x", "y", "z"].map(ax => $(`axis-select-${ax}`)?.value || "").filter(Boolean);
+      const unique = [...new Set(chosen)];
+      if (unique.length > 0) {
+        state.axisOverride = unique;
+        window.runFullAnalysis(true);
+      }
+    };
+
+    function renderSlidersBar(data) {
+      const bar = $("sliders-bar");
+      const grid = $("sliders-grid");
+      const params = (data.symbols || []).filter(s => s.role === "parameter");
+      const sliceVars = (!data.visualization.used_elimination_projection)
+        ? (data.visualization.non_axis_variables || []).map(nv => {
+            const meta = (data.symbols || []).find(s => s.name === nv) || { name: nv, meaning: nv, value: 0 };
+            return { ...meta, isSlice: true };
+          })
+        : [];
+
+      const items = [...params, ...sliceVars];
+      if (!items.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      const [dMin, dMax] = getDomainBounds();
+
+      grid.innerHTML = items.map(item => {
+        const curVal = Number(
+          item.isSlice
+            ? (data.visualization.active_slice_values?.[item.name] ?? item.value ?? 0)
+            : (item.value ?? 1)
+        );
+        const span = Math.max(Math.abs(curVal) * 2.5, Math.abs(dMax - dMin) * 0.6, 5.0);
+        const sMin = (curVal - span / 2).toFixed(1);
+        const sMax = (curVal + span / 2).toFixed(1);
+        return `
+          <div class="bg-slate-50/80 border border-slate-200/80 rounded-md p-2 space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800 truncate max-w-[180px]" title="${escapeHtml(item.meaning)}">
+                \\(${item.latex || item.name}\\) <span class="text-slate-400 font-normal">(${item.isSlice ? "slice" : "param"})</span>
+              </span>
+              <span id="sl-lbl-${escapeHtml(item.name)}" class="font-semibold text-blue-600">${curVal.toFixed(2)}</span>
+            </div>
+            <input type="range" min="${sMin}" max="${sMax}" step="0.05" value="${curVal}" oninput="window.onLiveSliderInput('${escapeHtml(item.name)}', this.value, ${Boolean(item.isSlice)})" />
+          </div>
+        `;
+      }).join("");
+      renderLatexIn(grid);
+    }
+
+    window.onLiveSliderInput = function(symName, rawVal, isSlice) {
+      const val = parseFloat(rawVal);
+      if (!Number.isFinite(val)) return;
+      const lbl = $(`sl-lbl-${symName}`);
+      if (lbl) lbl.textContent = val.toFixed(2);
+      if (isSlice) state.sliceValues[symName] = val;
+      else {
+        const sObj = state.symbols.find(s => s.name === symName);
+        if (sObj) sObj.value = val;
+      }
+      if (state.sliderTimer) clearTimeout(state.sliderTimer);
+      state.sliderTimer = setTimeout(() => window.runFullAnalysis(true), 140);
+    };
+
+    // ---------------------------------------------------------------- GEOGEBRA 3D ENGINE (CLEAN, AUTO-FRAMED, NO KEYBOARD/ALGEBRA BY DEFAULT)
+    function getDesiredPerspective() {
+      if (state.ggbApp === "cas") return "C";
+      if (state.ggbApp === "graphing") return state.ggbShowAlgebra ? "AG" : "G";
+      // 3D Graphics ONLY ("T") hides Algebra sidebar by default; "AT" shows Algebra + 3D
+      return state.ggbShowAlgebra ? "AT" : "T";
+    }
+
+    function updateAlgebraButtonUi() {
+      const btn = $("btn-ggb-algebra");
+      if (!btn) return;
+      btn.textContent = state.ggbShowAlgebra ? "Algebra: On" : "Algebra: Off";
+      btn.className = state.ggbShowAlgebra
+        ? "px-2 py-0.5 rounded border border-blue-300 bg-blue-50 text-blue-700 font-semibold"
+        : "px-2 py-0.5 rounded border border-slate-200 bg-white text-slate-600 hover:text-slate-900 font-medium";
+    }
+
+    function initGeoGebraEngine() {
+      const container = $("geogebra-container");
+      if (!container) return;
+
+      if (state.ggbWebIframeMode || typeof window.GGBApplet === "undefined") {
+        state.ggbApi = null;
+        const url = state.ggbApp === "cas"
+          ? "https://www.geogebra.org/cas?embed"
+          : `https://www.geogebra.org/${state.ggbApp}?embed`;
+        $("ggb-engine-badge").textContent = "geogebra.org/3d Web";
+        container.innerHTML = `<iframe src="${url}" class="w-full h-[540px] border-0 bg-white" allow="fullscreen"></iframe>`;
+        return;
+      }
+
+      $("ggb-engine-badge").textContent = `Live ${state.ggbApp.toUpperCase()} Sync`;
+      container.innerHTML = `<div id="ggb-applet-mount" class="w-full h-[540px]"></div>`;
+
+      const isCas = state.ggbApp === "cas";
+      const params = {
+        appName: state.ggbApp,
+        perspective: getDesiredPerspective(),
+        width: Math.max(container.clientWidth || 760, 340),
+        height: 540,
+        showToolBar: isCas,
+        showAlgebraInput: isCas || state.ggbShowAlgebra,
+        showMenuBar: false,
+        showResetIcon: true,
+        showZoomButtons: true,
+        enableShiftDragZoom: true,
+        enableRightClick: true,
+        errorDialogsActive: false,
+        allowStyleBar: false,
+        preventFocus: true,
+        showKeyboardOnFocus: false,
+        appletOnLoad: function(api) {
+          state.ggbApi = api;
+          state.ggbBooted = true;
+          try { api.setPerspective(getDesiredPerspective()); } catch (e) {}
+          if (state.pendingGgbPayload) applyGeoGebraCommands(api, state.pendingGgbPayload);
+        }
+      };
+
+      try {
+        const applet = new window.GGBApplet(params, true);
+        applet.inject("ggb-applet-mount");
+      } catch (e) {
+        container.innerHTML = `<iframe src="https://www.geogebra.org/3d?embed" class="w-full h-[540px] border-0"></iframe>`;
+      }
+    }
+
+    window.switchGeoGebraMode = function(appName, webIframe) {
+      state.ggbApp = appName;
+      state.ggbWebIframeMode = Boolean(webIframe);
+      const activeTab = webIframe ? "web" : appName;
+      ["3d", "cas", "graphing", "web"].forEach(t => {
+        const btn = $(`ggb-tab-${t}`);
+        if (btn) {
+          btn.className = t === activeTab
+            ? "px-2 py-0.5 rounded bg-blue-600 text-white font-semibold"
+            : "px-2 py-0.5 rounded bg-slate-100 text-slate-600 hover:text-slate-900";
+        }
+      });
+      initGeoGebraEngine();
+    };
+
+    window.toggleGeoGebraAlgebra = function() {
+      state.ggbShowAlgebra = !state.ggbShowAlgebra;
+      updateAlgebraButtonUi();
+      if (state.ggbApi && !state.ggbWebIframeMode) {
+        try {
+          state.ggbApi.setPerspective(getDesiredPerspective());
+          if (typeof state.ggbApi.showAlgebraInput === "function") {
+            state.ggbApi.showAlgebraInput(state.ggbShowAlgebra || state.ggbApp === "cas");
+          }
+          // Re-apply framing after perspective resize
+          const gen = ++state.ggbSyncGeneration;
+          setTimeout(() => {
+            if (gen === state.ggbSyncGeneration && state.pendingGgbPayload?.bounds) {
+              frameGeoGebraBounds(
+                state.ggbApi,
+                state.pendingGgbPayload.bounds,
+                state.ggbApp,
+                state.pendingGgbPayload.view_direction
+              );
+            }
+          }, 120);
+        } catch (e) {
+          initGeoGebraEngine();
+        }
+      }
+    };
+
+    function frameGeoGebraBounds(api, bounds, appName, viewDirection = null) {
+      if (!api || !bounds) return;
+      const { xmin, xmax, ymin, ymax, zmin, zmax } = bounds;
+      if (![xmin, xmax, ymin, ymax].every(Number.isFinite)) return;
+      try {
+        if (appName === "graphing") {
+          api.setCoordSystem(xmin, xmax, ymin, ymax);
+        } else if (appName === "3d") {
+          if (Number.isFinite(zmin) && Number.isFinite(zmax)) {
+            // 7-arg signature sets 3D Graphics bounds directly with Z vertical (yVertical = false)
+            api.setCoordSystem(xmin, xmax, ymin, ymax, zmin, zmax, false);
+          } else {
+            api.setCoordSystem(xmin, xmax, ymin, ymax);
+          }
+          if (Array.isArray(viewDirection) && viewDirection.length === 3 && viewDirection.every(Number.isFinite)) {
+            try {
+              api.evalCommand(`SetViewDirection((${viewDirection[0]}, ${viewDirection[1]}, ${viewDirection[2]}))`);
+            } catch (errVd) {}
+          }
+        }
+      } catch (e) {
+        try {
+          if (Number.isFinite(zmin) && Number.isFinite(zmax)) {
+            api.setCoordSystem(xmin, xmax, ymin, ymax, zmin, zmax);
+          }
+        } catch (err2) {
+          console.warn("GeoGebra setCoordSystem skipped:", err2);
+        }
+      }
+    }
+
+    window.reframeGeoGebra = function() {
+      const ggb = state.lastAnalysis?.visualization?.geogebra;
+      if (state.ggbApi && ggb?.bounds && !state.ggbWebIframeMode) {
+        frameGeoGebraBounds(state.ggbApi, ggb.bounds, state.ggbApp, ggb.view_direction);
+      }
+    };
+
+    function syncGeoGebraScene(ggbPayload) {
+      state.pendingGgbPayload = ggbPayload;
+      if (!state.ggbBooted && !state.ggbWebIframeMode) {
+        state.ggbBooted = true;
+        initGeoGebraEngine();
+        return;
+      }
+      if (state.ggbApi && !state.ggbWebIframeMode) {
+        applyGeoGebraCommands(state.ggbApi, ggbPayload);
+      }
+    }
+
+    function applyGeoGebraCommands(api, ggbPayload) {
+      if (!api || !ggbPayload) return;
+      const gen = ++state.ggbSyncGeneration;
+
+      try {
+        if (typeof api.newConstruction === "function") api.newConstruction();
+        else api.reset();
+      } catch (e) {}
+
+      // Ensure clean perspective (no Algebra sidebar or virtual keyboard unless user opted in)
+      try {
+        if (state.ggbApp !== "cas") {
+          api.setPerspective(getDesiredPerspective());
+        }
+      } catch (e) {}
+
+      // Short, non-overlapping axis labels (e.g. E, G, Y)
+      const lbls = ggbPayload.axis_labels || { x: "x", y: "y", z: "z" };
+      try { api.setAxisLabels(1, lbls.x, lbls.y, lbls.z); } catch (e) {}
+      try { api.setAxisLabels(-1, lbls.x, lbls.y, lbls.z); } catch (e) {}
+
+      for (const cmd of ggbPayload.commands || []) {
+        try {
+          api.evalCommand(cmd.command);
+          if (cmd.name && api.exists(cmd.name)) {
+            if (cmd.color) api.setColor(cmd.name, cmd.color[0], cmd.color[1], cmd.color[2]);
+            if (typeof cmd.opacity === "number" && typeof api.setFilling === "function") {
+              api.setFilling(cmd.name, cmd.opacity);
+            }
+            if (typeof api.setLabelVisible === "function") {
+              api.setLabelVisible(cmd.name, cmd.kind === "witness_root");
+            }
+            if (cmd.kind === "intersection_curve") {
+              api.setLineThickness(cmd.name, 8);
+              api.setVisible(cmd.name, true);
+            }
+            if (cmd.kind === "witness_root") {
+              api.setPointSize(cmd.name, 7);
+              api.setVisible(cmd.name, true);
+            }
+            // Hide infinite helper (e.g. eq1) once bounded Surface1 is successfully created!
+            if (cmd.hide_helper && api.exists(cmd.hide_helper)) {
+              api.setVisible(cmd.hide_helper, false);
+            }
+          }
+        } catch (err) {
+          console.warn("GeoGebra command skipped:", cmd.command, err);
+        }
+      }
+
+      // Immediately auto-frame the 3D bounding box + reinforce after async canvas layout
+      if (ggbPayload.bounds) {
+        frameGeoGebraBounds(api, ggbPayload.bounds, state.ggbApp, ggbPayload.view_direction);
+        setTimeout(() => {
+          if (gen === state.ggbSyncGeneration && state.ggbApi === api && !state.ggbWebIframeMode) {
+            frameGeoGebraBounds(api, ggbPayload.bounds, state.ggbApp, ggbPayload.view_direction);
+            try { api.setAxisLabels(-1, lbls.x, lbls.y, lbls.z); } catch (e) {}
+          }
+        }, 140);
+      }
+    }
+
+    window.resyncGeoGebra = function() {
+      if (state.lastAnalysis?.visualization?.geogebra) syncGeoGebraScene(state.lastAnalysis.visualization.geogebra);
+    };
+
+    window.runCustomGgbCommand = function() {
+      const inp = $("ggb-custom-cmd");
+      const cmd = (inp?.value || "").trim();
+      if (!cmd) return;
+      if (state.ggbApi && !state.ggbWebIframeMode) {
+        try {
+          state.ggbApi.evalCommand(cmd);
+          inp.value = "";
+        } catch (e) {
+          showError("GeoGebra command error: " + e.message);
+        }
+      } else {
+        showError("Switch to '3D' or 'CAS' mode to send live commands, or type directly inside the embedded GeoGebra website.");
+      }
+    };
+
+    // ---------------------------------------------------------------- PLOTLY RENDERER
+    function renderPlotlyViewport(plt) {
+      const el = $("plotly-canvas");
+      if (!el || !window.Plotly || !plt) return;
+
+      const isLight = document.body.classList.contains("light-mode");
+      const paperCol = isLight ? "#ffffff" : "#171B26";
+      const sceneCol = isLight ? "#F5F6FA" : "#131622";
+      const textCol = isLight ? "#344054" : "#D1D5DB";
+      const gridCol = isLight ? "#EAECF0" : "rgba(255,255,255,0.08)";
+      const zeroCol = isLight ? "#98A2B3" : "rgba(255,255,255,0.18)";
+      const palette = isLight ? ["#4F46E5", "#10B981", "#EC4899", "#F59E0B"] : ["#818CF8", "#34D399", "#F472B6", "#FBBF24"];
+
+      $("plotly-mode-badge").textContent = `${plt.mode} Zero-Locus`;
+      const traces = [];
+
+      if (plt.mode === "1D") {
+        (plt.curves || []).forEach((c, i) => {
+          traces.push({ x: plt.x, y: c.y, type: "scatter", mode: "lines", name: c.name, line: { color: palette[i % palette.length], width: 2.8 } });
+        });
+        if ((plt.roots || []).length) {
+          traces.push({ x: plt.roots.map(r => r[0]), y: plt.roots.map(r => r[1] ?? 0), type: "scatter", mode: "markers", name: "Real Roots", marker: { size: 10, color: "#10b981", line: { color: "#ffffff", width: 2 } } });
+        }
+        Plotly.newPlot(el, traces, {
+          paper_bgcolor: paperCol, plot_bgcolor: paperCol,
+          margin: { l: 48, r: 20, t: 28, b: 44 },
+          xaxis: { title: plt.x_var, color: textCol, gridcolor: gridCol, zerolinecolor: zeroCol },
+          yaxis: { title: "f(" + plt.x_var + ")", color: textCol, gridcolor: gridCol, zerolinecolor: zeroCol },
+          legend: { orientation: "h", y: 1.08, font: { color: textCol, size: 11 } },
+        }, { responsive: true, displaylogo: false });
+        return;
+      }
+
+      if (plt.mode === "2D") {
+        (plt.contours || []).forEach((c, i) => {
+          traces.push({ x: plt.x, y: plt.y, z: c.z, type: "contour", name: c.name, contours: { start: 0, end: 0, size: 0.1, coloring: "none" }, line: { color: palette[i % palette.length], width: 3 }, showscale: false });
+        });
+        if ((plt.roots || []).length) {
+          traces.push({ x: plt.roots.map(r => r[0]), y: plt.roots.map(r => r[1]), type: "scatter", mode: "markers", name: "Witness Roots", marker: { size: 11, color: "#f59e0b", line: { color: "#1e293b", width: 2 } } });
+        }
+        Plotly.newPlot(el, traces, {
+          paper_bgcolor: paperCol, plot_bgcolor: paperCol,
+          margin: { l: 50, r: 20, t: 28, b: 46 },
+          xaxis: { title: plt.x_var, color: textCol, gridcolor: gridCol, scaleanchor: "y" },
+          yaxis: { title: plt.y_var, color: textCol, gridcolor: gridCol },
+          legend: { orientation: "h", y: 1.08, font: { color: textCol, size: 11 } },
+        }, { responsive: true, displaylogo: false });
+        return;
+      }
+
+      const colorscales = [
+        [[0, "#2563eb"], [1, "#60a5fa"]],
+        [[0, "#059669"], [1, "#34d399"]],
+        [[0, "#db2777"], [1, "#f472b6"]],
+      ];
+
+      (plt.surfaces || []).forEach((s, i) => {
+        const cs = colorscales[i % colorscales.length];
+        if (s.kind === "explicit_surface" && s.surface) {
+          traces.push({ type: "surface", x: s.surface.x, y: s.surface.y, z: s.surface.z, name: s.name, opacity: (plt.surfaces.length > 1) ? 0.75 : 0.9, colorscale: cs, showscale: false });
+        } else {
+          traces.push({ type: "isosurface", x: s.x, y: s.y, z: s.z, value: s.value, isomin: 0, isomax: 0, surface: { show: true, count: 1, fill: 0.85 }, caps: { x: { show: false }, y: { show: false }, z: { show: false } }, opacity: (plt.surfaces.length > 1) ? 0.68 : 0.88, colorscale: cs, showscale: false, name: s.name });
+        }
+      });
+
+      if (plt.space_curve && (plt.space_curve.x || []).length) {
+        const isOrdered = plt.space_curve.ordered !== false;
+        traces.push({
+          type: "scatter3d",
+          mode: isOrdered ? "lines" : "markers",
+          x: plt.space_curve.x,
+          y: plt.space_curve.y,
+          z: plt.space_curve.z,
+          name: "Intersection Curve",
+          ...(isOrdered
+            ? { line: { color: "#f59e0b", width: 7 } }
+            : { marker: { color: "#f59e0b", size: 3.5, opacity: 0.9 } }),
+        });
+      }
+      if ((plt.roots || []).length) {
+        traces.push({ type: "scatter3d", mode: "markers", x: plt.roots.map(r => r[0]), y: plt.roots.map(r => r[1] ?? 0), z: plt.roots.map(r => r[2] ?? 0), name: "Witness Roots", marker: { size: 6, color: "#10b981", line: { color: "#ffffff", width: 1.5 } } });
+      }
+
+      Plotly.newPlot(el, traces, {
+        paper_bgcolor: paperCol,
+        margin: { l: 0, r: 0, t: 22, b: 0 },
+        scene: {
+          bgcolor: sceneCol,
+          xaxis: { title: plt.x_var, color: textCol, gridcolor: gridCol },
+          yaxis: { title: plt.y_var, color: textCol, gridcolor: gridCol },
+          zaxis: { title: plt.z_var, color: textCol, gridcolor: gridCol },
+          camera: { eye: { x: 1.45, y: 1.35, z: 1.1 } },
+        },
+        legend: { orientation: "h", y: 1.02, font: { color: textCol, size: 11 } },
+      }, { responsive: true, displaylogo: false });
+    }
+
+    // ---------------------------------------------------------------- PRESETS & PIPELINE
+    window.loadPreset = async function(presetKey) {
+      clearError();
+      try {
+        if (!Object.keys(state.presets).length) {
+          const r = await fetch("/api/presets");
+          const d = await r.json();
+          state.presets = d.presets || {};
+        }
+        const p = state.presets[presetKey];
+        if (!p) return;
+
+        $("equations-input").value = p.equations.join("\n");
+        $("domain-min").value = p.domain[0];
+        $("domain-max").value = p.domain[1];
+        state.symbols = JSON.parse(JSON.stringify(p.symbols || []));
+        state.axisOverride = null;
+        state.sliceValues = {};
+        for (const s of state.symbols) state.sliceValues[s.name] = s.value;
+
+        // Clean default state: compact summary + 3D visualization open; detailed editors & inspector collapsed
+        applyDefaultPresetAccordionState();
+        renderSymbolsTable();
+        await window.runFullAnalysis();
+      } catch (err) {
+        showError(err.message);
+      }
+    };
+
+    window.runFullAnalysis = async function(preserveSpotlight = false) {
+      clearError();
+      const equations = getEquationsList();
+      if (!equations.length) {
+        showError("Please enter at least one equation.");
+        return;
+      }
+      const domain = getDomainBounds();
+      const resolution = parseInt($("grid-res")?.value || "28", 10);
+
+      try {
+        $("topbar-status").textContent = "Computing exact Q-lex reduction...";
+        const resp = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            equations,
+            symbols: state.symbols,
+            domain,
+            axis_vars: state.axisOverride,
+            slice_values: state.sliceValues,
+            resolution,
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.detail || "Analysis failed.");
+
+        state.lastAnalysis = data;
+        state.symbols = data.symbols || state.symbols;
+        $("topbar-status").textContent = data.critical_audit.algebraic_class;
+
+        renderSummaryAndAudit(data);
+        renderStepOverviews(data);
+        renderSymbolsTable();
+        renderLexStage(data, preserveSpotlight);
+        renderVisualizationStage(data);
+      } catch (err) {
+        $("topbar-status").textContent = "Validation Error";
+        showError(err.message);
+      }
+    };
+
+    window.addEventListener("resize", () => {
+      if (state.resizeTimer) clearTimeout(state.resizeTimer);
+      state.resizeTimer = setTimeout(resizeVisualCanvases, 150);
+    });
+
+
+    function updateEqThemeUI(isLight) {
+      const icon = document.getElementById("eq-theme-icon");
+      const label = document.getElementById("eq-theme-label");
+      if (icon) {
+        icon.innerHTML = isLight
+          ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'
+          : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+      }
+      if (label) label.textContent = isLight ? "Dark Mode" : "Light Mode";
+    }
+
+    window.toggleTheme = function() {
+      const isLight = document.body.classList.toggle("light-mode");
+      try { localStorage.setItem("iengine_theme", isLight ? "light" : "dark"); } catch (e) {}
+      updateEqThemeUI(isLight);
+      if (state.lastAnalysis && state.lastAnalysis.visualization && state.lastAnalysis.visualization.plotly) {
+        try { renderPlotlyViewport(state.lastAnalysis.visualization.plotly); } catch (e) {}
+      }
+    };
+
+    (function initEqTheme() {
+      try {
+        const saved = localStorage.getItem("iengine_theme");
+        const isLight = saved !== "dark";
+        document.body.classList.toggle("light-mode", isLight);
+        window.addEventListener("DOMContentLoaded", () => updateEqThemeUI(isLight));
+      } catch (e) {}
+    })();
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      updateAlgebraButtonUi();
+      renderLatexIn(document.body);
+      await window.loadPreset("islm_macro");
+    });
+  </script>
+</body>
+</html>
