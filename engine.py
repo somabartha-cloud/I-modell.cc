@@ -1,15 +1,14 @@
 """
-I-Engine: Macroeconomic Geometry & Decomposition -- Mathematical Core.
+I-Engine: Macroeconomic Equilibrium & Shock-Damping Simulation Core.
 
-Unified Regime-Switching Engine:
-1. Trend-Tracking Regime (Pure Macro-Geometry):
-   - Deterministic 3D Groebner variety:
-     Y(t) = (a*M + h*G(t) - h*b_base*E(t)) / (h*(1-c) + a*k)
-   - Rigid parameter: b_eff = b_base (No entropy mitigation).
-2. Structural Shock Regime (Wavelet + MaxEnt):
-   - L2 Wavelet Decomposition: Smooths chaotic market jumps into an
-     analytical Morlet wavelet envelope E_shock(t).
-   - Entropy-Adaptive Parameter (MaxEnt):
+Unified Regime-Switching Simulation Engine:
+1. Trend-Tracking Regime (Rigid Linear IS-LM Surface):
+   - Reduced-form IS-LM equilibrium output plane:
+     Y(t) = (h*M + a*G(t) - a*b_base*E(t)) / (h*(1-c) + a*k)
+   - Rigid transmission parameter: b_eff = b_base.
+2. Structural Shock Regime (Damped Oscillatory Envelope + Logarithmic Attenuation):
+   - Parametric Morlet-type Gaussian-windowed oscillatory shock profile E_shock(t).
+   - Logarithmic adaptive transmission damping:
      b_eff(t) = b_base / (1.0 + lambda_entropy * ln(max(1.0, E_shock(t) / E_base)))
    - Dampened equilibrium trajectory Y(t).
 """
@@ -83,8 +82,8 @@ BACKTEST_SIGMA: float = 4.0
 
 class IEngine:
     """
-    Unified Mathematical Engine supporting both Trend-Tracking and
-    Structural-Shock regimes over the 3D Groebner macroeconomic variety.
+    Unified simulation engine supporting rigid and shock-dampened
+    IS-LM equilibrium trajectories.
     """
 
     T_MIN: float = 0.0
